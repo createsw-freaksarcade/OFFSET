@@ -46,6 +46,7 @@ class ScoreState:
     combo: int = 0
     best_combo: int = 0
     health: float = 75.0
+    depleted: bool = False
     hit_value: int = 0
     total_value: int = 0
     judgement: str = ""
@@ -785,8 +786,14 @@ class RhythmGame:
         state.counts[label] += 1
         if self.play_modes.perfect_only and label != "PERFECT":
             state.health = 0
+            state.depleted = True
             return
-        state.health = max(0.0, min(100.0, state.health + {"PERFECT": .8, "GREAT": .55, "GOOD": .3, "BAD": -4.0, "MISS": -7.0}[label]))
+        # Once health reaches zero, the chart continues to its natural end.
+        # Hits still receive scores and judgments, but health cannot recover.
+        if not state.depleted:
+            state.health = max(0.0, min(100.0, state.health + {"PERFECT": .8, "GREAT": .55, "GOOD": .3, "BAD": -4.0, "MISS": -7.0}[label]))
+            if state.health <= 0:
+                state.depleted = True
         state.total_value += 100
         state.hit_value += value
         state.earned_units += value / 100
@@ -1460,8 +1467,8 @@ class RhythmGame:
                 if self.play_modes.auto: self.update_auto()
                 else: self.update_misses(); self.update_holds()
                 self.draw_game()
-                if self.score_state.health <= 0: self.finish_song(failed=True)
-                elif self.song_time() > self.chart_end and all(note.judged for note in self.notes): self.finish_song()
+                if self.song_time() > self.chart_end and all(note.judged for note in self.notes):
+                    self.finish_song(failed=self.score_state.depleted)
             elif self.mode == "pause":
                 draw_pause(self.screen, self.pause_frame, self.pause_selection, pygame.time.get_ticks() - self.pause_started)
             elif self.mode == "resume_countdown":

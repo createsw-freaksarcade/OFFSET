@@ -16,6 +16,7 @@ release_*/
 dist/
 *.log
 MonoRhythm/
+PythonRunner/
 assets/song_import_old/
 
 # Editor and OS files

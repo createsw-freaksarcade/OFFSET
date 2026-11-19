@@ -1,0 +1,4045 @@
+[
+  {
+    "id": "173612",
+    "title": "FREEDOM DiVE",
+    "artist": "xi",
+    "charts": [
+      "xi - FREEDOM DiVE (razlteh) [4K Normal].osu",
+      "xi - FREEDOM DiVE (razlteh) [4K Hyper].osu",
+      "xi - FREEDOM DiVE (razlteh) [4K Another].osu",
+      "xi - FREEDOM DiVE (razlteh) [Fullerene's 4K DIMENSIONS].osu"
+    ],
+    "audio": [
+      "Freedom Dive.mp3",
+      "Freedom Dive.mp3",
+      "Freedom Dive.mp3",
+      "Freedom Dive.mp3"
+    ],
+    "background": "background desuuu.jpg",
+    "video": null,
+    "chart_names": [
+      "4K Normal",
+      "4K Hyper",
+      "4K Another",
+      "Fullerene's 4K DIMENSIONS"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "EXPERT"
+    ],
+    "levels": [
+      10,
+      13,
+      17,
+      28
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1310,
+        "bpm": 222,
+        "length": 261
+      },
+      {
+        "notes": 2030,
+        "bpm": 222,
+        "length": 261
+      },
+      {
+        "notes": 3024,
+        "bpm": 222,
+        "length": 261
+      },
+      {
+        "notes": 5518,
+        "bpm": 222,
+        "length": 261
+      }
+    ]
+  },
+  {
+    "id": "2472360",
+    "title": "Gumbarlzo!",
+    "artist": "t+pazolite",
+    "charts": [
+      "t+pazolite - Gumbarlzo! (V1do-) [Hidden's Festival].osu",
+      "t+pazolite - Gumbarlzo! (V1do-) [Matsuri].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "tpazolite_-_Gumbarlzo_2560x1440.png",
+    "video": null,
+    "chart_names": [
+      "Hidden's Festival",
+      "Matsuri"
+    ],
+    "labels": [
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      20,
+      22
+    ],
+    "difficulty_info": [
+      {
+        "notes": 4940,
+        "bpm": 270,
+        "length": 366
+      },
+      {
+        "notes": 5564,
+        "bpm": 270,
+        "length": 366
+      }
+    ]
+  },
+  {
+    "id": "639647",
+    "title": "GHOST",
+    "artist": "Camellia",
+    "charts": [
+      "Camellia - GHOST (-mint-) [WISP [NM]].osu",
+      "Camellia - GHOST (-mint-) [SHADOW [HD]].osu",
+      "Camellia - GHOST (-mint-) [SPIRIT (2017)].osu",
+      "Camellia - GHOST (-mint-) [GHOST-NOVA (2019)].osu",
+      "Camellia - GHOST (-mint-) [SPECTRE (2017)].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "ghost.png",
+    "video": null,
+    "chart_names": [
+      "NM",
+      "HD",
+      "SPIRIT (2017)",
+      "GHOST-NOVA (2019)",
+      "SPECTRE (2017)"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      9,
+      12,
+      16,
+      19,
+      19
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1285,
+        "bpm": 220,
+        "length": 325
+      },
+      {
+        "notes": 2233,
+        "bpm": 220,
+        "length": 325
+      },
+      {
+        "notes": 3534,
+        "bpm": 220,
+        "length": 339
+      },
+      {
+        "notes": 4130,
+        "bpm": 220,
+        "length": 325
+      },
+      {
+        "notes": 4461,
+        "bpm": 220,
+        "length": 339
+      }
+    ]
+  },
+  {
+    "id": "476221",
+    "title": "CENSORED!!",
+    "artist": "t+pazolite",
+    "charts": [
+      "t+pazolite - CENSORED!! (Kuo Kyoka) [BASIC!!].osu",
+      "t+pazolite - CENSORED!! (Kuo Kyoka) [CS' NOVICE!!].osu",
+      "t+pazolite - CENSORED!! (Kuo Kyoka) [Avalon's ADVANCED!!].osu",
+      "t+pazolite - CENSORED!! (Kuo Kyoka) [EXHAUST!!].osu",
+      "t+pazolite - CENSORED!! (Kuo Kyoka) [DECADE's GRAVITY!!].osu",
+      "t+pazolite - CENSORED!! (Kuo Kyoka) [SY's UNCENSORED!!].osu"
+    ],
+    "audio": [
+      "censored.mp3",
+      "censored.mp3",
+      "censored.mp3",
+      "censored.mp3",
+      "censored.mp3",
+      "censored.mp3"
+    ],
+    "background": "BG.png",
+    "video": null,
+    "chart_names": [
+      "BASIC!!",
+      "CS' NOVICE!!",
+      "Avalon's ADVANCED!!",
+      "EXHAUST!!",
+      "DECADE's GRAVITY!!",
+      "SY's UNCENSORED!!"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      10,
+      15,
+      16,
+      17,
+      19
+    ],
+    "difficulty_info": [
+      {
+        "notes": 299,
+        "bpm": 195,
+        "length": 114
+      },
+      {
+        "notes": 620,
+        "bpm": 195,
+        "length": 114
+      },
+      {
+        "notes": 1117,
+        "bpm": 195,
+        "length": 114
+      },
+      {
+        "notes": 1251,
+        "bpm": 195,
+        "length": 114
+      },
+      {
+        "notes": 1317,
+        "bpm": 195,
+        "length": 114
+      },
+      {
+        "notes": 1564,
+        "bpm": 195,
+        "length": 114
+      }
+    ]
+  },
+  {
+    "id": "2624899",
+    "title": "Bishoujo Muzai Pirates",
+    "artist": "Yuzuha Riko",
+    "charts": [
+      "Yuzuha Riko - Bishoujo Muzai Pirates (pppnp1245) [PIRATE (Cut)].osu",
+      "Yuzuha Riko - Bishoujo Muzai Pirates (pppnp1245) [PIRATE].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "Rhq720.jpg",
+    "video": null,
+    "chart_names": [
+      "PIRATE (Cut)",
+      "PIRATE"
+    ],
+    "labels": [
+      "HYPER",
+      "EXTREME"
+    ],
+    "levels": [
+      22,
+      23
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1300,
+        "bpm": 170,
+        "length": 82
+      },
+      {
+        "notes": 3646,
+        "bpm": 170,
+        "length": 217
+      }
+    ]
+  },
+  {
+    "id": "2631705",
+    "title": "Villain Alert",
+    "artist": "Yuzuha Riko",
+    "charts": [
+      "Yuzuha Riko - Villain Alert (Siti) [Warning].osu"
+    ],
+    "audio": [
+      "audio.mp3"
+    ],
+    "background": "bg.jpg",
+    "video": null,
+    "chart_names": [
+      "Warning"
+    ],
+    "labels": [
+      "HYPER"
+    ],
+    "levels": [
+      21
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2734,
+        "bpm": 137,
+        "length": 178
+      }
+    ]
+  },
+  {
+    "id": "2489547",
+    "title": "Teto the 31st (FT Kasane Teto)",
+    "artist": "Hallo Cel feat. Kasane Teto & Ui",
+    "charts": [
+      "Kasane Teto - Teto the 31st (FT Kasane Teto) (-Zell) [HOLY AHHH CJ].osu",
+      "Kasane Teto - Teto the 31st (FT Kasane Teto) (-Zell) [HOLY AHHH CJ 1.1x (176bpm)].osu",
+      "Kasane Teto - Teto the 31st (FT Kasane Teto) (-Zell) [HOLY AHHH CJ 1.15x (184bpm)].osu",
+      "Kasane Teto - Teto the 31st (FT Kasane Teto) (-Zell) [HOLY AHHH CJ 1.2x (192bpm)].osu",
+      "Kasane Teto - Teto the 31st (FT Kasane Teto) (-Zell) [HOLY AHHH CJ 1.3x (208bpm)].osu",
+      "Kasane Teto - Teto the 31st (FT Kasane Teto) (-Zell) [HOLY AHHH CJ 1.4x (224bpm)].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio 1.150x.mp3",
+      "audio 1.200x.mp3",
+      "audio.mp3",
+      "audio 1.400x.mp3"
+    ],
+    "background": "maxresdefault.jpg",
+    "video": null,
+    "chart_names": [
+      "HOLY AHHH CJ",
+      "HOLY AHHH CJ 1.1x (176bpm)",
+      "HOLY AHHH CJ 1.15x (184bpm)",
+      "HOLY AHHH CJ 1.2x (192bpm)",
+      "HOLY AHHH CJ 1.3x (208bpm)",
+      "HOLY AHHH CJ 1.4x (224bpm)"
+    ],
+    "labels": [
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "EXTREME",
+      "EXTREME",
+      "EXTREME"
+    ],
+    "levels": [
+      19,
+      21,
+      22,
+      23,
+      24,
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1475,
+        "bpm": 160,
+        "length": 107
+      },
+      {
+        "notes": 1642,
+        "bpm": 176,
+        "length": 107
+      },
+      {
+        "notes": 1861,
+        "bpm": 184,
+        "length": 117
+      },
+      {
+        "notes": 1807,
+        "bpm": 192,
+        "length": 107
+      },
+      {
+        "notes": 1861,
+        "bpm": 208,
+        "length": 104
+      },
+      {
+        "notes": 1861,
+        "bpm": 224,
+        "length": 97
+      }
+    ]
+  },
+  {
+    "id": "2361526",
+    "title": "DKBK feat. Tenko Shibuki",
+    "artist": "TAK feat. TENKO SHIBUKI",
+    "charts": [
+      "TAK - DKBK feat. Tenko Shibuki (Tunate) [Normal].osu",
+      "TAK - DKBK feat. Tenko Shibuki (Tunate) [Hard].osu",
+      "TAK - DKBK feat. Tenko Shibuki (Tunate) [Hyper].osu",
+      "TAK - DKBK feat. Tenko Shibuki (Tunate) [Insane].osu",
+      "TAK - DKBK feat. Tenko Shibuki (Tunate) [Master].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "DKBK.jpg",
+    "video": "videoplayback (1).mp4",
+    "chart_names": [
+      "Normal",
+      "Hard",
+      "Hyper",
+      "Insane",
+      "Master"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HARD"
+    ],
+    "levels": [
+      9,
+      12,
+      14,
+      17,
+      17
+    ],
+    "difficulty_info": [
+      {
+        "notes": 877,
+        "bpm": 162,
+        "length": 187
+      },
+      {
+        "notes": 1424,
+        "bpm": 162,
+        "length": 187
+      },
+      {
+        "notes": 1739,
+        "bpm": 162,
+        "length": 187
+      },
+      {
+        "notes": 2130,
+        "bpm": 162,
+        "length": 187
+      },
+      {
+        "notes": 2210,
+        "bpm": 162,
+        "length": 187
+      }
+    ]
+  },
+  {
+    "id": "2416410",
+    "title": "Cherry Pop feat. Hatsune Miku",
+    "artist": "DECO*27 feat. Hatsune Miku",
+    "charts": [
+      "DECO27 - Cherry Pop feat. Hatsune Miku (DenYi) [Easy].osu",
+      "DECO27 - Cherry Pop feat. Hatsune Miku (DenYi) [ArtZone's NORMAL].osu",
+      "DECO27 - Cherry Pop feat. Hatsune Miku (DenYi) [Hard].osu",
+      "DECO27 - Cherry Pop feat. Hatsune Miku (DenYi) [SUKI SUKI].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "BG.jpg",
+    "video": "Video.avi",
+    "chart_names": [
+      "Easy",
+      "ArtZone's NORMAL",
+      "Hard",
+      "SUKI SUKI"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      9,
+      12,
+      15,
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 633,
+        "bpm": 192,
+        "length": 138
+      },
+      {
+        "notes": 1024,
+        "bpm": 192,
+        "length": 138
+      },
+      {
+        "notes": 1399,
+        "bpm": 192,
+        "length": 138
+      },
+      {
+        "notes": 1722,
+        "bpm": 192,
+        "length": 138
+      }
+    ]
+  },
+  {
+    "id": "2613662",
+    "title": "Heart Score",
+    "artist": "StelLive",
+    "charts": [
+      "StelLive Universe - Heart Score (Seulgi) [Easy].osu",
+      "StelLive Universe - Heart Score (Seulgi) [Normal].osu",
+      "StelLive Universe - Heart Score (Seulgi) [Hard].osu",
+      "StelLive Universe - Heart Score (Seulgi) [Reprise].osu"
+    ],
+    "audio": [
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg"
+    ],
+    "background": "bg.jpg",
+    "video": null,
+    "chart_names": [
+      "Easy",
+      "Normal",
+      "Hard",
+      "Reprise"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      8,
+      11,
+      15,
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 936,
+        "bpm": 175,
+        "length": 223
+      },
+      {
+        "notes": 1395,
+        "bpm": 175,
+        "length": 223
+      },
+      {
+        "notes": 2126,
+        "bpm": 175,
+        "length": 223
+      },
+      {
+        "notes": 2863,
+        "bpm": 175,
+        "length": 223
+      }
+    ]
+  },
+  {
+    "id": "1277503",
+    "title": "Panic! Pop'n! Picnic! (2019 REMASTER)",
+    "artist": "Umeboshi Chazuke",
+    "charts": [
+      "Umeboshi Chazuke - Panic! Pop'n! Picnic! (2019 REMASTER) (Jakads) [Beginner!].osu",
+      "Umeboshi Chazuke - Panic! Pop'n! Picnic! (2019 REMASTER) (Jakads) [Normal!].osu",
+      "Umeboshi Chazuke - Panic! Pop'n! Picnic! (2019 REMASTER) (Jakads) [Hyper!].osu",
+      "Umeboshi Chazuke - Panic! Pop'n! Picnic! (2019 REMASTER) (Jakads) [Another!].osu",
+      "Umeboshi Chazuke - Panic! Pop'n! Picnic! (2019 REMASTER) (Jakads) [Picnic!].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "maxresdefault.png",
+    "video": null,
+    "chart_names": [
+      "Beginner!",
+      "Normal!",
+      "Hyper!",
+      "Another!",
+      "Picnic!"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      10,
+      14,
+      18,
+      22
+    ],
+    "difficulty_info": [
+      {
+        "notes": 355,
+        "bpm": 190,
+        "length": 131
+      },
+      {
+        "notes": 758,
+        "bpm": 190,
+        "length": 131
+      },
+      {
+        "notes": 1203,
+        "bpm": 190,
+        "length": 131
+      },
+      {
+        "notes": 1610,
+        "bpm": 190,
+        "length": 131
+      },
+      {
+        "notes": 2090,
+        "bpm": 190,
+        "length": 131
+      }
+    ]
+  },
+  {
+    "id": "1667815",
+    "title": "Phi",
+    "artist": "Street",
+    "charts": [
+      "Street - Phi (Ayru) [Flawless].osu",
+      "Street - Phi (Ayru) [Flawless 1.1x (209bpm)].osu",
+      "Street - Phi (Ayru) [Flawless 1.2x (228bpm)].osu",
+      "Street - Phi (Ayru) [Flawless 1.3x (247bpm)].osu",
+      "Street - Phi (Ayru) [Flawless 1.4x (266bpm)].osu"
+    ],
+    "audio": [
+      "Phi.mp3",
+      "Phi 1.100x (pitch raised).mp3",
+      "Phi 1.200x (pitch raised).mp3",
+      "Phi 1.300x (pitch raised).mp3",
+      "Phi 1.400x (pitch raised).mp3"
+    ],
+    "background": "bg.png",
+    "video": null,
+    "chart_names": [
+      "Flawless",
+      "Flawless 1.1x (209bpm)",
+      "Flawless 1.2x (228bpm)",
+      "Flawless 1.3x (247bpm)",
+      "Flawless 1.4x (266bpm)"
+    ],
+    "labels": [
+      "HARD",
+      "HARD",
+      "HARD",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      14,
+      15,
+      17,
+      18,
+      19
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1132,
+        "bpm": 190,
+        "length": 123
+      },
+      {
+        "notes": 1132,
+        "bpm": 209,
+        "length": 112
+      },
+      {
+        "notes": 1132,
+        "bpm": 228,
+        "length": 102
+      },
+      {
+        "notes": 1132,
+        "bpm": 247,
+        "length": 94
+      },
+      {
+        "notes": 1132,
+        "bpm": 266,
+        "length": 88
+      }
+    ]
+  },
+  {
+    "id": "1744186",
+    "title": "Machinegun Poem Doll",
+    "artist": "cosMo@BousouP feat. Hatsune Miku",
+    "charts": [
+      "cosMo@BousouP feat. Hatsune Miku - Machinegun Poem Doll (AutotelicBrown) [Easy].osu",
+      "cosMo@BousouP feat. Hatsune Miku - Machinegun Poem Doll (AutotelicBrown) [Normal].osu",
+      "cosMo@BousouP feat. Hatsune Miku - Machinegun Poem Doll (AutotelicBrown) [Hard].osu",
+      "cosMo@BousouP feat. Hatsune Miku - Machinegun Poem Doll (AutotelicBrown) [Expert].osu",
+      "cosMo@BousouP feat. Hatsune Miku - Machinegun Poem Doll (AutotelicBrown) [Master].osu",
+      "cosMo@BousouP feat. Hatsune Miku - Machinegun Poem Doll (AutotelicBrown) [Elegy].osu"
+    ],
+    "audio": [
+      "machinegun poem doll.mp3",
+      "machinegun poem doll.mp3",
+      "machinegun poem doll.mp3",
+      "machinegun poem doll.mp3",
+      "machinegun poem doll.mp3",
+      "machinegun poem doll.mp3"
+    ],
+    "background": "bg.jpg",
+    "video": null,
+    "chart_names": [
+      "Easy",
+      "Normal",
+      "Hard",
+      "Expert",
+      "Master",
+      "Elegy"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HYPER",
+      "EXTREME"
+    ],
+    "levels": [
+      10,
+      12,
+      14,
+      17,
+      21,
+      23
+    ],
+    "difficulty_info": [
+      {
+        "notes": 684,
+        "bpm": 220,
+        "length": 136
+      },
+      {
+        "notes": 915,
+        "bpm": 220,
+        "length": 136
+      },
+      {
+        "notes": 1179,
+        "bpm": 220,
+        "length": 136
+      },
+      {
+        "notes": 1511,
+        "bpm": 220,
+        "length": 136
+      },
+      {
+        "notes": 1973,
+        "bpm": 220,
+        "length": 136
+      },
+      {
+        "notes": 2324,
+        "bpm": 220,
+        "length": 136
+      }
+    ]
+  },
+  {
+    "id": "1840509",
+    "title": "Duvet",
+    "artist": "Bôa",
+    "charts": [
+      "Boa - Duvet (White Hare) [hana's insane].osu",
+      "boa - Duvet (White Hare) [snap out of it].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "lain12.jpg",
+    "video": null,
+    "chart_names": [
+      "hana's insane",
+      "snap out of it"
+    ],
+    "labels": [
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      19,
+      20
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2561,
+        "bpm": 186,
+        "length": 199
+      },
+      {
+        "notes": 2883,
+        "bpm": 186,
+        "length": 201
+      }
+    ]
+  },
+  {
+    "id": "1894825",
+    "title": "Guitar to Kodoku to Aoi Hoshi",
+    "artist": "kessoku band",
+    "charts": [
+      "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [Loneliness  EASY].osu",
+      "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [Look at Me  Yui's NORMAL].osu",
+      "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [Notice Me  Ayase's HARD].osu",
+      "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [Follow Me  Insane].osu",
+      "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [I'm Right Here  EXTRA].osu",
+      "1894409_0_d3e2f6a6.osu",
+      "2010988_0_eca2bbf9.osu",
+      "2010988_1_5c648967.osu"
+    ],
+    "audio": [
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "1894409_audio_2beb0d27.mp3",
+      "2010988_audio_59b81616.mp3",
+      "2010988_audio_59b81616.mp3"
+    ],
+    "background": "bocchi.jpg",
+    "video": null,
+    "chart_names": [
+      "Loneliness  EASY",
+      "Look at Me  Yui's NORMAL",
+      "Notice Me  Ayase's HARD",
+      "Follow Me  Insane",
+      "I'm Right Here  EXTRA",
+      "Here, I am Singing.",
+      "Hear me! // Insane",
+      "Listen to me! // Extra"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HARD",
+      "HARD",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      10,
+      14,
+      16,
+      17,
+      17,
+      19,
+      22
+    ],
+    "difficulty_info": [
+      {
+        "notes": 715,
+        "bpm": 193,
+        "length": 226
+      },
+      {
+        "notes": 1298,
+        "bpm": 193,
+        "length": 226
+      },
+      {
+        "notes": 2064,
+        "bpm": 193,
+        "length": 226
+      },
+      {
+        "notes": 2367,
+        "bpm": 193,
+        "length": 226
+      },
+      {
+        "notes": 2589,
+        "bpm": 193,
+        "length": 226
+      },
+      {
+        "notes": 2588,
+        "bpm": 193,
+        "length": 226
+      },
+      {
+        "notes": 2972,
+        "bpm": 193,
+        "length": 226
+      },
+      {
+        "notes": 3495,
+        "bpm": 193,
+        "length": 226
+      }
+    ]
+  },
+  {
+    "id": "1925721",
+    "title": "Fallen Symphony",
+    "artist": "Ludicin",
+    "charts": [
+      "Ludicin - Fallen Symphony (riunosk) [Incomprehensible Musicality].osu"
+    ],
+    "audio": [
+      "Fallen Symphony.ogg"
+    ],
+    "background": "Fallen_Symphony_AlexDunk_edit.jpg",
+    "video": null,
+    "chart_names": [
+      "Incomprehensible Musicality"
+    ],
+    "labels": [
+      "EXTREME"
+    ],
+    "levels": [
+      23
+    ],
+    "difficulty_info": [
+      {
+        "notes": 8753,
+        "bpm": 250,
+        "length": 555
+      }
+    ]
+  },
+  {
+    "id": "2105540",
+    "title": "Dubidubidu (Cut Ver.)",
+    "artist": "Christell",
+    "charts": [
+      "Christell - Dubidubidu (Cut Ver.) (Kibitz) [Normal Jam].osu",
+      "Christell - Dubidubidu (Cut Ver.) (Kibitz) [Moca's Advanced Jam].osu",
+      "Christell - Dubidubidu (Cut Ver.) (Kibitz) [Hard Jam].osu",
+      "Christell - Dubidubidu (Cut Ver.) (Kibitz) [Insane Jam].osu",
+      "Christell - Dubidubidu (Cut Ver.) (Kibitz) [catJAM].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "catJAM.jpg",
+    "video": null,
+    "chart_names": [
+      "Normal Jam",
+      "Moca's Advanced Jam",
+      "Hard Jam",
+      "Insane Jam",
+      "catJAM"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      10,
+      11,
+      13,
+      15,
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 424,
+        "bpm": 148,
+        "length": 75
+      },
+      {
+        "notes": 515,
+        "bpm": 148,
+        "length": 75
+      },
+      {
+        "notes": 622,
+        "bpm": 148,
+        "length": 75
+      },
+      {
+        "notes": 762,
+        "bpm": 148,
+        "length": 75
+      },
+      {
+        "notes": 949,
+        "bpm": 148,
+        "length": 75
+      }
+    ]
+  },
+  {
+    "id": "2124747",
+    "title": "fake ass bitches (Cut Ver.)",
+    "artist": "goreshit",
+    "charts": [
+      "goreshit - fake ass bitches (Cut Ver.) (flvxify) [Easy].osu",
+      "goreshit - fake ass bitches (Cut Ver.) (flvxify) [advanced].osu",
+      "goreshit - fake ass bitches (cut ver.) (flvxify) [matthew's hard].osu",
+      "goreshit - fake ass bitches (Cut Ver.) (flvxify) [crazybanger's insane].osu",
+      "goreshit - fake ass bitches (Cut Ver.) (flvxify) [another].osu",
+      "goreshit - fake ass bitches (Cut Ver.) (flvxify) [fraud].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "68747470733a2f2f66696c65732e636174626f782e6d6f652f3064393279772e6a7067.jpg",
+    "video": null,
+    "chart_names": [
+      "Easy",
+      "advanced",
+      "matthew's hard",
+      "crazybanger's insane",
+      "another",
+      "fraud"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "HYPER",
+      "EXTREME"
+    ],
+    "levels": [
+      9,
+      13,
+      15,
+      19,
+      21,
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 413,
+        "bpm": 255,
+        "length": 106
+      },
+      {
+        "notes": 839,
+        "bpm": 255,
+        "length": 106
+      },
+      {
+        "notes": 1031,
+        "bpm": 255,
+        "length": 106
+      },
+      {
+        "notes": 1406,
+        "bpm": 255,
+        "length": 106
+      },
+      {
+        "notes": 1524,
+        "bpm": 255,
+        "length": 106
+      },
+      {
+        "notes": 1989,
+        "bpm": 255,
+        "length": 106
+      }
+    ]
+  },
+  {
+    "id": "2136188",
+    "title": "SYSTEM ERROR",
+    "artist": "Laur",
+    "charts": [
+      "Laur - SYSTEM ERROR (menphiss) [Console.log(error bm8gaGF5IGZpZGVvcwo=)].osu"
+    ],
+    "audio": [
+      "audio.ogg"
+    ],
+    "background": "Entering Cyber Spaaaaaaaaaaaaaaaaaaaaaaaaaace.jpg",
+    "video": null,
+    "chart_names": [
+      "Console.log(error bm8gaGF5IGZpZGVvcwo=)"
+    ],
+    "labels": [
+      "HYPER"
+    ],
+    "levels": [
+      22
+    ],
+    "difficulty_info": [
+      {
+        "notes": 4677,
+        "bpm": 200,
+        "length": 294
+      }
+    ]
+  },
+  {
+    "id": "2143210",
+    "title": "Dive into Summer",
+    "artist": "Mitsukiyo",
+    "charts": [
+      "Mitsukiyo - DIVE INTO SUMMER (by-ad) [Easy].osu",
+      "Mitsukiyo - DIVE INTO SUMMER (by-ad) [Superboy's Normal].osu",
+      "Mitsukiyo - DIVE INTO SUMMER (by-ad) [Hard].osu",
+      "Mitsukiyo - DIVE INTO SUMMER (by-ad) [Hyper].osu",
+      "Mitsukiyo - DIVE INTO SUMMER (by-ad) [Summercore!].osu"
+    ],
+    "audio": [
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg"
+    ],
+    "background": "Background by aweirua.jpg",
+    "video": null,
+    "chart_names": [
+      "Easy",
+      "Superboy's Normal",
+      "Hard",
+      "Hyper",
+      "Summercore!"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      6,
+      11,
+      13,
+      16,
+      20
+    ],
+    "difficulty_info": [
+      {
+        "notes": 338,
+        "bpm": 135,
+        "length": 117
+      },
+      {
+        "notes": 756,
+        "bpm": 135,
+        "length": 117
+      },
+      {
+        "notes": 1002,
+        "bpm": 135,
+        "length": 117
+      },
+      {
+        "notes": 1350,
+        "bpm": 135,
+        "length": 117
+      },
+      {
+        "notes": 1733,
+        "bpm": 135,
+        "length": 117
+      }
+    ]
+  },
+  {
+    "id": "2161669",
+    "title": "El Sonidito x Athletic Theme",
+    "artist": "Hechizeros Band x Koji Kondo",
+    "charts": [
+      "Hechizeros Band x Koji Kondo - El Sonidito x Athletic Theme (Kibitz) [Uno].osu",
+      "Hechizeros Band x Koji Kondo - El Sonidito x Athletic Theme (Kibitz) [Div's Dos].osu",
+      "Hechizeros Band x Koji Kondo - El Sonidito x Athletic Theme (Kibitz) [Tres].osu",
+      "Hechizeros Band x Koji Kondo - El Sonidito x Athletic Theme (Kibitz) [Cuatro Fiesta].osu"
+    ],
+    "audio": [
+      "cat.mp3",
+      "cat.mp3",
+      "cat.mp3",
+      "cat.mp3"
+    ],
+    "background": "cat.jpg",
+    "video": null,
+    "chart_names": [
+      "Uno",
+      "Div's Dos",
+      "Tres",
+      "Cuatro Fiesta"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      11,
+      13,
+      17,
+      20
+    ],
+    "difficulty_info": [
+      {
+        "notes": 210,
+        "bpm": 188,
+        "length": 31
+      },
+      {
+        "notes": 269,
+        "bpm": 188,
+        "length": 31
+      },
+      {
+        "notes": 360,
+        "bpm": 188,
+        "length": 31
+      },
+      {
+        "notes": 468,
+        "bpm": 188,
+        "length": 31
+      }
+    ]
+  },
+  {
+    "id": "2168317",
+    "title": "The Vampire feat. Hatsune Miku",
+    "artist": "DECO*27 feat. Hatsune Miku",
+    "charts": [
+      "DECO27 - The Vampire feat. Hatsune Miku (Harbyter) [Beginner].osu",
+      "DECO27 - The Vampire feat. Hatsune Miku (Harbyter) [Easy].osu",
+      "DECO27 - The Vampire feat. Hatsune Miku (Harbyter) [Normal].osu",
+      "DECO27 - The Vampire feat. Hatsune Miku (Harbyter) [Advanced].osu",
+      "DECO27 - The Vampire feat. Hatsune Miku (Harbyter) [Hard].osu",
+      "DECO27 - The Vampire feat. Hatsune Miku (Harbyter) [ChuChu].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "vampirebg.jpg",
+    "video": null,
+    "chart_names": [
+      "Beginner",
+      "Easy",
+      "Normal",
+      "Advanced",
+      "Hard",
+      "ChuChu"
+    ],
+    "labels": [
+      "EASY",
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      8,
+      10,
+      12,
+      16,
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 533,
+        "bpm": 164,
+        "length": 177
+      },
+      {
+        "notes": 745,
+        "bpm": 164,
+        "length": 177
+      },
+      {
+        "notes": 1036,
+        "bpm": 164,
+        "length": 177
+      },
+      {
+        "notes": 1345,
+        "bpm": 164,
+        "length": 177
+      },
+      {
+        "notes": 1864,
+        "bpm": 164,
+        "length": 177
+      },
+      {
+        "notes": 2239,
+        "bpm": 164,
+        "length": 177
+      }
+    ]
+  },
+  {
+    "id": "2175251",
+    "title": "Rabbit Hole feat. Hatsune Miku",
+    "artist": "DECO*27 feat. Hatsune Miku",
+    "charts": [
+      "DECO27 - Rabbit Hole feat. Hatsune Miku (Harbyter) [Easy].osu",
+      "DECO27 - Rabbit Hole feat. Hatsune Miku (Harbyter) [Normal].osu",
+      "DECO27 - Rabbit Hole feat. Hatsune Miku (Harbyter) [Advanced].osu",
+      "DECO27 - Rabbit Hole feat. Hatsune Miku (Harbyter) [Hyper].osu",
+      "DECO27 - Rabbit Hole feat. Hatsune Miku (Harbyter) [Insane].osu",
+      "DECO27 - Rabbit Hole feat. Hatsune Miku (Harbyter) [Expert].osu"
+    ],
+    "audio": [
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg"
+    ],
+    "background": "BG.jpg",
+    "video": null,
+    "chart_names": [
+      "Easy",
+      "Normal",
+      "Advanced",
+      "Hyper",
+      "Insane",
+      "Expert"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "EXTREME"
+    ],
+    "levels": [
+      9,
+      11,
+      13,
+      17,
+      20,
+      23
+    ],
+    "difficulty_info": [
+      {
+        "notes": 713,
+        "bpm": 173,
+        "length": 157
+      },
+      {
+        "notes": 1048,
+        "bpm": 173,
+        "length": 157
+      },
+      {
+        "notes": 1244,
+        "bpm": 173,
+        "length": 157
+      },
+      {
+        "notes": 1890,
+        "bpm": 173,
+        "length": 157
+      },
+      {
+        "notes": 2260,
+        "bpm": 173,
+        "length": 157
+      },
+      {
+        "notes": 2694,
+        "bpm": 173,
+        "length": 157
+      }
+    ]
+  },
+  {
+    "id": "2181733",
+    "title": "Nex:us",
+    "artist": "a crowd of rebellion",
+    "charts": [
+      "a crowd of rebellion - Nexus ([GB]ReMILia) [Remi vs Worthless' Normal].osu",
+      "a crowd of rebellion - Nexus ([GB]ReMILia) [Avalon's Hard].osu",
+      "a crowd of rebellion - Nexus ([GB]ReMILia) [FAMoss' Insane].osu",
+      "a crowd of rebellion - Nexus ([GB]ReMILia) [Let me hear your voice].osu"
+    ],
+    "audio": [
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg"
+    ],
+    "background": "BG.jpg",
+    "video": null,
+    "chart_names": [
+      "Remi vs Worthless' Normal",
+      "Avalon's Hard",
+      "FAMoss' Insane",
+      "Let me hear your voice"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      10,
+      13,
+      17,
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1267,
+        "bpm": 205,
+        "length": 259
+      },
+      {
+        "notes": 2086,
+        "bpm": 205,
+        "length": 259
+      },
+      {
+        "notes": 2917,
+        "bpm": 205,
+        "length": 259
+      },
+      {
+        "notes": 3212,
+        "bpm": 205,
+        "length": 259
+      }
+    ]
+  },
+  {
+    "id": "2192542",
+    "title": "#WE_STILL_LOVE_PERFUME",
+    "artist": "katagiri",
+    "charts": [
+      "katagiri - #WE_STILL_LOVE_PERFUME ([GS]hina) [Re #Stream_Simp].osu"
+    ],
+    "audio": [
+      "audio.mp3"
+    ],
+    "background": "bg.jpg",
+    "video": null,
+    "chart_names": [
+      "Re #Stream_Simp"
+    ],
+    "labels": [
+      "EXTREME"
+    ],
+    "levels": [
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 5316,
+        "bpm": 220,
+        "length": 278
+      }
+    ]
+  },
+  {
+    "id": "2200258",
+    "title": "Cat Loving (kageminori bootleg)",
+    "artist": "kageminori (Kashii Moimi feat. KAFU)",
+    "charts": [
+      "Kashii Moimi feat. KAFU - Cat Loving (kageminori bootleg) (Robeats) [Easy].osu",
+      "Kashii Moimi feat. KAFU - Cat Loving (kageminori bootleg) (Robeats) [Normal].osu",
+      "Kashii Moimi feat. KAFU - Cat Loving (kageminori bootleg) (Robeats) [Avel's Hyper].osu",
+      "Kashii Moimi feat. KAFU - Cat Loving (kageminori bootleg) (Robeats) [Hard].osu",
+      "Kashii Moimi feat. KAFU - Cat Loving (kageminori bootleg) (Robeats) [Extra].osu",
+      "Kashii Moimi feat. KAFU - Cat Loving (kageminori bootleg) (Robeats) [I'm more of a dog person tbh].osu"
+    ],
+    "audio": [
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg"
+    ],
+    "background": "bg.jpeg",
+    "video": null,
+    "chart_names": [
+      "Easy",
+      "Normal",
+      "Avel's Hyper",
+      "Hard",
+      "Extra",
+      "I'm more of a dog person tbh"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "EXTREME",
+      "EXTREME"
+    ],
+    "levels": [
+      9,
+      12,
+      17,
+      17,
+      24,
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 392,
+        "bpm": 220,
+        "length": 85
+      },
+      {
+        "notes": 579,
+        "bpm": 220,
+        "length": 85
+      },
+      {
+        "notes": 1004,
+        "bpm": 220,
+        "length": 85
+      },
+      {
+        "notes": 947,
+        "bpm": 220,
+        "length": 85
+      },
+      {
+        "notes": 1485,
+        "bpm": 220,
+        "length": 85
+      },
+      {
+        "notes": 1633,
+        "bpm": 220,
+        "length": 85
+      }
+    ]
+  },
+  {
+    "id": "2229950",
+    "title": "Konton Boogie",
+    "artist": "Yoshino",
+    "charts": [
+      "Yoshino - Konton Boogie (TheBigSadd) [Normal].osu",
+      "Yoshino - Konton Boogie (TheBigSadd) [Hard].osu",
+      "Yoshino - Konton Boogie (TheBigSadd) [Insane].osu",
+      "Yoshino - Konton Boogie (TheBigSadd) [Boogie Woogie].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "bogie.png",
+    "video": null,
+    "chart_names": [
+      "Normal",
+      "Hard",
+      "Insane",
+      "Boogie Woogie"
+    ],
+    "labels": [
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      10,
+      15,
+      19,
+      22
+    ],
+    "difficulty_info": [
+      {
+        "notes": 837,
+        "bpm": 190,
+        "length": 142
+      },
+      {
+        "notes": 1520,
+        "bpm": 190,
+        "length": 152
+      },
+      {
+        "notes": 2059,
+        "bpm": 190,
+        "length": 152
+      },
+      {
+        "notes": 2379,
+        "bpm": 190,
+        "length": 152
+      }
+    ]
+  },
+  {
+    "id": "2254087",
+    "title": "doodle",
+    "artist": "Zachz Winner",
+    "charts": [
+      "Zachz Winner - doodle (SuzumeAyase) [easy].osu",
+      "Zachz Winner - doodle (SuzumeAyase) [revv's normal].osu",
+      "Zachz Winner - doodle (SuzumeAyase) [hard].osu",
+      "Zachz Winner - doodle (SuzumeAyase) [smallest hitbox].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "kita.jpg",
+    "video": null,
+    "chart_names": [
+      "easy",
+      "revv's normal",
+      "hard",
+      "smallest hitbox"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD"
+    ],
+    "levels": [
+      7,
+      11,
+      13,
+      15
+    ],
+    "difficulty_info": [
+      {
+        "notes": 236,
+        "bpm": 160,
+        "length": 73
+      },
+      {
+        "notes": 482,
+        "bpm": 160,
+        "length": 73
+      },
+      {
+        "notes": 640,
+        "bpm": 160,
+        "length": 74
+      },
+      {
+        "notes": 778,
+        "bpm": 160,
+        "length": 74
+      }
+    ]
+  },
+  {
+    "id": "2266951",
+    "title": "Everlasting Eternity",
+    "artist": "Ludicin",
+    "charts": [
+      "Ludicin - Everlasting Eternity (Harbyter) [This is Eternity].osu"
+    ],
+    "audio": [
+      "audio.mp3"
+    ],
+    "background": "eternity.jpg",
+    "video": null,
+    "chart_names": [
+      "This is Eternity"
+    ],
+    "labels": [
+      "HYPER"
+    ],
+    "levels": [
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 4714,
+        "bpm": 220,
+        "length": 405
+      }
+    ]
+  },
+  {
+    "id": "2273820",
+    "title": "M@GICAL*CURE! LOVE <3 SHOT!",
+    "artist": "SAWTOWNE feat. Hatsune Miku",
+    "charts": [
+      "SAWTOWNE - M@GICALCURE! LOVE 3 SHOT! (Harbyter) [Beginner Beam].osu",
+      "SAWTOWNE - M@GICALCURE! LOVE 3 SHOT! (Harbyter) [Easy Beam].osu",
+      "SAWTOWNE - M@GICALCURE! LOVE 3 SHOT! (Harbyter) [Normal Beam].osu",
+      "SAWTOWNE - M@GICALCURE! LOVE 3 SHOT! (Harbyter) [Hard Beam].osu",
+      "SAWTOWNE - M@GICALCURE! LOVE 3 SHOT! (Harbyter) [Insane Beam].osu",
+      "SAWTOWNE - M@GICALCURE! LOVE 3 SHOT! (Harbyter) [MIKU MIKU BEAAAAAAAAAM!].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "bgbeam.jpg",
+    "video": null,
+    "chart_names": [
+      "Beginner Beam",
+      "Easy Beam",
+      "Normal Beam",
+      "Hard Beam",
+      "Insane Beam",
+      "MIKU MIKU BEAAAAAAAAAM!"
+    ],
+    "labels": [
+      "EASY",
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      8,
+      10,
+      15,
+      17,
+      19
+    ],
+    "difficulty_info": [
+      {
+        "notes": 567,
+        "bpm": 192,
+        "length": 201
+      },
+      {
+        "notes": 817,
+        "bpm": 192,
+        "length": 201
+      },
+      {
+        "notes": 1156,
+        "bpm": 192,
+        "length": 201
+      },
+      {
+        "notes": 1959,
+        "bpm": 192,
+        "length": 201
+      },
+      {
+        "notes": 2375,
+        "bpm": 192,
+        "length": 201
+      },
+      {
+        "notes": 2733,
+        "bpm": 192,
+        "length": 201
+      }
+    ]
+  },
+  {
+    "id": "2278375",
+    "title": "Obsolete Meat",
+    "artist": "32ki feat. Hatsune Miku & Kasane Teto",
+    "charts": [
+      "32ki feat. Hatsune Miku & Kasane Teto - Obsolete Meat (Coconut-) [Embrace Obscurity].osu",
+      "32ki feat. Hatsune Miku & Kasane Teto - Obsolete Meat (Coconut-) [Embrace Obscurity 1.1x].osu",
+      "32ki feat. Hatsune Miku & Kasane Teto - Obsolete Meat (Coconut-) [Embrace Obscurity 1.2x].osu",
+      "32ki feat. Hatsune Miku & Kasane Teto - Obsolete Meat (Coconut-) [Embrace Obscurity 1.3x].osu",
+      "32ki feat. Hatsune Miku & Kasane Teto - Obsolete Meat (Coconut-) [Embrace Obscurity 1.4x].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio 1.100x.mp3",
+      "audio 1.200x.mp3",
+      "audio 1.300x.mp3",
+      "audio 1.400x.mp3"
+    ],
+    "background": "98ce34fc25faec134d1fc863633c2266.jpg",
+    "video": null,
+    "chart_names": [
+      "Embrace Obscurity",
+      "Embrace Obscurity 1.1x",
+      "Embrace Obscurity 1.2x",
+      "Embrace Obscurity 1.3x",
+      "Embrace Obscurity 1.4x"
+    ],
+    "labels": [
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "EXTREME"
+    ],
+    "levels": [
+      18,
+      19,
+      21,
+      22,
+      24
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2628,
+        "bpm": 158,
+        "length": 215
+      },
+      {
+        "notes": 2628,
+        "bpm": 174,
+        "length": 195
+      },
+      {
+        "notes": 2628,
+        "bpm": 190,
+        "length": 179
+      },
+      {
+        "notes": 2628,
+        "bpm": 205,
+        "length": 165
+      },
+      {
+        "notes": 2628,
+        "bpm": 221,
+        "length": 153
+      }
+    ]
+  },
+  {
+    "id": "2299124",
+    "title": "Monitoring feat. Hatsune Miku",
+    "artist": "DECO*27 feat. Hatsune Miku",
+    "charts": [
+      "DECO27 - Monitoring feat. Hatsune Miku (Disguise) [anatha's going insane].osu",
+      "DECO27 - Monitoring feat. Hatsune Miku (Disguise) [Insane].osu",
+      "DECO27 - Monitoring feat. Hatsune Miku (Disguise) [I know what you are].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "bg.jpg",
+    "video": null,
+    "chart_names": [
+      "anatha's going insane",
+      "Insane",
+      "I know what you are"
+    ],
+    "labels": [
+      "HARD",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      14,
+      18,
+      20
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1559,
+        "bpm": 132,
+        "length": 175
+      },
+      {
+        "notes": 2217,
+        "bpm": 132,
+        "length": 175
+      },
+      {
+        "notes": 2541,
+        "bpm": 132,
+        "length": 175
+      }
+    ]
+  },
+  {
+    "id": "2321063",
+    "title": "Mas?uerade Rhapsody Re?uest",
+    "artist": "Ave Mujica",
+    "charts": [
+      "Ave Mujica - Masuerade Rhapsody Reuest (Murasame) [Hard].osu",
+      "Ave Mujica - Masuerade Rhapsody Reuest (Murasame) [Invitation].osu",
+      "Ave Mujica - Masuerade Rhapsody Reuest (Murasame) [Costume Party].osu",
+      "Ave Mujica - Masuerade Rhapsody Reuest (Murasame) [Insane].osu",
+      "Ave Mujica - Masuerade Rhapsody Reuest (Murasame) [Masquerade].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "BG.png",
+    "video": null,
+    "chart_names": [
+      "Hard",
+      "Invitation",
+      "Costume Party",
+      "Insane",
+      "Masquerade"
+    ],
+    "labels": [
+      "HARD",
+      "HARD",
+      "HYPER",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      17,
+      17,
+      19,
+      19,
+      21
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2617,
+        "bpm": 190,
+        "length": 236
+      },
+      {
+        "notes": 2649,
+        "bpm": 190,
+        "length": 237
+      },
+      {
+        "notes": 3225,
+        "bpm": 190,
+        "length": 237
+      },
+      {
+        "notes": 3225,
+        "bpm": 190,
+        "length": 236
+      },
+      {
+        "notes": 3600,
+        "bpm": 190,
+        "length": 236
+      }
+    ]
+  },
+  {
+    "id": "2365717",
+    "title": "GARAMARARAM FUNK",
+    "artist": "GAVORN, TRXSHBXY, Scythermane",
+    "charts": [
+      "GAVORN, TRXSHBXY, Scythermane - GARAMARARAM FUNK (keksikosu) [Normal].osu",
+      "GAVORN, TRXSHBXY, Scythermane - GARAMARARAM FUNK (keksikosu) [ADVANCED].osu",
+      "GAVORN, TRXSHBXY, Scythermane - GARAMARARAM FUNK (keksikosu) [HARD].osu",
+      "GAVORN, TRXSHBXY, Scythermane - GARAMARARAM FUNK (keksikosu) [INSANE].osu",
+      "GAVORN, TRXSHBXY, Scythermane - GARAMARARAM FUNK (keksikosu) [EXPERT].osu",
+      "GAVORN, TRXSHBXY, Scythermane - GARAMARARAM FUNK (keksikosu) [BRAINROT JACK].osu"
+    ],
+    "audio": [
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg"
+    ],
+    "background": "dundundun.jpg",
+    "video": null,
+    "chart_names": [
+      "Normal",
+      "ADVANCED",
+      "HARD",
+      "INSANE",
+      "EXPERT",
+      "BRAINROT JACK"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "HYPER",
+      "EXTREME"
+    ],
+    "levels": [
+      11,
+      12,
+      16,
+      19,
+      22,
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 283,
+        "bpm": 125,
+        "length": 43
+      },
+      {
+        "notes": 347,
+        "bpm": 125,
+        "length": 43
+      },
+      {
+        "notes": 481,
+        "bpm": 125,
+        "length": 43
+      },
+      {
+        "notes": 606,
+        "bpm": 125,
+        "length": 43
+      },
+      {
+        "notes": 716,
+        "bpm": 125,
+        "length": 43
+      },
+      {
+        "notes": 847,
+        "bpm": 125,
+        "length": 43
+      }
+    ]
+  },
+  {
+    "id": "2367084",
+    "title": "Ao to Natsu (katagiri Bootleg) (Sped Up & Cut Ver.)",
+    "artist": "katagiri (Mrs. GREEN APPLE Bootleg)",
+    "charts": [
+      "Mrs. GREEN APPLE - Ao to Natsu (katagiri Bootleg) (Sped Up & Cut Ver.) (frawog) [Beginner].osu",
+      "Mrs. GREEN APPLE - Ao to Natsu (katagiri Bootleg) (Sped Up & Cut Ver.) (frawog) [Miau's Normal].osu",
+      "Mrs. GREEN APPLE - Ao to Natsu (katagiri Bootleg) (Sped Up & Cut Ver.) (frawog) [Miau's Hard].osu",
+      "Mrs. GREEN APPLE - Ao to Natsu (katagiri Bootleg) (Sped Up & Cut Ver.) (frawog) [Another].osu",
+      "Mrs. GREEN APPLE - Ao to Natsu (katagiri Bootleg) (Sped Up & Cut Ver.) (frawog) [Extra].osu",
+      "Mrs. GREEN APPLE - Ao to Natsu (katagiri Bootleg) (Sped Up & Cut Ver.) (frawog) [Summer Memories].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "bg67compressed.png",
+    "video": null,
+    "chart_names": [
+      "Beginner",
+      "Miau's Normal",
+      "Miau's Hard",
+      "Another",
+      "Extra",
+      "Summer Memories"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "EXTREME",
+      "EXPERT"
+    ],
+    "levels": [
+      6,
+      12,
+      16,
+      20,
+      23,
+      30
+    ],
+    "difficulty_info": [
+      {
+        "notes": 211,
+        "bpm": 240,
+        "length": 96
+      },
+      {
+        "notes": 638,
+        "bpm": 240,
+        "length": 96
+      },
+      {
+        "notes": 962,
+        "bpm": 240,
+        "length": 96
+      },
+      {
+        "notes": 1328,
+        "bpm": 240,
+        "length": 96
+      },
+      {
+        "notes": 1595,
+        "bpm": 240,
+        "length": 96
+      },
+      {
+        "notes": 2163,
+        "bpm": 240,
+        "length": 96
+      }
+    ]
+  },
+  {
+    "id": "2368620",
+    "title": "Chou Night of Knights",
+    "artist": "beatMARIO x MARON",
+    "charts": [
+      "beatMARIO x MARON - Chou Night of Knights (Mirsaaa) [Easy  Stage 1].osu",
+      "beatMARIO x MARON - Chou Night of Knights (Mirsaaa) [Normal  Stage 2].osu",
+      "beatMARIO x MARON - Chou Night of Knights (Mirsaaa) [Hard  Stage 3].osu",
+      "beatMARIO x MARON - Chou Night of Knights (Mirsaaa) [Insane  Final Stage].osu",
+      "beatMARIO x MARON - Chou Night of Knights (Mirsaaa) [FAMoss' Lunatic  Extra Stage].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "Begeh.jpg",
+    "video": null,
+    "chart_names": [
+      "Easy  Stage 1",
+      "Normal  Stage 2",
+      "Hard  Stage 3",
+      "Insane  Final Stage",
+      "FAMoss' Lunatic  Extra Stage"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      8,
+      11,
+      15,
+      18,
+      21
+    ],
+    "difficulty_info": [
+      {
+        "notes": 482,
+        "bpm": 193,
+        "length": 124
+      },
+      {
+        "notes": 813,
+        "bpm": 193,
+        "length": 124
+      },
+      {
+        "notes": 1200,
+        "bpm": 193,
+        "length": 124
+      },
+      {
+        "notes": 1551,
+        "bpm": 193,
+        "length": 124
+      },
+      {
+        "notes": 1828,
+        "bpm": 193,
+        "length": 124
+      }
+    ]
+  },
+  {
+    "id": "2420331",
+    "title": "Which one?",
+    "artist": "hiroki.",
+    "charts": [
+      "hiroki. - Which one (Harbyter) [Normal].osu",
+      "hiroki. - Which one (Harbyter) [Advanced].osu",
+      "hiroki. - Which one (Harbyter) [Hard].osu",
+      "hiroki. - Which one (Harbyter) [Insane].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "bg.jpg",
+    "video": null,
+    "chart_names": [
+      "Normal",
+      "Advanced",
+      "Hard",
+      "Insane"
+    ],
+    "labels": [
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      12,
+      15,
+      17,
+      21
+    ],
+    "difficulty_info": [
+      {
+        "notes": 411,
+        "bpm": 160,
+        "length": 55
+      },
+      {
+        "notes": 542,
+        "bpm": 160,
+        "length": 55
+      },
+      {
+        "notes": 672,
+        "bpm": 160,
+        "length": 55
+      },
+      {
+        "notes": 867,
+        "bpm": 160,
+        "length": 55
+      }
+    ]
+  },
+  {
+    "id": "2473741",
+    "title": "IRIS OUT",
+    "artist": "Kenshi Yonezu",
+    "charts": [
+      "Kenshi Yonezu - IRIS OUT (Kibitz) [Easy].osu",
+      "Kenshi Yonezu - IRIS OUT (Kibitz) [Normal].osu",
+      "Kenshi Yonezu - IRIS OUT (Kibitz) [Sava's Hard].osu",
+      "Kenshi Yonezu - IRIS OUT (Kibitz) [Insane].osu",
+      "Kenshi Yonezu - IRIS OUT (Kibitz) [Nicknem's Extra].osu"
+    ],
+    "audio": [
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg"
+    ],
+    "background": "reze.jpg",
+    "video": null,
+    "chart_names": [
+      "Easy",
+      "Normal",
+      "Sava's Hard",
+      "Insane",
+      "Nicknem's Extra"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      10,
+      13,
+      17,
+      19
+    ],
+    "difficulty_info": [
+      {
+        "notes": 444,
+        "bpm": 135,
+        "length": 146
+      },
+      {
+        "notes": 828,
+        "bpm": 135,
+        "length": 146
+      },
+      {
+        "notes": 1240,
+        "bpm": 135,
+        "length": 146
+      },
+      {
+        "notes": 1691,
+        "bpm": 135,
+        "length": 146
+      },
+      {
+        "notes": 1963,
+        "bpm": 135,
+        "length": 146
+      }
+    ]
+  },
+  {
+    "id": "2513917",
+    "title": "Hello (BPM) 2023",
+    "artist": "Camellia",
+    "charts": [
+      "Camellia - Hello (BPM) 2023 (Furimuu-) [Hard].osu",
+      "Camellia - Hello (BPM) 2023 (Furimuu-) [Insane].osu",
+      "Camellia - Hello (BPM) 2023 (Furimuu-) [Extra].osu",
+      "Camellia - Hello (BPM) 2023 (Furimuu-) [Extreme].osu",
+      "Camellia - Hello (BPM) 2023 (Furimuu-) [OVERBPM].osu"
+    ],
+    "audio": [
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg",
+      "audio.ogg"
+    ],
+    "background": "hello-bpm-2023.jpg",
+    "video": null,
+    "chart_names": [
+      "Hard",
+      "Insane",
+      "Extra",
+      "Extreme",
+      "OVERBPM"
+    ],
+    "labels": [
+      "HARD",
+      "HYPER",
+      "EXTREME",
+      "EXTREME",
+      "EXTREME"
+    ],
+    "levels": [
+      16,
+      21,
+      24,
+      26,
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1589,
+        "bpm": 253,
+        "length": 154
+      },
+      {
+        "notes": 2307,
+        "bpm": 253,
+        "length": 154
+      },
+      {
+        "notes": 2686,
+        "bpm": 253,
+        "length": 154
+      },
+      {
+        "notes": 2896,
+        "bpm": 253,
+        "length": 154
+      },
+      {
+        "notes": 2979,
+        "bpm": 253,
+        "length": 154
+      }
+    ]
+  },
+  {
+    "id": "2528018",
+    "title": "Calamity of the Mystic Garden : Doom",
+    "artist": "Laur",
+    "charts": [
+      "Laur - Calamity of the Mystic Garden  Doom (awowuspro) [astat11's Lure  Easy].osu",
+      "Laur - Calamity of the Mystic Garden  Doom (awowuspro) [Abnormal  Normal].osu",
+      "Laur - Calamity of the Mystic Garden  Doom (awowuspro) [astat11's Fable  Hard].osu",
+      "Laur - Calamity of the Mystic Garden  Doom (awowuspro) [Mysterious Tragedy  Insane].osu",
+      "Laur - Calamity of the Mystic Garden  Doom (awowuspro) [Helpless Resistance Despair].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "a1295446495_10.png",
+    "video": null,
+    "chart_names": [
+      "astat11's Lure  Easy",
+      "Abnormal  Normal",
+      "astat11's Fable  Hard",
+      "Mysterious Tragedy  Insane",
+      "Helpless Resistance Despair"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "EXTREME"
+    ],
+    "levels": [
+      8,
+      11,
+      16,
+      20,
+      24
+    ],
+    "difficulty_info": [
+      {
+        "notes": 611,
+        "bpm": 210,
+        "length": 185
+      },
+      {
+        "notes": 1142,
+        "bpm": 210,
+        "length": 185
+      },
+      {
+        "notes": 1921,
+        "bpm": 210,
+        "length": 185
+      },
+      {
+        "notes": 2624,
+        "bpm": 210,
+        "length": 185
+      },
+      {
+        "notes": 3225,
+        "bpm": 210,
+        "length": 185
+      }
+    ]
+  },
+  {
+    "id": "2554830",
+    "title": "Cool Up",
+    "artist": "De Lux",
+    "charts": [
+      "De Lux - Cool Up (Auros) [Gotta Have a Good Time].osu"
+    ],
+    "audio": [
+      "audio.mp3"
+    ],
+    "background": "Coolup.jpg",
+    "video": null,
+    "chart_names": [
+      "Gotta Have a Good Time"
+    ],
+    "labels": [
+      "EXTREME"
+    ],
+    "levels": [
+      23
+    ],
+    "difficulty_info": [
+      {
+        "notes": 4890,
+        "bpm": 142,
+        "length": 294
+      }
+    ]
+  },
+  {
+    "id": "2555216",
+    "title": "I'm invincible",
+    "artist": "Airi Kanna",
+    "charts": [
+      "Airi Kanna - I'm invincible (Seulgi) [1].osu",
+      "Airi Kanna - I'm invincible (Seulgi) [2].osu",
+      "Airi Kanna - I'm invincible (Seulgi) [3].osu",
+      "Airi Kanna - I'm invincible (Seulgi) [Invincible].osu"
+    ],
+    "audio": [
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3",
+      "audio.mp3"
+    ],
+    "background": "bg.png",
+    "video": null,
+    "chart_names": [
+      "1",
+      "2",
+      "3",
+      "Invincible"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      8,
+      10,
+      15,
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 838,
+        "bpm": 192,
+        "length": 254
+      },
+      {
+        "notes": 1322,
+        "bpm": 192,
+        "length": 254
+      },
+      {
+        "notes": 2409,
+        "bpm": 192,
+        "length": 254
+      },
+      {
+        "notes": 3179,
+        "bpm": 192,
+        "length": 254
+      }
+    ]
+  },
+  {
+    "id": "2524611",
+    "title": "NO BATIDAO",
+    "artist": "ZXKAI, slxughter",
+    "charts": [
+      "2524611_2_12ee4cf0.osu",
+      "2524611_4_ea31662c.osu",
+      "2524611_0_8a5f3be7.osu",
+      "2524611_3_39a1ed10.osu",
+      "2524611_1_75dddff3.osu"
+    ],
+    "audio": [
+      "2524611_audio_d0928ac9.ogg",
+      "2524611_audio_d0928ac9.ogg",
+      "2524611_audio_d0928ac9.ogg",
+      "2524611_audio_d0928ac9.ogg",
+      "2524611_audio_d0928ac9.ogg"
+    ],
+    "background": "2524611_background_97493ae5.jpg",
+    "video": null,
+    "chart_names": [
+      "2524611_2_12ee4cf0",
+      "2524611_4_ea31662c",
+      "2524611_0_8a5f3be7",
+      "2524611_3_39a1ed10",
+      "2524611_1_75dddff3"
+    ],
+    "labels": [
+      "EASY",
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD"
+    ],
+    "levels": [
+      5,
+      8,
+      10,
+      13,
+      17
+    ],
+    "difficulty_info": [
+      {
+        "notes": 168,
+        "bpm": 130,
+        "length": 89
+      },
+      {
+        "notes": 350,
+        "bpm": 130,
+        "length": 89
+      },
+      {
+        "notes": 529,
+        "bpm": 130,
+        "length": 89
+      },
+      {
+        "notes": 756,
+        "bpm": 130,
+        "length": 89
+      },
+      {
+        "notes": 1057,
+        "bpm": 130,
+        "length": 89
+      }
+    ]
+  },
+  {
+    "id": "1818450",
+    "title": "PLAY DICE!",
+    "artist": "HAKOS BAELZ",
+    "charts": [
+      "1818450_3_d7e0b7cf.osu",
+      "1818450_0_5617db13.osu",
+      "1818450_2_2f7d04c1.osu",
+      "1818450_1_7d7727e6.osu"
+    ],
+    "audio": [
+      "1818450_audio_2f8521fa.mp3",
+      "1818450_audio_3f390943.mp3",
+      "1818450_audio_87659342.mp3",
+      "1818450_audio_1ac09e48.mp3"
+    ],
+    "background": "1818450_background_6b16445f.png",
+    "video": null,
+    "chart_names": [
+      "1818450_3_d7e0b7cf",
+      "1818450_0_5617db13",
+      "1818450_2_2f7d04c1",
+      "1818450_1_7d7727e6"
+    ],
+    "labels": [
+      "EXTREME",
+      "EXTREME",
+      "EXTREME",
+      "EXPERT"
+    ],
+    "levels": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "difficulty_info": [
+      {
+        "notes": 3968,
+        "bpm": 145,
+        "length": 222
+      },
+      {
+        "notes": 3968,
+        "bpm": 152,
+        "length": 211
+      },
+      {
+        "notes": 3968,
+        "bpm": 159,
+        "length": 202
+      },
+      {
+        "notes": 3968,
+        "bpm": 167,
+        "length": 193
+      }
+    ]
+  },
+  {
+    "id": "2513899",
+    "title": "Tono!? Goranshin!?",
+    "artist": "Shu feat. Amau Syrup",
+    "charts": [
+      "2513899_1_0c24e6f8.osu",
+      "2513899_4_6697efcb.osu",
+      "2513899_0_1a5670c3.osu",
+      "2513899_2_34e5f243.osu",
+      "2513899_5_6df9399f.osu",
+      "2513899_6_ea2b1921.osu",
+      "2513899_3_ee8fd378.osu"
+    ],
+    "audio": [
+      "2513899_audio_d0928ac9.ogg",
+      "2513899_audio_d0928ac9.ogg",
+      "2513899_audio_d0928ac9.ogg",
+      "2513899_audio_d0928ac9.ogg",
+      "2513899_audio_d0928ac9.ogg",
+      "2513899_audio_d0928ac9.ogg",
+      "2513899_audio_d0928ac9.ogg"
+    ],
+    "background": "2513899_background_89cc4568.jpg",
+    "video": null,
+    "chart_names": [
+      "2513899_1_0c24e6f8",
+      "2513899_4_6697efcb",
+      "2513899_0_1a5670c3",
+      "2513899_2_34e5f243",
+      "2513899_5_6df9399f",
+      "2513899_6_ea2b1921",
+      "2513899_3_ee8fd378"
+    ],
+    "labels": [
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "EXTREME",
+      "EXTREME"
+    ],
+    "levels": [
+      13,
+      16,
+      18,
+      21,
+      22,
+      24,
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 941,
+        "bpm": 300,
+        "length": 128
+      },
+      {
+        "notes": 1254,
+        "bpm": 300,
+        "length": 129
+      },
+      {
+        "notes": 1508,
+        "bpm": 300,
+        "length": 129
+      },
+      {
+        "notes": 1814,
+        "bpm": 300,
+        "length": 129
+      },
+      {
+        "notes": 2012,
+        "bpm": 300,
+        "length": 128
+      },
+      {
+        "notes": 2151,
+        "bpm": 300,
+        "length": 129
+      },
+      {
+        "notes": 2401,
+        "bpm": 300,
+        "length": 129
+      }
+    ]
+  },
+  {
+    "id": "2438960",
+    "title": "Ai no Zanshi",
+    "artist": "Aitsuki Nakuru",
+    "charts": [
+      "2438960_0_a2aebb9f.osu",
+      "2438960_1_3bd1b069.osu"
+    ],
+    "audio": [
+      "2438960_audio_2f8521fa.mp3",
+      "2438960_audio_2f8521fa.mp3"
+    ],
+    "background": "2438960_background_97697d91.jpg",
+    "video": null,
+    "chart_names": [
+      "2438960_0_a2aebb9f",
+      "2438960_1_3bd1b069"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL"
+    ],
+    "levels": [
+      11,
+      13
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1182,
+        "bpm": 174,
+        "length": 193
+      },
+      {
+        "notes": 1578,
+        "bpm": 174,
+        "length": 193
+      }
+    ]
+  },
+  {
+    "id": "2543663",
+    "title": "UNA ALARM",
+    "artist": "Maro Note",
+    "charts": [
+      "2543663_3_fcaa637d.osu",
+      "2543663_0_ac3de428.osu",
+      "2543663_2_d5eb50e7.osu",
+      "2543663_1_f24adff7.osu"
+    ],
+    "audio": [
+      "2543663_audio_d0928ac9.ogg",
+      "2543663_audio_d0928ac9.ogg",
+      "2543663_audio_d0928ac9.ogg",
+      "2543663_audio_d0928ac9.ogg"
+    ],
+    "background": "2543663_background_1c50402a.jpg",
+    "video": null,
+    "chart_names": [
+      "2543663_3_fcaa637d",
+      "2543663_0_ac3de428",
+      "2543663_2_d5eb50e7",
+      "2543663_1_f24adff7"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HARD"
+    ],
+    "levels": [
+      8,
+      11,
+      14,
+      17
+    ],
+    "difficulty_info": [
+      {
+        "notes": 448,
+        "bpm": 155,
+        "length": 102
+      },
+      {
+        "notes": 648,
+        "bpm": 155,
+        "length": 102
+      },
+      {
+        "notes": 939,
+        "bpm": 155,
+        "length": 102
+      },
+      {
+        "notes": 1178,
+        "bpm": 155,
+        "length": 102
+      }
+    ]
+  },
+  {
+    "id": "2574711",
+    "title": "Lead Control",
+    "artist": "Kaga Sumire",
+    "charts": [
+      "2574711_2_54b9f03a.osu",
+      "2574711_1_9838c99c.osu",
+      "2574711_0_3ea69168.osu"
+    ],
+    "audio": [
+      "2574711_audio_2f8521fa.mp3",
+      "2574711_audio_2f8521fa.mp3",
+      "2574711_audio_2f8521fa.mp3"
+    ],
+    "background": "2574711_background_be54bc0a.jpg",
+    "video": null,
+    "chart_names": [
+      "2574711_2_54b9f03a",
+      "2574711_1_9838c99c",
+      "2574711_0_3ea69168"
+    ],
+    "labels": [
+      "HARD",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      16,
+      17,
+      19
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1546,
+        "bpm": 130,
+        "length": 143
+      },
+      {
+        "notes": 1662,
+        "bpm": 130,
+        "length": 143
+      },
+      {
+        "notes": 1918,
+        "bpm": 130,
+        "length": 143
+      }
+    ]
+  },
+  {
+    "id": "2597846",
+    "title": "You & aIzu",
+    "artist": "Otonose Kanade",
+    "charts": [
+      "2597846_0_86df13af.osu",
+      "2597846_2_c19ec5d6.osu",
+      "2597846_1_42e2edc1.osu",
+      "2597846_3_47996526.osu"
+    ],
+    "audio": [
+      "2597846_audio_d0928ac9.ogg",
+      "2597846_audio_d0928ac9.ogg",
+      "2597846_audio_d0928ac9.ogg",
+      "2597846_audio_d0928ac9.ogg"
+    ],
+    "background": "2597846_background_97493ae5.jpg",
+    "video": null,
+    "chart_names": [
+      "2597846_0_86df13af",
+      "2597846_2_c19ec5d6",
+      "2597846_1_42e2edc1",
+      "2597846_3_47996526"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD"
+    ],
+    "levels": [
+      7,
+      11,
+      13,
+      16
+    ],
+    "difficulty_info": [
+      {
+        "notes": 429,
+        "bpm": 180,
+        "length": 155
+      },
+      {
+        "notes": 939,
+        "bpm": 180,
+        "length": 155
+      },
+      {
+        "notes": 1273,
+        "bpm": 180,
+        "length": 155
+      },
+      {
+        "notes": 1638,
+        "bpm": 180,
+        "length": 155
+      }
+    ]
+  },
+  {
+    "id": "2510087",
+    "title": "BALALAIKA",
+    "artist": "9Lana",
+    "charts": [
+      "2595229_1_397334fe.osu",
+      "2510087_0_720a587b.osu",
+      "2595229_2_c8d36b21.osu",
+      "2595229_0_35981ed5.osu"
+    ],
+    "audio": [
+      "2595229_audio_2f8521fa.mp3",
+      "2510087_audio_2f8521fa.mp3",
+      "2595229_audio_2f8521fa.mp3",
+      "2595229_audio_2f8521fa.mp3"
+    ],
+    "background": "2510087_background_abdb9fe2.jpg",
+    "video": null,
+    "chart_names": [
+      "2595229_1_397334fe",
+      "2510087_0_720a587b",
+      "2595229_2_c8d36b21",
+      "2595229_0_35981ed5"
+    ],
+    "labels": [
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      12,
+      17,
+      17,
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1354,
+        "bpm": 195,
+        "length": 189
+      },
+      {
+        "notes": 2356,
+        "bpm": 120,
+        "length": 190
+      },
+      {
+        "notes": 2239,
+        "bpm": 195,
+        "length": 189
+      },
+      {
+        "notes": 2254,
+        "bpm": 195,
+        "length": 189
+      }
+    ]
+  },
+  {
+    "id": "2058416",
+    "title": "Show",
+    "artist": "Ado",
+    "charts": [
+      "2058416_1_138336ff.osu",
+      "2058416_0_93c9c52b.osu",
+      "2058416_2_b66bc71f.osu"
+    ],
+    "audio": [
+      "2058416_audio_2f8521fa.mp3",
+      "2058416_audio_2f8521fa.mp3",
+      "2058416_audio_2f8521fa.mp3"
+    ],
+    "background": "2058416_background_dc73990e.jpg",
+    "video": null,
+    "chart_names": [
+      "2058416_1_138336ff",
+      "2058416_0_93c9c52b",
+      "2058416_2_b66bc71f"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD"
+    ],
+    "levels": [
+      9,
+      12,
+      14
+    ],
+    "difficulty_info": [
+      {
+        "notes": 976,
+        "bpm": 132,
+        "length": 188
+      },
+      {
+        "notes": 1395,
+        "bpm": 132,
+        "length": 188
+      },
+      {
+        "notes": 1758,
+        "bpm": 132,
+        "length": 188
+      }
+    ]
+  },
+  {
+    "id": "2090452",
+    "title": "unravel",
+    "artist": "Ado",
+    "charts": [
+      "2090452_3_b935af39.osu",
+      "2090452_6_c1119ed4.osu",
+      "2090452_2_7e6f3987.osu",
+      "2090452_4_c8591f09.osu",
+      "2090452_5_19f91d91.osu",
+      "2090452_0_a278ec9b.osu",
+      "2090452_1_1c877c47.osu"
+    ],
+    "audio": [
+      "2090452_audio_2f8521fa.mp3",
+      "2090452_audio_2f8521fa.mp3",
+      "2090452_audio_2f8521fa.mp3",
+      "2090452_audio_2f8521fa.mp3",
+      "2090452_audio_2f8521fa.mp3",
+      "2090452_audio_2f8521fa.mp3",
+      "2090452_audio_2f8521fa.mp3"
+    ],
+    "background": "2090452_background_8d7c2575.jpg",
+    "video": null,
+    "chart_names": [
+      "2090452_3_b935af39",
+      "2090452_6_c1119ed4",
+      "2090452_2_7e6f3987",
+      "2090452_4_c8591f09",
+      "2090452_5_19f91d91",
+      "2090452_0_a278ec9b",
+      "2090452_1_1c877c47"
+    ],
+    "labels": [
+      "EASY",
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "EXTREME"
+    ],
+    "levels": [
+      7,
+      8,
+      10,
+      13,
+      16,
+      19,
+      23
+    ],
+    "difficulty_info": [
+      {
+        "notes": 745,
+        "bpm": 135,
+        "length": 232
+      },
+      {
+        "notes": 938,
+        "bpm": 135,
+        "length": 232
+      },
+      {
+        "notes": 1416,
+        "bpm": 135,
+        "length": 232
+      },
+      {
+        "notes": 1886,
+        "bpm": 135,
+        "length": 232
+      },
+      {
+        "notes": 2534,
+        "bpm": 135,
+        "length": 232
+      },
+      {
+        "notes": 3199,
+        "bpm": 135,
+        "length": 232
+      },
+      {
+        "notes": 3943,
+        "bpm": 135,
+        "length": 232
+      }
+    ]
+  },
+  {
+    "id": "1864902",
+    "title": "God-ish",
+    "artist": "Ado",
+    "charts": [
+      "1864902_1_ff79c867.osu",
+      "1864902_4_25e55173.osu",
+      "1864902_2_876c21a0.osu",
+      "1864902_3_ee3ab733.osu",
+      "1864902_0_dfe5080a.osu"
+    ],
+    "audio": [
+      "1864902_audio_2f8521fa.mp3",
+      "1864902_audio_2f8521fa.mp3",
+      "1864902_audio_2f8521fa.mp3",
+      "1864902_audio_2f8521fa.mp3",
+      "1864902_audio_2f8521fa.mp3"
+    ],
+    "background": "1864902_background_a3fce43f.jpg",
+    "video": null,
+    "chart_names": [
+      "1864902_1_ff79c867",
+      "1864902_4_25e55173",
+      "1864902_2_876c21a0",
+      "1864902_3_ee3ab733",
+      "1864902_0_dfe5080a"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      9,
+      14,
+      17,
+      21
+    ],
+    "difficulty_info": [
+      {
+        "notes": 628,
+        "bpm": 142,
+        "length": 202
+      },
+      {
+        "notes": 1053,
+        "bpm": 142,
+        "length": 202
+      },
+      {
+        "notes": 1735,
+        "bpm": 142,
+        "length": 188
+      },
+      {
+        "notes": 2307,
+        "bpm": 142,
+        "length": 202
+      },
+      {
+        "notes": 3080,
+        "bpm": 142,
+        "length": 202
+      }
+    ]
+  },
+  {
+    "id": "1507514",
+    "title": "USSEEWA",
+    "artist": "Ado",
+    "charts": [
+      "1507514_0_89e93495.osu",
+      "1507514_2_22433ff9.osu",
+      "1507514_1_6046285b.osu",
+      "1507514_3_b595adbe.osu"
+    ],
+    "audio": [
+      "1507514_audio_2f8521fa.mp3",
+      "1507514_audio_2f8521fa.mp3",
+      "1507514_audio_2f8521fa.mp3",
+      "1507514_audio_2f8521fa.mp3"
+    ],
+    "background": "1507514_background_bad41804.jpg",
+    "video": null,
+    "chart_names": [
+      "1507514_0_89e93495",
+      "1507514_2_22433ff9",
+      "1507514_1_6046285b",
+      "1507514_3_b595adbe"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      11,
+      15,
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 605,
+        "bpm": 178,
+        "length": 200
+      },
+      {
+        "notes": 1272,
+        "bpm": 178,
+        "length": 200
+      },
+      {
+        "notes": 1938,
+        "bpm": 178,
+        "length": 200
+      },
+      {
+        "notes": 2430,
+        "bpm": 178,
+        "length": 200
+      }
+    ]
+  },
+  {
+    "id": "1706026",
+    "title": "JoJo Openings ! [4k PACK]",
+    "artist": "Various Artists",
+    "artists_by_difficulty": ["Hiroaki Tommy Tominaga", "Coda", "Jin Hashimoto", "JO☆STARS", "THE DU"],
+    "charts": [
+      "1706026_1_c1b2cfb1.osu",
+      "1706026_0_9e3d3d85.osu",
+      "1706026_3_1430523e.osu",
+      "1706026_2_511c124e.osu",
+      "1706026_4_2934b59a.osu"
+    ],
+    "audio": [
+      "1706026_audio_2f8521fa.mp3",
+      "1706026_audio_f83eaa86.mp3",
+      "1706026_audio_b5ea4d75.mp3",
+      "1706026_audio_b0972fdc.mp3",
+      "1706026_audio_6cbd5bca.mp3"
+    ],
+    "background": "1706026_background_213600ca.jpg",
+    "video": null,
+    "chart_names": [
+      "1706026_1_c1b2cfb1",
+      "1706026_0_9e3d3d85",
+      "1706026_3_1430523e",
+      "1706026_2_511c124e",
+      "1706026_4_2934b59a"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "NORMAL",
+      "NORMAL",
+      "NORMAL"
+    ],
+    "levels": [
+      9,
+      10,
+      10,
+      12,
+      13
+    ],
+    "difficulty_info": [
+      {
+        "notes": 442,
+        "bpm": 144,
+        "length": 87
+      },
+      {
+        "notes": 531,
+        "bpm": 144,
+        "length": 91
+      },
+      {
+        "notes": 496,
+        "bpm": 144,
+        "length": 89
+      },
+      {
+        "notes": 599,
+        "bpm": 213,
+        "length": 88
+      },
+      {
+        "notes": 77,
+        "bpm": 143,
+        "length": 9
+      }
+    ]
+  },
+  {
+    "id": "932914",
+    "title": "Mikansei Time Limiter",
+    "artist": "Orangestar",
+    "charts": [
+      "932914_1_b4a1e5f8.osu",
+      "932914_0_c9a1ad99.osu"
+    ],
+    "audio": [
+      "932914_audio_2f8521fa.mp3",
+      "932914_audio_2f8521fa.mp3"
+    ],
+    "background": "932914_background_b41f048e.jpg",
+    "video": null,
+    "chart_names": [
+      "932914_1_b4a1e5f8",
+      "932914_0_c9a1ad99"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL"
+    ],
+    "levels": [
+      9,
+      12
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1013,
+        "bpm": 185,
+        "length": 210
+      },
+      {
+        "notes": 1566,
+        "bpm": 185,
+        "length": 210
+      }
+    ]
+  },
+  {
+    "id": "1751800",
+    "title": "Surges feat. Kase & Loin",
+    "artist": "Orangestar",
+    "charts": [
+      "1751800_1_6ebaac67.osu",
+      "1751800_0_e13effeb.osu",
+      "1751800_2_5b498d6c.osu"
+    ],
+    "audio": [
+      "1751800_audio_2f8521fa.mp3",
+      "1751800_audio_2f8521fa.mp3",
+      "1751800_audio_2f8521fa.mp3"
+    ],
+    "background": "1751800_background_f23e5c15.png",
+    "video": null,
+    "chart_names": [
+      "1751800_1_6ebaac67",
+      "1751800_0_e13effeb",
+      "1751800_2_5b498d6c"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD"
+    ],
+    "levels": [
+      10,
+      13,
+      15
+    ],
+    "difficulty_info": [
+      {
+        "notes": 716,
+        "bpm": 137,
+        "length": 118
+      },
+      {
+        "notes": 1026,
+        "bpm": 137,
+        "length": 118
+      },
+      {
+        "notes": 1235,
+        "bpm": 137,
+        "length": 118
+      }
+    ]
+  },
+  {
+    "id": "2312875",
+    "title": "OIIA OIIA (spinning cat)",
+    "artist": "W&W",
+    "charts": [
+      "2312875_0_8de0a597.osu",
+      "2312875_1_b7091707.osu",
+      "2312875_2_9e6fe5b3.osu"
+    ],
+    "audio": [
+      "2312875_audio_2f8521fa.mp3",
+      "2312875_audio_2f8521fa.mp3",
+      "2312875_audio_2f8521fa.mp3"
+    ],
+    "background": "2312875_background_ec1ebcb8.jpg",
+    "video": null,
+    "chart_names": [
+      "2312875_0_8de0a597",
+      "2312875_1_b7091707",
+      "2312875_2_9e6fe5b3"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "NORMAL"
+    ],
+    "levels": [
+      9,
+      11,
+      13
+    ],
+    "difficulty_info": [
+      {
+        "notes": 621,
+        "bpm": 150,
+        "length": 133
+      },
+      {
+        "notes": 838,
+        "bpm": 150,
+        "length": 133
+      },
+      {
+        "notes": 1081,
+        "bpm": 150,
+        "length": 133
+      }
+    ]
+  },
+  {
+    "id": "2045217",
+    "title": "Cat spinning",
+    "artist": "Weebl",
+    "charts": [
+      "2045217_0_ba86e659.osu"
+    ],
+    "audio": [
+      "2045217_audio_2f8521fa.mp3"
+    ],
+    "background": "2045217_background_60ebd86c.jpg",
+    "video": null,
+    "chart_names": [
+      "2045217_0_ba86e659"
+    ],
+    "labels": [
+      "HARD"
+    ],
+    "levels": [
+      17
+    ],
+    "difficulty_info": [
+      {
+        "notes": 699,
+        "bpm": 150,
+        "length": 59
+      }
+    ]
+  },
+  {
+    "id": "2157900",
+    "title": "Sometimes I'm Alone (Singing Cat)",
+    "artist": "The Kiffness x Lonely Cat",
+    "charts": [
+      "2157900_0_9a3b87b0.osu"
+    ],
+    "audio": [
+      "2157900_audio_d0928ac9.ogg"
+    ],
+    "background": "2157900_background_652f2988.jpg",
+    "video": null,
+    "chart_names": [
+      "2157900_0_9a3b87b0"
+    ],
+    "labels": [
+      "NORMAL"
+    ],
+    "levels": [
+      11
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1171,
+        "bpm": 160,
+        "length": 181
+      }
+    ]
+  },
+  {
+    "id": "986700",
+    "title": "NYAN CAT",
+    "artist": "daniwellP feat. Momone Momo",
+    "charts": [
+      "986700_1_4c046ccd.osu",
+      "986700_3_deadffbe.osu",
+      "986700_2_7b1cdd15.osu",
+      "986700_7_b3020ef1.osu",
+      "986700_4_ad5676d5.osu",
+      "986700_6_5d109088.osu",
+      "986700_5_bdef271d.osu"
+    ],
+    "audio": [
+      "986700_audio_d39058cb.mp3",
+      "986700_audio_48f24efe.mp3",
+      "986700_audio_42519c60.mp3",
+      "986700_audio_2f8521fa.mp3",
+      "986700_audio_0671c58d.mp3",
+      "986700_audio_c52a0e00.mp3",
+      "986700_audio_21128c03.mp3"
+    ],
+    "background": "986700_background_accf102c.jpg",
+    "video": null,
+    "chart_names": [
+      "986700_1_4c046ccd",
+      "986700_3_deadffbe",
+      "986700_2_7b1cdd15",
+      "986700_7_b3020ef1",
+      "986700_4_ad5676d5",
+      "986700_6_5d109088",
+      "986700_5_bdef271d"
+    ],
+    "labels": [
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "EXTREME",
+      "EXTREME"
+    ],
+    "levels": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1725,
+        "bpm": 121,
+        "length": 132
+      },
+      {
+        "notes": 1725,
+        "bpm": 128,
+        "length": 125
+      },
+      {
+        "notes": 1725,
+        "bpm": 135,
+        "length": 118
+      },
+      {
+        "notes": 1725,
+        "bpm": 142,
+        "length": 112
+      },
+      {
+        "notes": 1725,
+        "bpm": 149,
+        "length": 107
+      },
+      {
+        "notes": 1725,
+        "bpm": 156,
+        "length": 102
+      },
+      {
+        "notes": 1725,
+        "bpm": 163,
+        "length": 98
+      }
+    ]
+  },
+  {
+    "id": "1917603",
+    "title": "Maxwell The Cat",
+    "artist": "Weebl",
+    "charts": [
+      "1917603_0_bb5c22ca.osu",
+      "1917603_2_7aa5e1a9.osu",
+      "1917603_1_ffbdc684.osu"
+    ],
+    "audio": [
+      "1917603_audio_2f8521fa.mp3",
+      "1917603_audio_2f8521fa.mp3",
+      "1917603_audio_2f8521fa.mp3"
+    ],
+    "background": "1917603_background_e7cbf1f5.jpg",
+    "video": null,
+    "chart_names": [
+      "1917603_0_bb5c22ca",
+      "1917603_2_7aa5e1a9",
+      "1917603_1_ffbdc684"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL"
+    ],
+    "levels": [
+      6,
+      10,
+      13
+    ],
+    "difficulty_info": [
+      {
+        "notes": 44,
+        "bpm": 134,
+        "length": 14
+      },
+      {
+        "notes": 87,
+        "bpm": 134,
+        "length": 14
+      },
+      {
+        "notes": 128,
+        "bpm": 134,
+        "length": 14
+      }
+    ]
+  },
+  {
+    "id": "2515207",
+    "title": "PPPP feat. Hatsune Miku, Kasane Teto",
+    "artist": "TAK feat. Hatsune Miku & Kasane Teto",
+    "charts": [
+      "2515207_0_e040278f.osu",
+      "2515207_3_b08d494f.osu",
+      "2515207_1_a967ff8e.osu",
+      "2515207_2_faa788be.osu"
+    ],
+    "audio": [
+      "2515207_audio_2f8521fa.mp3",
+      "2515207_audio_2f8521fa.mp3",
+      "2515207_audio_2f8521fa.mp3",
+      "2515207_audio_2f8521fa.mp3"
+    ],
+    "background": "2515207_background_e92c2946.jpg",
+    "video": null,
+    "chart_names": [
+      "2515207_0_e040278f",
+      "2515207_3_b08d494f",
+      "2515207_1_a967ff8e",
+      "2515207_2_faa788be"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "NORMAL"
+    ],
+    "levels": [
+      7,
+      11,
+      12,
+      13
+    ],
+    "difficulty_info": [
+      {
+        "notes": 520,
+        "bpm": 152,
+        "length": 152
+      },
+      {
+        "notes": 943,
+        "bpm": 152,
+        "length": 152
+      },
+      {
+        "notes": 1156,
+        "bpm": 152,
+        "length": 152
+      },
+      {
+        "notes": 1296,
+        "bpm": 152,
+        "length": 153
+      }
+    ]
+  },
+  {
+    "id": "2434762",
+    "title": "Raining Tacos",
+    "artist": "Parry Gripp",
+    "charts": [
+      "2434762_0_45d9afad.osu",
+      "2434762_3_99802e2d.osu",
+      "2434762_1_d6173477.osu",
+      "2434762_2_bd66c726.osu",
+      "2434762_4_93b81bda.osu"
+    ],
+    "audio": [
+      "2434762_audio_d0928ac9.ogg",
+      "2434762_audio_d0928ac9.ogg",
+      "2434762_audio_d0928ac9.ogg",
+      "2434762_audio_d0928ac9.ogg",
+      "2434762_audio_d0928ac9.ogg"
+    ],
+    "background": "2434762_background_cc731db3.png",
+    "video": null,
+    "chart_names": [
+      "2434762_0_45d9afad",
+      "2434762_3_99802e2d",
+      "2434762_1_d6173477",
+      "2434762_2_bd66c726",
+      "2434762_4_93b81bda"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HARD"
+    ],
+    "levels": [
+      8,
+      10,
+      13,
+      14,
+      16
+    ],
+    "difficulty_info": [
+      {
+        "notes": 394,
+        "bpm": 138,
+        "length": 89
+      },
+      {
+        "notes": 562,
+        "bpm": 138,
+        "length": 89
+      },
+      {
+        "notes": 802,
+        "bpm": 138,
+        "length": 90
+      },
+      {
+        "notes": 882,
+        "bpm": 138,
+        "length": 90
+      },
+      {
+        "notes": 987,
+        "bpm": 138,
+        "length": 90
+      }
+    ]
+  },
+  {
+    "id": "2397175",
+    "title": "KAISER (Reloaded) - Feat. Kasane Teto",
+    "artist": "shiki. feat. Kasane Teto",
+    "charts": [
+      "2397175_0_39fa0849.osu",
+      "2397175_1_75c4556e.osu",
+      "2397175_2_cef4a6fe.osu",
+      "2397175_3_8665a584.osu",
+      "2397175_4_17391500.osu"
+    ],
+    "audio": [
+      "2397175_audio_1a7260bc.mp3",
+      "2397175_audio_48321886.mp3",
+      "2397175_audio_b3933ab9.mp3",
+      "2397175_audio_24c8680f.mp3",
+      "2397175_audio_fca22259.mp3"
+    ],
+    "background": "2397175_background_d0e84271.jpg",
+    "video": null,
+    "chart_names": [
+      "Soldier [1,1x Rate]",
+      "Soldier [1,2x Rate]",
+      "Soldier [1,3x Rate]",
+      "Soldier [1,4x Rate]",
+      "Soldier"
+    ],
+    "labels": [
+      "EXTREME",
+      "EXTREME",
+      "EXPERT",
+      "EXPERT",
+      "HYPER"
+    ],
+    "levels": [
+      23,
+      25,
+      27,
+      28,
+      21
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2030,
+        "bpm": 135,
+        "length": 118
+      },
+      {
+        "notes": 2030,
+        "bpm": 148,
+        "length": 109
+      },
+      {
+        "notes": 2030,
+        "bpm": 160,
+        "length": 100
+      },
+      {
+        "notes": 2030,
+        "bpm": 172,
+        "length": 93
+      },
+      {
+        "notes": 2030,
+        "bpm": 123,
+        "length": 130
+      }
+    ]
+  },
+  {
+    "id": "2630640",
+    "title": "Maid My Way",
+    "artist": "Aokumo Rin",
+    "charts": [
+      "2630640_0_211e3ffd.osu"
+    ],
+    "audio": [
+      "2630640_audio_0916ce30.mp3"
+    ],
+    "background": "2630640_background_590bbac2.jpg",
+    "video": null,
+    "chart_names": [
+      "Maidness"
+    ],
+    "labels": [
+      "HYPER"
+    ],
+    "levels": [
+      22
+    ],
+    "difficulty_info": [
+      {
+        "notes": 3048,
+        "bpm": 170,
+        "length": 195
+      }
+    ]
+  },
+  {
+    "id": "2371748",
+    "title": "Prison Of Abyss",
+    "artist": "TEARS OF TRAGEDY",
+    "charts": [
+      "2371748_0_2472c95e.osu"
+    ],
+    "audio": [
+      "2371748_audio_2f8521fa.mp3"
+    ],
+    "background": "2371748_background_42573d73.jpg",
+    "video": null,
+    "chart_names": [
+      "Lamented Cloister"
+    ],
+    "labels": [
+      "HYPER"
+    ],
+    "levels": [
+      22
+    ],
+    "difficulty_info": [
+      {
+        "notes": 10000,
+        "bpm": 277,
+        "length": 661
+      }
+    ]
+  },
+  {
+    "id": "2555160",
+    "title": "Unknown Mother-Goose",
+    "artist": "Cliche",
+    "charts": [
+      "2555160_0_3b3fb764.osu",
+      "2555160_1_b390f35d.osu",
+      "2555160_2_13fd3307.osu"
+    ],
+    "audio": [
+      "2555160_audio_2f8521fa.mp3",
+      "2555160_audio_2f8521fa.mp3",
+      "2555160_audio_2f8521fa.mp3"
+    ],
+    "background": "2555160_background_3aadae15.png",
+    "video": null,
+    "chart_names": [
+      "1",
+      "2",
+      "Unknown"
+    ],
+    "labels": [
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      11,
+      15,
+      19
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1732,
+        "bpm": 222,
+        "length": 273
+      },
+      {
+        "notes": 2677,
+        "bpm": 222,
+        "length": 270
+      },
+      {
+        "notes": 3558,
+        "bpm": 222,
+        "length": 274
+      }
+    ]
+  }
+]

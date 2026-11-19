@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Local settings and play history
+settings.json
+favorites.json
+records*.json
+
+# Build output and diagnostics
+build_*/
+release_*/
+dist/
+*.log
+MonoRhythm/
+assets/song_import_old/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+desktop.ini

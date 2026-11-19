@@ -844,8 +844,8 @@
       "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [Look at Me  Yui's NORMAL].osu",
       "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [Notice Me  Ayase's HARD].osu",
       "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [Follow Me  Insane].osu",
-      "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [I'm Right Here  EXTRA].osu",
       "1894409_0_d3e2f6a6.osu",
+      "kessoku band - Guitar to Kodoku to Aoi Hoshi (Syadow-) [I'm Right Here  EXTRA].osu",
       "2010988_0_eca2bbf9.osu",
       "2010988_1_5c648967.osu"
     ],
@@ -854,8 +854,8 @@
       "audio.ogg",
       "audio.ogg",
       "audio.ogg",
-      "audio.ogg",
       "1894409_audio_2beb0d27.mp3",
+      "audio.ogg",
       "2010988_audio_59b81616.mp3",
       "2010988_audio_59b81616.mp3"
     ],
@@ -866,10 +866,10 @@
       "Look at Me  Yui's NORMAL",
       "Notice Me  Ayase's HARD",
       "Follow Me  Insane",
+      "1894409_0_d3e2f6a6",
       "I'm Right Here  EXTRA",
-      "Here, I am Singing.",
-      "Hear me! // Insane",
-      "Listen to me! // Extra"
+      "2010988_0_eca2bbf9",
+      "2010988_1_5c648967"
     ],
     "labels": [
       "EASY",
@@ -913,12 +913,12 @@
         "length": 226
       },
       {
-        "notes": 2589,
+        "notes": 2588,
         "bpm": 193,
         "length": 226
       },
       {
-        "notes": 2588,
+        "notes": 2589,
         "bpm": 193,
         "length": 226
       },
@@ -3339,7 +3339,13 @@
     "id": "1706026",
     "title": "JoJo Openings ! [4k PACK]",
     "artist": "Various Artists",
-    "artists_by_difficulty": ["Hiroaki Tommy Tominaga", "Coda", "Jin Hashimoto", "JO☆STARS", "THE DU"],
+    "artists_by_difficulty": [
+      "Hiroaki Tommy Tominaga",
+      "Coda",
+      "Jin Hashimoto",
+      "JO☆STARS",
+      "THE DU"
+    ],
     "charts": [
       "1706026_1_c1b2cfb1.osu",
       "1706026_0_9e3d3d85.osu",
@@ -3871,43 +3877,48 @@
     "title": "KAISER (Reloaded) - Feat. Kasane Teto",
     "artist": "shiki. feat. Kasane Teto",
     "charts": [
+      "2397175_4_17391500.osu",
       "2397175_0_39fa0849.osu",
       "2397175_1_75c4556e.osu",
       "2397175_2_cef4a6fe.osu",
-      "2397175_3_8665a584.osu",
-      "2397175_4_17391500.osu"
+      "2397175_3_8665a584.osu"
     ],
     "audio": [
+      "2397175_audio_fca22259.mp3",
       "2397175_audio_1a7260bc.mp3",
       "2397175_audio_48321886.mp3",
       "2397175_audio_b3933ab9.mp3",
-      "2397175_audio_24c8680f.mp3",
-      "2397175_audio_fca22259.mp3"
+      "2397175_audio_24c8680f.mp3"
     ],
     "background": "2397175_background_d0e84271.jpg",
     "video": null,
     "chart_names": [
-      "Soldier [1,1x Rate]",
-      "Soldier [1,2x Rate]",
-      "Soldier [1,3x Rate]",
-      "Soldier [1,4x Rate]",
-      "Soldier"
+      "2397175_4_17391500",
+      "2397175_0_39fa0849",
+      "2397175_1_75c4556e",
+      "2397175_2_cef4a6fe",
+      "2397175_3_8665a584"
     ],
     "labels": [
+      "HYPER",
       "EXTREME",
       "EXTREME",
       "EXPERT",
-      "EXPERT",
-      "HYPER"
+      "EXPERT"
     ],
     "levels": [
+      21,
       23,
       25,
       27,
-      28,
-      21
+      28
     ],
     "difficulty_info": [
+      {
+        "notes": 2030,
+        "bpm": 123,
+        "length": 130
+      },
       {
         "notes": 2030,
         "bpm": 135,
@@ -3927,11 +3938,6 @@
         "notes": 2030,
         "bpm": 172,
         "length": 93
-      },
-      {
-        "notes": 2030,
-        "bpm": 123,
-        "length": 130
       }
     ]
   },
@@ -3948,7 +3954,7 @@
     "background": "2630640_background_590bbac2.jpg",
     "video": null,
     "chart_names": [
-      "Maidness"
+      "2630640_0_211e3ffd"
     ],
     "labels": [
       "HYPER"
@@ -3977,7 +3983,7 @@
     "background": "2371748_background_42573d73.jpg",
     "video": null,
     "chart_names": [
-      "Lamented Cloister"
+      "2371748_0_2472c95e"
     ],
     "labels": [
       "HYPER"
@@ -4010,9 +4016,9 @@
     "background": "2555160_background_3aadae15.png",
     "video": null,
     "chart_names": [
-      "1",
-      "2",
-      "Unknown"
+      "2555160_0_3b3fb764",
+      "2555160_1_b390f35d",
+      "2555160_2_13fd3307"
     ],
     "labels": [
       "NORMAL",
@@ -4039,6 +4045,1279 @@
         "notes": 3558,
         "bpm": 222,
         "length": 274
+      }
+    ]
+  },
+  {
+    "id": "1350665",
+    "title": "DAYBREAK FRONTLINE (feat.IA)",
+    "artist": "Orangestar",
+    "charts": [
+      "1350665_0_33995068.osu"
+    ],
+    "audio": [
+      "1350665_audio_2f8521fa.mp3"
+    ],
+    "background": "1350665_background_2beae2ad.png",
+    "video": null,
+    "chart_names": [
+      "1350665_0_33995068"
+    ],
+    "labels": [
+      "NORMAL"
+    ],
+    "levels": [
+      13
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1736,
+        "bpm": 136,
+        "length": 212
+      }
+    ]
+  },
+  {
+    "id": "618423",
+    "title": "DAYBREAK FRONTLINE",
+    "artist": "IA",
+    "charts": [
+      "618423_1_c0deaed6.osu",
+      "618423_0_7af2493f.osu"
+    ],
+    "audio": [
+      "618423_audio_2f8521fa.mp3",
+      "618423_audio_2f8521fa.mp3"
+    ],
+    "background": "618423_background_a89a4fad.jpg",
+    "video": null,
+    "chart_names": [
+      "618423_1_c0deaed6",
+      "618423_0_7af2493f"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL"
+    ],
+    "levels": [
+      6,
+      9
+    ],
+    "difficulty_info": [
+      {
+        "notes": 500,
+        "bpm": 136,
+        "length": 212
+      },
+      {
+        "notes": 1026,
+        "bpm": 136,
+        "length": 212
+      }
+    ]
+  },
+  {
+    "id": "2585848",
+    "title": "Hanataba",
+    "artist": "MIMI feat. KAFU",
+    "charts": [
+      "2585848_3_4250b8f2.osu",
+      "2585848_1_c1971ee4.osu",
+      "2585848_0_b6cf926e.osu",
+      "2585848_2_12dac68e.osu"
+    ],
+    "audio": [
+      "2585848_audio_2f8521fa.mp3",
+      "2585848_audio_2f8521fa.mp3",
+      "2585848_audio_2f8521fa.mp3",
+      "2585848_audio_2f8521fa.mp3"
+    ],
+    "background": "2585848_background_47574c2c.jpg",
+    "video": null,
+    "chart_names": [
+      "2585848_3_4250b8f2",
+      "2585848_1_c1971ee4",
+      "2585848_0_b6cf926e",
+      "2585848_2_12dac68e"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD"
+    ],
+    "levels": [
+      7,
+      11,
+      13,
+      15
+    ],
+    "difficulty_info": [
+      {
+        "notes": 546,
+        "bpm": 120,
+        "length": 148
+      },
+      {
+        "notes": 951,
+        "bpm": 120,
+        "length": 148
+      },
+      {
+        "notes": 1221,
+        "bpm": 120,
+        "length": 148
+      },
+      {
+        "notes": 1515,
+        "bpm": 120,
+        "length": 148
+      }
+    ]
+  },
+  {
+    "id": "1749622",
+    "title": "Stellar Stellar (Rabbit House Remix)",
+    "artist": "Hoshimachi Suisei",
+    "charts": [
+      "1749622_4_87d9a43c.osu",
+      "1749622_5_5e4c7af1.osu",
+      "1749622_0_e2c650d0.osu",
+      "1749622_1_fe78e8b3.osu",
+      "1749622_2_66a60184.osu",
+      "1749622_3_ddd04d24.osu"
+    ],
+    "audio": [
+      "1749622_audio_2f8521fa.mp3",
+      "1749622_audio_2f8521fa.mp3",
+      "1749622_audio_f3294680.mp3",
+      "1749622_audio_f856183f.mp3",
+      "1749622_audio_6bcc29eb.mp3",
+      "1749622_audio_ddbda746.mp3"
+    ],
+    "background": "1749622_background_34c589d2.jpg",
+    "video": null,
+    "chart_names": [
+      "1749622_4_87d9a43c",
+      "1749622_5_5e4c7af1",
+      "1749622_0_e2c650d0",
+      "1749622_1_fe78e8b3",
+      "1749622_2_66a60184",
+      "1749622_3_ddd04d24"
+    ],
+    "labels": [
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "EXTREME",
+      "EXTREME"
+    ],
+    "levels": [
+      19,
+      19,
+      21,
+      22,
+      24,
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2525,
+        "bpm": 145,
+        "length": 191
+      },
+      {
+        "notes": 3604,
+        "bpm": 145,
+        "length": 265
+      },
+      {
+        "notes": 3604,
+        "bpm": 159,
+        "length": 241
+      },
+      {
+        "notes": 3604,
+        "bpm": 174,
+        "length": 221
+      },
+      {
+        "notes": 3604,
+        "bpm": 188,
+        "length": 204
+      },
+      {
+        "notes": 3604,
+        "bpm": 203,
+        "length": 189
+      }
+    ]
+  },
+  {
+    "id": "1660001",
+    "title": "Stellar Stellar",
+    "artist": "Hoshimachi Suisei",
+    "charts": [
+      "1660001_0_40298b2d.osu",
+      "2060770_0_05bca2d1.osu",
+      "2060770_1_82f55905.osu"
+    ],
+    "audio": [
+      "1660001_audio_2f8521fa.mp3",
+      "2060770_audio_d0928ac9.ogg",
+      "2060770_audio_d0928ac9.ogg"
+    ],
+    "background": "1660001_background_53617370.jpg",
+    "video": null,
+    "chart_names": [
+      "1660001_0_40298b2d",
+      "2060770_0_05bca2d1",
+      "2060770_1_82f55905"
+    ],
+    "labels": [
+      "HARD",
+      "HARD",
+      "HARD"
+    ],
+    "levels": [
+      16,
+      16,
+      16
+    ],
+    "difficulty_info": [
+      {
+        "notes": 3101,
+        "bpm": 178,
+        "length": 294
+      },
+      {
+        "notes": 3175,
+        "bpm": 178,
+        "length": 294
+      },
+      {
+        "notes": 3175,
+        "bpm": 178,
+        "length": 294
+      }
+    ]
+  },
+  {
+    "id": "2122907",
+    "title": "phony",
+    "artist": "Hoshimachi Suisei",
+    "charts": [
+      "2122907_4_c271b92a.osu",
+      "2122907_0_9ba4eda0.osu",
+      "2122907_1_5423fd1b.osu",
+      "2122907_2_43ff28e2.osu",
+      "2122907_3_497a6406.osu"
+    ],
+    "audio": [
+      "2122907_audio_2f8521fa.mp3",
+      "2122907_audio_87659342.mp3",
+      "2122907_audio_f0093a1c.mp3",
+      "2122907_audio_f2f65501.mp3",
+      "2122907_audio_50af0879.mp3"
+    ],
+    "background": "2122907_background_c078ffc6.jpg",
+    "video": null,
+    "chart_names": [
+      "2122907_4_c271b92a",
+      "2122907_0_9ba4eda0",
+      "2122907_1_5423fd1b",
+      "2122907_2_43ff28e2",
+      "2122907_3_497a6406"
+    ],
+    "labels": [
+      "HYPER",
+      "HYPER",
+      "EXTREME",
+      "EXTREME",
+      "EXTREME"
+    ],
+    "levels": [
+      20,
+      21,
+      23,
+      25,
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2612,
+        "bpm": 170,
+        "length": 186
+      },
+      {
+        "notes": 2612,
+        "bpm": 187,
+        "length": 169
+      },
+      {
+        "notes": 2612,
+        "bpm": 204,
+        "length": 155
+      },
+      {
+        "notes": 2612,
+        "bpm": 221,
+        "length": 143
+      },
+      {
+        "notes": 2612,
+        "bpm": 238,
+        "length": 133
+      }
+    ]
+  },
+  {
+    "id": "2402920",
+    "title": "Stained Satin",
+    "artist": "BilliumMoto",
+    "charts": [
+      "2402920_5_cdb5c817.osu",
+      "2402920_0_90b549af.osu",
+      "2402920_1_a5a8019a.osu",
+      "2402920_3_24fcb4d4.osu",
+      "2402920_4_b8238518.osu",
+      "2402920_6_03d84561.osu",
+      "2402920_7_a246b4fd.osu",
+      "2402920_2_6253efd4.osu"
+    ],
+    "audio": [
+      "2402920_audio_2f8521fa.mp3",
+      "2402920_audio_2f8521fa.mp3",
+      "2402920_audio_2f8521fa.mp3",
+      "2402920_audio_2f8521fa.mp3",
+      "2402920_audio_2f8521fa.mp3",
+      "2402920_audio_2f8521fa.mp3",
+      "2402920_audio_2f8521fa.mp3",
+      "2402920_audio_2f8521fa.mp3"
+    ],
+    "background": "2402920_background_f7b7e760.jpg",
+    "video": null,
+    "chart_names": [
+      "2402920_5_cdb5c817",
+      "2402920_0_90b549af",
+      "2402920_1_a5a8019a",
+      "2402920_3_24fcb4d4",
+      "2402920_4_b8238518",
+      "2402920_6_03d84561",
+      "2402920_7_a246b4fd",
+      "2402920_2_6253efd4"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "HYPER",
+      "EXTREME",
+      "EXTREME"
+    ],
+    "levels": [
+      9,
+      11,
+      13,
+      16,
+      18,
+      20,
+      23,
+      26
+    ],
+    "difficulty_info": [
+      {
+        "notes": 673,
+        "bpm": 171,
+        "length": 147
+      },
+      {
+        "notes": 952,
+        "bpm": 171,
+        "length": 147
+      },
+      {
+        "notes": 1248,
+        "bpm": 171,
+        "length": 147
+      },
+      {
+        "notes": 1568,
+        "bpm": 171,
+        "length": 147
+      },
+      {
+        "notes": 1901,
+        "bpm": 171,
+        "length": 147
+      },
+      {
+        "notes": 2051,
+        "bpm": 171,
+        "length": 147
+      },
+      {
+        "notes": 2450,
+        "bpm": 171,
+        "length": 147
+      },
+      {
+        "notes": 2886,
+        "bpm": 171,
+        "length": 147
+      }
+    ]
+  },
+  {
+    "id": "2628599",
+    "title": "Sunny (TV Size)",
+    "artist": "milet",
+    "charts": [
+      "2628599_0_be9055bf.osu",
+      "2628599_3_a44101a8.osu",
+      "2628599_1_741416d3.osu",
+      "2628599_2_47b2ea5c.osu",
+      "2628599_4_78646495.osu"
+    ],
+    "audio": [
+      "2628599_audio_d0928ac9.ogg",
+      "2628599_audio_d0928ac9.ogg",
+      "2628599_audio_d0928ac9.ogg",
+      "2628599_audio_d0928ac9.ogg",
+      "2628599_audio_d0928ac9.ogg"
+    ],
+    "background": "2628599_background_df0c7d87.jpg",
+    "video": null,
+    "chart_names": [
+      "2628599_0_be9055bf",
+      "2628599_3_a44101a8",
+      "2628599_1_741416d3",
+      "2628599_2_47b2ea5c",
+      "2628599_4_78646495"
+    ],
+    "labels": [
+      "EASY",
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "NORMAL"
+    ],
+    "levels": [
+      6,
+      7,
+      9,
+      11,
+      12
+    ],
+    "difficulty_info": [
+      {
+        "notes": 208,
+        "bpm": 138,
+        "length": 88
+      },
+      {
+        "notes": 332,
+        "bpm": 138,
+        "length": 88
+      },
+      {
+        "notes": 471,
+        "bpm": 138,
+        "length": 88
+      },
+      {
+        "notes": 607,
+        "bpm": 138,
+        "length": 88
+      },
+      {
+        "notes": 649,
+        "bpm": 138,
+        "length": 88
+      }
+    ]
+  },
+  {
+    "id": "999747",
+    "title": "Yuujou",
+    "artist": "Thaehan",
+    "charts": [
+      "999747_0_0439aafe.osu",
+      "999747_3_89af2d3c.osu",
+      "999747_1_8ffb9e58.osu",
+      "999747_2_27d8d046.osu",
+      "999747_4_f29baf47.osu"
+    ],
+    "audio": [
+      "999747_audio_2f8521fa.mp3",
+      "999747_audio_2f8521fa.mp3",
+      "999747_audio_2f8521fa.mp3",
+      "999747_audio_2f8521fa.mp3",
+      "999747_audio_2f8521fa.mp3"
+    ],
+    "background": "999747_background_97493ae5.jpg",
+    "video": null,
+    "chart_names": [
+      "999747_0_0439aafe",
+      "999747_3_89af2d3c",
+      "999747_1_8ffb9e58",
+      "999747_2_27d8d046",
+      "999747_4_f29baf47"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      10,
+      13,
+      16,
+      19
+    ],
+    "difficulty_info": [
+      {
+        "notes": 324,
+        "bpm": 196,
+        "length": 113
+      },
+      {
+        "notes": 607,
+        "bpm": 196,
+        "length": 113
+      },
+      {
+        "notes": 929,
+        "bpm": 196,
+        "length": 113
+      },
+      {
+        "notes": 1210,
+        "bpm": 196,
+        "length": 113
+      },
+      {
+        "notes": 1529,
+        "bpm": 196,
+        "length": 113
+      }
+    ]
+  },
+  {
+    "id": "934901",
+    "title": "Gabe is running in the 90's",
+    "artist": "Corechan",
+    "charts": [
+      "934901_19_85223018.osu",
+      "934901_18_7643583f.osu",
+      "934901_17_467fca68.osu",
+      "934901_16_17fe4768.osu",
+      "934901_14_1c45e3e6.osu",
+      "934901_15_90bbfe15.osu",
+      "934901_13_e57994cc.osu",
+      "934901_12_82260f26.osu",
+      "934901_11_f87cdbb9.osu",
+      "934901_10_ce2661be.osu",
+      "934901_9_6b04de17.osu",
+      "934901_8_39f9c4c1.osu",
+      "934901_7_01af1aad.osu",
+      "934901_6_4eb792e4.osu",
+      "934901_0_4e573101.osu",
+      "934901_1_6d55bb8e.osu",
+      "934901_2_64488788.osu",
+      "934901_3_1e54c44a.osu",
+      "934901_4_c20010a9.osu",
+      "934901_5_5aa74858.osu"
+    ],
+    "audio": [
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3",
+      "934901_audio_2f8521fa.mp3"
+    ],
+    "background": "934901_background_4b77fc57.jpg",
+    "video": null,
+    "chart_names": [
+      "934901_19_85223018",
+      "934901_18_7643583f",
+      "934901_17_467fca68",
+      "934901_16_17fe4768",
+      "934901_14_1c45e3e6",
+      "934901_15_90bbfe15",
+      "934901_13_e57994cc",
+      "934901_12_82260f26",
+      "934901_11_f87cdbb9",
+      "934901_10_ce2661be",
+      "934901_9_6b04de17",
+      "934901_8_39f9c4c1",
+      "934901_7_01af1aad",
+      "934901_6_4eb792e4",
+      "934901_0_4e573101",
+      "934901_1_6d55bb8e",
+      "934901_2_64488788",
+      "934901_3_1e54c44a",
+      "934901_4_c20010a9",
+      "934901_5_5aa74858"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "EXTREME",
+      "EXTREME",
+      "EXTREME",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT"
+    ],
+    "levels": [
+      11,
+      13,
+      15,
+      17,
+      18,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "difficulty_info": [
+      {
+        "notes": 281,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 360,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 432,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 480,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 548,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 520,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 587,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 649,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 675,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 710,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 742,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 773,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 844,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 944,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 2116,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 3908,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 1188,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 1220,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 1082,
+        "bpm": 159,
+        "length": 41
+      },
+      {
+        "notes": 992,
+        "bpm": 159,
+        "length": 41
+      }
+    ]
+  },
+  {
+    "id": "2322717",
+    "title": "Override",
+    "artist": "Yoshida Yasei",
+    "charts": [
+      "2322717_1_81cbad59.osu",
+      "2322717_2_f0373466.osu",
+      "2322717_0_faa87713.osu"
+    ],
+    "audio": [
+      "2322717_audio_2f8521fa.mp3",
+      "2322717_audio_2f8521fa.mp3",
+      "2322717_audio_2f8521fa.mp3"
+    ],
+    "background": "2322717_background_e0fe29c3.jpg",
+    "video": null,
+    "chart_names": [
+      "2322717_1_81cbad59",
+      "2322717_2_f0373466",
+      "2322717_0_faa87713"
+    ],
+    "labels": [
+      "HARD",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      17,
+      18,
+      20
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1558,
+        "bpm": 204,
+        "length": 137
+      },
+      {
+        "notes": 1734,
+        "bpm": 204,
+        "length": 137
+      },
+      {
+        "notes": 1907,
+        "bpm": 204,
+        "length": 137
+      }
+    ]
+  },
+  {
+    "id": "1980711",
+    "title": "R",
+    "artist": "Plum",
+    "charts": [
+      "1917656_2_11a408b4.osu",
+      "1917656_0_35a20e69.osu",
+      "2364677_1_2fad6435.osu",
+      "1917656_1_821d4b57.osu",
+      "1917656_3_eabdd730.osu",
+      "2242394_0_fd37e961.osu",
+      "2364677_0_54cb1b62.osu",
+      "1980711_0_acc1d401.osu",
+      "1980711_3_8b0abf1a.osu",
+      "1980711_1_581d31da.osu",
+      "1980711_2_54970622.osu"
+    ],
+    "audio": [
+      "1917656_audio_2f8521fa.mp3",
+      "1917656_audio_2f8521fa.mp3",
+      "2364677_audio_2f8521fa.mp3",
+      "1917656_audio_2f8521fa.mp3",
+      "1917656_audio_2f8521fa.mp3",
+      "2242394_audio_d0928ac9.ogg",
+      "2364677_audio_2f8521fa.mp3",
+      "1980711_audio_d0928ac9.ogg",
+      "1980711_audio_d0928ac9.ogg",
+      "1980711_audio_d0928ac9.ogg",
+      "1980711_audio_d0928ac9.ogg"
+    ],
+    "background": "1980711_background_d0400b2e.jpg",
+    "video": null,
+    "chart_names": [
+      "1917656_2_11a408b4",
+      "1917656_0_35a20e69",
+      "2364677_1_2fad6435",
+      "1917656_1_821d4b57",
+      "1917656_3_eabdd730",
+      "2242394_0_fd37e961",
+      "2364677_0_54cb1b62",
+      "1980711_0_acc1d401",
+      "1980711_3_8b0abf1a",
+      "1980711_1_581d31da",
+      "1980711_2_54970622"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HARD",
+      "HARD",
+      "HYPER",
+      "EXTREME",
+      "EXPERT",
+      "EXPERT"
+    ],
+    "levels": [
+      10,
+      12,
+      13,
+      14,
+      17,
+      17,
+      17,
+      19,
+      24,
+      28,
+      29
+    ],
+    "difficulty_info": [
+      {
+        "notes": 775,
+        "bpm": 180,
+        "length": 143
+      },
+      {
+        "notes": 1076,
+        "bpm": 180,
+        "length": 143
+      },
+      {
+        "notes": 1206,
+        "bpm": 180,
+        "length": 143
+      },
+      {
+        "notes": 1347,
+        "bpm": 180,
+        "length": 143
+      },
+      {
+        "notes": 1624,
+        "bpm": 180,
+        "length": 143
+      },
+      {
+        "notes": 1629,
+        "bpm": 180,
+        "length": 143
+      },
+      {
+        "notes": 1664,
+        "bpm": 180,
+        "length": 143
+      },
+      {
+        "notes": 1303,
+        "bpm": 777,
+        "length": 133
+      },
+      {
+        "notes": 1810,
+        "bpm": 777,
+        "length": 133
+      },
+      {
+        "notes": 2298,
+        "bpm": 777,
+        "length": 133
+      },
+      {
+        "notes": 2421,
+        "bpm": 777,
+        "length": 133
+      }
+    ]
+  },
+  {
+    "id": "1436873",
+    "title": "Cheatreal",
+    "artist": "t+pazolite",
+    "charts": [
+      "1436873_8_4294c5cc.osu",
+      "1436873_9_253f51ce.osu",
+      "1436873_0_2697d253.osu",
+      "1436873_4_d5b4f74c.osu",
+      "1436873_1_3c35c98a.osu",
+      "1436873_5_1a7d5212.osu",
+      "1436873_6_8d77b3e5.osu",
+      "1436873_2_457c811d.osu",
+      "1436873_3_71a5153d.osu",
+      "1436873_7_a2531baf.osu"
+    ],
+    "audio": [
+      "1436873_audio_2f8521fa.mp3",
+      "1436873_audio_2f8521fa.mp3",
+      "1436873_audio_d328fe1c.mp3",
+      "1436873_audio_d328fe1c.mp3",
+      "1436873_audio_2baaaded.mp3",
+      "1436873_audio_2baaaded.mp3",
+      "1436873_audio_720432f4.mp3",
+      "1436873_audio_720432f4.mp3",
+      "1436873_audio_21016b5d.mp3",
+      "1436873_audio_21016b5d.mp3"
+    ],
+    "background": "1436873_background_43cc5465.jpg",
+    "video": null,
+    "chart_names": [
+      "1436873_8_4294c5cc",
+      "1436873_9_253f51ce",
+      "1436873_0_2697d253",
+      "1436873_4_d5b4f74c",
+      "1436873_1_3c35c98a",
+      "1436873_5_1a7d5212",
+      "1436873_6_8d77b3e5",
+      "1436873_2_457c811d",
+      "1436873_3_71a5153d",
+      "1436873_7_a2531baf"
+    ],
+    "labels": [
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "HYPER",
+      "EXTREME",
+      "EXTREME",
+      "EXTREME",
+      "EXTREME",
+      "EXPERT",
+      "EXPERT"
+    ],
+    "levels": [
+      20,
+      20,
+      22,
+      22,
+      24,
+      24,
+      25,
+      26,
+      27,
+      27
+    ],
+    "difficulty_info": [
+      {
+        "notes": 4149,
+        "bpm": 200,
+        "length": 293
+      },
+      {
+        "notes": 4196,
+        "bpm": 200,
+        "length": 293
+      },
+      {
+        "notes": 4196,
+        "bpm": 220,
+        "length": 266
+      },
+      {
+        "notes": 4149,
+        "bpm": 220,
+        "length": 266
+      },
+      {
+        "notes": 4196,
+        "bpm": 240,
+        "length": 244
+      },
+      {
+        "notes": 4149,
+        "bpm": 240,
+        "length": 244
+      },
+      {
+        "notes": 4149,
+        "bpm": 260,
+        "length": 225
+      },
+      {
+        "notes": 4196,
+        "bpm": 260,
+        "length": 225
+      },
+      {
+        "notes": 4196,
+        "bpm": 280,
+        "length": 209
+      },
+      {
+        "notes": 4149,
+        "bpm": 280,
+        "length": 209
+      }
+    ]
+  },
+  {
+    "id": "1808461",
+    "title": "Lost Umbrella",
+    "artist": "inabakumori",
+    "charts": [
+      "1808461_2_2184bfed.osu",
+      "1808461_1_9ff58263.osu",
+      "1808461_0_0c367120.osu"
+    ],
+    "audio": [
+      "1808461_audio_2f8521fa.mp3",
+      "1808461_audio_2f8521fa.mp3",
+      "1808461_audio_2f8521fa.mp3"
+    ],
+    "background": "1808461_background_9fa5b13e.jpg",
+    "video": null,
+    "chart_names": [
+      "1808461_2_2184bfed",
+      "1808461_1_9ff58263",
+      "1808461_0_0c367120"
+    ],
+    "labels": [
+      "NORMAL",
+      "HARD",
+      "HARD"
+    ],
+    "levels": [
+      10,
+      14,
+      15
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1171,
+        "bpm": 137,
+        "length": 204
+      },
+      {
+        "notes": 1845,
+        "bpm": 137,
+        "length": 204
+      },
+      {
+        "notes": 2085,
+        "bpm": 137,
+        "length": 204
+      }
+    ]
+  },
+  {
+    "id": "790025",
+    "title": "Lost One's Weeping",
+    "artist": "Kagamine Rin",
+    "charts": [
+      "790025_0_8ae9b727.osu",
+      "790025_1_d4a458e8.osu"
+    ],
+    "audio": [
+      "790025_audio_2f8521fa.mp3",
+      "790025_audio_2f8521fa.mp3"
+    ],
+    "background": "790025_background_e7cbf1f5.jpg",
+    "video": null,
+    "chart_names": [
+      "790025_0_8ae9b727",
+      "790025_1_d4a458e8"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL"
+    ],
+    "levels": [
+      6,
+      9
+    ],
+    "difficulty_info": [
+      {
+        "notes": 546,
+        "bpm": 120,
+        "length": 213
+      },
+      {
+        "notes": 850,
+        "bpm": 231,
+        "length": 209
+      }
+    ]
+  },
+  {
+    "id": "2032437",
+    "title": "DAYBREAK FRONTLINE ver. Rap",
+    "artist": "Orangestar",
+    "charts": [
+      "2032437_2_e0db46c6.osu",
+      "2032437_0_5a488e1b.osu",
+      "2032437_1_eda90d4c.osu",
+      "2032437_5_33b696d1.osu",
+      "2032437_3_88298b83.osu",
+      "2032437_4_82208220.osu"
+    ],
+    "audio": [
+      "2032437_audio_2f8521fa.mp3",
+      "2032437_audio_2f8521fa.mp3",
+      "2032437_audio_2f8521fa.mp3",
+      "2032437_audio_2f8521fa.mp3",
+      "2032437_audio_2f8521fa.mp3",
+      "2032437_audio_2f8521fa.mp3"
+    ],
+    "background": "2032437_background_1497e37e.jpg",
+    "video": null,
+    "chart_names": [
+      "2032437_2_e0db46c6",
+      "2032437_0_5a488e1b",
+      "2032437_1_eda90d4c",
+      "2032437_5_33b696d1",
+      "2032437_3_88298b83",
+      "2032437_4_82208220"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "NORMAL",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      10,
+      11,
+      13,
+      18,
+      22
+    ],
+    "difficulty_info": [
+      {
+        "notes": 493,
+        "bpm": 272,
+        "length": 212
+      },
+      {
+        "notes": 1002,
+        "bpm": 272,
+        "length": 212
+      },
+      {
+        "notes": 1236,
+        "bpm": 272,
+        "length": 212
+      },
+      {
+        "notes": 1618,
+        "bpm": 272,
+        "length": 212
+      },
+      {
+        "notes": 2546,
+        "bpm": 272,
+        "length": 212
+      },
+      {
+        "notes": 3175,
+        "bpm": 272,
+        "length": 212
+      }
+    ]
+  },
+  {
+    "id": "1742708",
+    "title": "Daybreak Frontline (Cover)",
+    "artist": "Viichan",
+    "charts": [
+      "1742708_0_102dedd7.osu"
+    ],
+    "audio": [
+      "1742708_audio_2f8521fa.mp3"
+    ],
+    "background": "1742708_background_1a01c015.png",
+    "video": null,
+    "chart_names": [
+      "1742708_0_102dedd7"
+    ],
+    "labels": [
+      "NORMAL"
+    ],
+    "levels": [
+      11
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1401,
+        "bpm": 136,
+        "length": 212
       }
     ]
   }

@@ -1,0 +1,477 @@
+osu file format v14
+
+[General]
+AudioFilename: audio.mp3
+AudioLeadIn: 0
+PreviewTime: 63804
+Countdown: 0
+SampleSet: None
+StackLeniency: 0.7
+Mode: 3
+LetterboxInBreaks: 0
+SpecialStyle: 0
+WidescreenStoryboard: 1
+
+[Editor]
+Bookmarks: 24620,44212,54008,73600,93192,102988,112784
+DistanceSpacing: 0.8
+BeatDivisor: 4
+GridSize: 32
+TimelineZoom: 0.9999999
+
+[Metadata]
+Title:Yuujou
+TitleUnicode:Yuujou
+Artist:Thaehan
+ArtistUnicode:Thaehan
+Creator:PokeSky
+Version:Easy
+Source:
+Tags:Drum-Hitnormal dudehacker loki bwa chiptune electronic instrumental featured artist fa
+BeatmapID:2091038
+BeatmapSetID:999747
+
+[Difficulty]
+HPDrainRate:6.5
+CircleSize:4
+OverallDifficulty:6.5
+ApproachRate:5
+SliderMultiplier:1.4
+SliderTickRate:1
+
+[Events]
+//Background and Video events
+0,0,"bg.jpg",0,0
+//Break Periods
+//Storyboard Layer 0 (Background)
+//Storyboard Layer 1 (Fail)
+//Storyboard Layer 2 (Pass)
+//Storyboard Layer 3 (Foreground)
+//Storyboard Layer 4 (Overlay)
+//Storyboard Sound Samples
+Sample,14365,0,"LR_Snare Hit.wav",30
+Sample,14824,0,"Splash.wav",70
+Sample,15743,0,"LR_Snare Hit.wav",70
+Sample,18192,0,"LR_Snare Hit.wav",70
+Sample,19722,0,"Splash.wav",70
+Sample,20641,0,"LR_Snare Hit.wav",70
+Sample,21865,0,"LR_Snare Hit.wav",70
+Sample,24161,0,"LR_Snare Hit.wav",70
+Sample,24620,0,"Splash.wav",70
+Sample,25539,0,"LR_Snare Hit.wav",70
+Sample,27988,0,"LR_Snare Hit.wav",70
+Sample,29518,0,"Splash.wav",70
+Sample,30437,0,"LR_Snare Hit.wav",70
+Sample,31661,0,"LR_Snare Hit.wav",70
+Sample,34416,0,"Splash.wav",70
+Sample,34722,0,"LR_Snare Hit.wav",70
+Sample,35335,0,"LR_Snare Hit.wav",70
+Sample,35641,0,"LR_Kick Beat Drop.wav",70
+Sample,35947,0,"LR_Snare Hit.wav",70
+Sample,36253,0,"LR_Kick Beat Drop.wav",70
+Sample,36559,0,"LR_Snare Hit.wav",70
+Sample,36865,0,"Splash.wav",70
+Sample,37171,0,"LR_Snare Hit.wav",70
+Sample,37784,0,"LR_Snare Hit.wav",70
+Sample,38090,0,"LR_Kick Beat Drop.wav",70
+Sample,38396,0,"LR_Snare Hit.wav",70
+Sample,38702,0,"LR_Kick Beat Drop.wav",70
+Sample,39008,0,"LR_Snare Hit.wav",70
+Sample,39314,0,"Splash.wav",70
+Sample,39620,0,"LR_Snare Hit.wav",70
+Sample,40233,0,"LR_Snare Hit.wav",70
+Sample,40539,0,"LR_Kick Beat Drop.wav",70
+Sample,40845,0,"LR_Snare Hit.wav",70
+Sample,41151,0,"LR_Kick Beat Drop.wav",70
+Sample,41457,0,"LR_Snare Hit.wav",70
+Sample,41763,0,"Splash.wav",70
+Sample,42069,0,"LR_Snare Hit.wav",70
+Sample,42682,0,"LR_Snare Hit.wav",70
+Sample,42988,0,"LR_Kick Beat Drop.wav",70
+Sample,43600,0,"LR_Snare Hit.wav",70
+Sample,44212,0,"Splash.wav",70
+Sample,44518,0,"LR_Snare Hit.wav",70
+Sample,45131,0,"LR_Snare Hit.wav",70
+Sample,45437,0,"LR_Kick Beat Drop.wav",70
+Sample,45743,0,"LR_Snare Hit.wav",70
+Sample,46049,0,"LR_Kick Beat Drop.wav",70
+Sample,46355,0,"LR_Snare Hit.wav",70
+Sample,46661,0,"Splash.wav",70
+Sample,46967,0,"LR_Snare Hit.wav",70
+Sample,47579,0,"LR_Snare Hit.wav",70
+Sample,47886,0,"LR_Kick Beat Drop.wav",70
+Sample,48192,0,"LR_Snare Hit.wav",70
+Sample,48498,0,"LR_Kick Beat Drop.wav",70
+Sample,48804,0,"LR_Snare Hit.wav",70
+Sample,49110,0,"Splash.wav",70
+Sample,49416,0,"LR_Snare Hit.wav",70
+Sample,50028,0,"LR_Snare Hit.wav",70
+Sample,50335,0,"LR_Kick Beat Drop.wav",70
+Sample,50641,0,"LR_Snare Hit.wav",70
+Sample,50947,0,"LR_Kick Beat Drop.wav",70
+Sample,51253,0,"LR_Snare Hit.wav",70
+Sample,51559,0,"Splash.wav",70
+Sample,51865,0,"LR_Snare Hit.wav",70
+Sample,52477,0,"LR_Snare Hit.wav",70
+Sample,52784,0,"LR_Kick Beat Drop.wav",70
+Sample,53396,0,"LR_Snare Hit.wav",70
+Sample,54008,0,"Splash.wav",70
+Sample,63804,0,"Splash.wav",70
+Sample,68549,0,"LR_Kick Beat Drop.wav",70
+Sample,72528,0,"LR_Snare Hit.wav",70
+Sample,73141,0,"LR_Kick Beat Drop.wav",70
+Sample,73447,0,"LR_Kick Beat Drop.wav",70
+Sample,73600,0,"Splash.wav",70
+Sample,78345,0,"LR_Kick Beat Drop.wav",70
+Sample,83396,0,"Splash.wav",70
+Sample,87528,0,"LR_Kick Beat Drop.wav",70
+Sample,88294,0,"Splash.wav",70
+Sample,90590,0,"LR_Kick Beat Drop.wav",70
+Sample,93192,0,"Splash.wav",70
+Sample,98090,0,"Splash.wav",70
+Sample,101916,0,"LR_Snare Hit.wav",70
+Sample,102222,0,"LR_Kick Beat Drop.wav",70
+Sample,102528,0,"LR_Kick Beat Drop.wav",70
+Sample,102835,0,"LR_Kick Beat Drop.wav",70
+
+[TimingPoints]
+135,306.122448979592,4,2,1,40,1,0
+14828,-100,4,3,1,70,0,1
+24165,-100,4,3,1,70,0,0
+24624,-100,4,3,1,70,0,1
+34420,-100,4,3,1,70,0,0
+54012,-100,4,2,1,40,0,0
+63808,-100,4,3,1,70,0,1
+73145,-100,4,3,1,70,0,0
+73604,-100,4,3,1,70,0,1
+83400,-100,4,3,1,70,0,0
+102992,-100,4,2,1,50,0,0
+116461,-100,4,2,1,20,0,0
+117686,-100,4,2,1,10,0,0
+
+
+[HitObjects]
+448,192,135,5,0,0:0:0:0:
+448,192,594,1,0,0:0:0:0:
+64,192,1359,1,0,0:0:0:0:
+64,192,1818,1,0,0:0:0:0:
+320,192,2583,1,0,0:0:0:0:
+320,192,2890,1,0,0:0:0:0:
+192,192,3196,1,0,0:0:0:0:
+192,192,3502,1,0,0:0:0:0:
+448,192,3808,128,0,4114:0:0:0:0:
+64,192,4114,128,0,4420:0:0:0:0:
+448,192,4420,128,0,4726:0:0:0:0:
+64,192,4726,128,0,5032:0:0:0:0:
+320,192,5032,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,5492,1,0,0:0:0:0:
+448,192,6257,128,0,6869:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,6869,128,0,7481:0:0:0:70:LR_Kick Beat Drop.wav
+320,192,7481,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,7941,1,0,0:0:0:0:
+192,192,8706,128,0,9318:0:0:0:70:LR_Kick Beat Drop.wav
+448,192,9318,128,0,9624:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,9624,128,0,9930:0:0:0:30:LR_Snare Hit.wav
+192,192,9930,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,10390,1,0,0:0:0:0:
+64,192,11155,128,0,11767:0:0:0:70:LR_Kick Beat Drop.wav
+320,192,11767,128,0,12379:0:0:0:70:LR_Kick Beat Drop.wav
+192,192,12379,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,12839,1,0,0:0:0:0:
+448,192,12992,128,0,13604:0:0:0:0:
+320,192,13604,1,0,0:0:0:30:LR_Snare Hit.wav
+64,192,13757,128,0,14216:0:0:0:70:LR_Kick Beat Drop.wav
+192,192,14216,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,14369,128,0,14828:0:0:0:70:HHOpen.wav
+64,192,14828,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,14981,1,0,0:0:0:0:
+320,192,15135,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,15288,128,0,15594:0:0:0:0:
+448,192,15594,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,15747,128,0,16053:0:0:0:70:HHOpen.wav
+64,192,16053,128,0,16359:0:0:0:70:LR_Kick Beat Drop.wav
+448,192,16359,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,16512,128,0,17277:0:0:0:0:
+64,192,17277,128,0,17583:0:0:0:70:LR_Kick Beat Drop.wav
+192,192,17737,1,0,0:0:0:0:
+448,192,17890,128,0,18196:0:0:0:0:
+320,192,18196,128,0,18502:0:0:0:70:HHOpen.wav
+64,192,18655,128,0,19114:0:0:0:0:
+448,192,19114,128,0,19726:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,19726,128,0,20032:0:0:0:70:LR_Kick Beat Drop.wav
+320,192,20186,1,0,0:0:0:0:
+192,192,20339,128,0,20645:0:0:0:0:
+448,192,20645,128,0,20951:0:0:0:70:HHOpen.wav
+64,192,20951,128,0,21257:0:0:0:70:LR_Kick Beat Drop.wav
+320,192,21563,128,0,21869:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,21869,128,0,22175:0:0:0:70:HHOpen.wav
+192,192,22175,128,0,22481:0:0:0:70:LR_Kick Beat Drop.wav
+448,192,22788,128,0,23400:0:0:0:0:
+64,192,23553,128,0,24012:0:0:0:70:LR_Kick Beat Drop.wav
+448,192,24165,128,0,24624:0:0:0:70:HHOpen.wav
+64,192,24624,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,24777,1,0,0:0:0:0:
+320,192,24930,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,25083,128,0,25390:0:0:0:0:
+448,192,25390,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,25543,128,0,25849:0:0:0:70:HHOpen.wav
+64,192,25849,128,0,26155:0:0:0:70:LR_Kick Beat Drop.wav
+448,192,26155,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,26308,128,0,27073:0:0:0:0:
+320,192,27073,128,0,27379:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,27532,1,0,0:0:0:0:
+448,192,27686,128,0,27992:0:0:0:0:
+320,192,27992,128,0,28298:0:0:0:70:HHOpen.wav
+64,192,28451,128,0,28910:0:0:0:0:
+448,192,28910,128,0,29522:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,29522,128,0,29828:0:0:0:70:LR_Kick Beat Drop.wav
+320,192,29981,1,0,0:0:0:0:
+192,192,30135,128,0,30441:0:0:0:0:
+448,192,30441,128,0,30747:0:0:0:70:HHOpen.wav
+64,192,30747,128,0,31053:0:0:0:70:LR_Kick Beat Drop.wav
+320,192,31359,128,0,31665:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,31665,128,0,31971:0:0:0:70:HHOpen.wav
+192,192,31971,128,0,32277:0:0:0:70:LR_Kick Beat Drop.wav
+448,192,32583,128,0,33196:0:0:0:0:
+64,192,33349,128,0,33808:0:0:0:0:
+448,192,33808,128,0,34114:0:0:0:0:
+320,192,34114,128,0,34420:0:0:0:70:LR_Kick Beat Drop.wav
+192,192,34420,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,34726,1,0,0:0:0:70:HHOpen.wav
+192,192,35032,1,0,0:0:0:70:HHOpen.wav
+192,192,35339,1,0,0:0:0:70:HHOpen.wav
+448,192,35645,1,0,0:0:0:70:HHOpen.wav
+448,192,35951,1,0,0:0:0:70:HHOpen.wav
+64,192,36257,1,0,0:0:0:70:HHOpen.wav
+64,192,36563,1,0,0:0:0:70:HHOpen.wav
+320,192,36869,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,37175,1,0,0:0:0:70:HHOpen.wav
+320,192,37481,1,0,0:0:0:70:HHOpen.wav
+320,192,37788,1,0,0:0:0:70:HHOpen.wav
+64,192,38094,1,0,0:0:0:70:HHOpen.wav
+192,192,38400,1,0,0:0:0:70:HHOpen.wav
+448,192,38706,1,0,0:0:0:70:HHOpen.wav
+320,192,39012,1,0,0:0:0:70:HHOpen.wav
+192,192,39318,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,39624,1,0,0:0:0:70:HHOpen.wav
+64,192,39930,1,0,0:0:0:70:HHOpen.wav
+320,192,40237,1,0,0:0:0:70:HHOpen.wav
+448,192,40543,1,0,0:0:0:70:HHOpen.wav
+448,192,40849,1,0,0:0:0:70:HHOpen.wav
+448,192,41155,1,0,0:0:0:70:HHOpen.wav
+64,192,41461,1,0,0:0:0:70:HHOpen.wav
+320,192,41767,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,42073,1,0,0:0:0:70:HHOpen.wav
+320,192,42379,1,0,0:0:0:70:HHOpen.wav
+320,192,42686,1,0,0:0:0:70:HHOpen.wav
+64,192,42992,128,0,44216:0:0:0:70:HHOpen.wav
+192,192,43604,128,0,44216:0:0:0:70:HHOpen.wav
+320,192,44216,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,44522,1,0,0:0:0:70:HHOpen.wav
+64,192,44675,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,44981,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,45135,1,0,0:0:0:70:HHOpen.wav
+192,192,45441,1,0,0:0:0:70:HHOpen.wav
+320,192,45747,1,0,0:0:0:70:HHOpen.wav
+64,192,45900,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,46053,1,0,0:0:0:70:HHOpen.wav
+320,192,46206,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,46359,1,0,0:0:0:70:HHOpen.wav
+64,192,46665,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,46971,1,0,0:0:0:70:HHOpen.wav
+192,192,47124,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,47430,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,47583,1,0,0:0:0:70:HHOpen.wav
+64,192,47890,1,0,0:0:0:70:HHOpen.wav
+192,192,48196,1,0,0:0:0:70:HHOpen.wav
+448,192,48502,1,0,0:0:0:70:HHOpen.wav
+320,192,48808,1,0,0:0:0:70:HHOpen.wav
+192,192,49114,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,49420,1,0,0:0:0:70:HHOpen.wav
+320,192,49573,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,49879,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,50032,1,0,0:0:0:70:HHOpen.wav
+192,192,50339,1,0,0:0:0:70:HHOpen.wav
+448,192,50645,1,0,0:0:0:70:HHOpen.wav
+320,192,50798,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,50951,1,0,0:0:0:70:HHOpen.wav
+64,192,51104,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,51257,1,0,0:0:0:70:HHOpen.wav
+64,192,51563,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,51869,1,0,0:0:0:70:HHOpen.wav
+320,192,52022,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,52328,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,52481,1,0,0:0:0:70:HHOpen.wav
+448,192,52788,1,0,0:0:0:70:HHOpen.wav
+64,192,52941,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,53247,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,53400,1,0,0:0:0:70:HHOpen.wav
+64,192,53706,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,54012,1,0,0:0:0:30:LR_Kick Beat Drop.wav
+448,192,54471,1,0,0:0:0:0:
+64,192,55237,128,0,55849:0:0:0:30:LR_Kick Beat Drop.wav
+320,192,55849,128,0,56461:0:0:0:30:LR_Kick Beat Drop.wav
+192,192,56461,1,0,0:0:0:30:LR_Kick Beat Drop.wav
+192,192,56920,1,0,0:0:0:0:
+448,192,57686,128,0,58298:0:0:0:30:LR_Kick Beat Drop.wav
+64,192,58298,128,0,58910:0:0:0:30:LR_Kick Beat Drop.wav
+320,192,58910,1,0,0:0:0:30:LR_Kick Beat Drop.wav
+448,192,59216,1,0,0:0:0:30:LR_Kick Beat Drop.wav
+64,192,59522,1,0,0:0:0:30:LR_Kick Beat Drop.wav
+192,192,59828,1,0,0:0:0:30:LR_Kick Beat Drop.wav
+448,192,60135,128,0,60441:0:0:0:50:LR_Kick Beat Drop.wav
+64,192,60441,128,0,60747:0:0:0:50:LR_Kick Beat Drop.wav
+320,192,60747,128,0,61053:0:0:0:50:LR_Kick Beat Drop.wav
+192,192,61053,128,0,61359:0:0:0:50:LR_Kick Beat Drop.wav
+448,192,61359,128,0,61665:0:0:0:70:LR_Kick Beat Drop.wav
+320,192,61665,128,0,61971:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,61971,128,0,62277:0:0:0:70:LR_Kick Beat Drop.wav
+192,192,62277,128,0,62583:0:0:0:70:LR_Kick Beat Drop.wav
+448,192,62583,1,0,0:0:0:0:
+320,192,63196,128,0,63502:0:0:0:0:
+192,192,63502,128,0,63808:0:0:0:70:LR_Snare Hit.wav
+448,192,63808,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,64114,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,64420,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,64726,1,0,0:0:0:70:LR_Snare Hit.wav
+448,192,65032,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,65339,1,0,0:0:0:70:LR_Snare Hit.wav
+64,192,65645,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,65951,1,0,0:0:0:70:LR_Snare Hit.wav
+448,192,66257,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,66563,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,66869,128,0,67175:0:0:0:70:LR_Kick Beat Drop.wav
+192,192,67175,128,0,67481:0:0:0:70:LR_Snare Hit.wav
+448,192,67481,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,67788,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,68094,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,68400,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,68553,1,0,0:0:0:70:HHOpen.wav
+64,192,68706,128,0,69012:0:0:0:70:LR_Kick Beat Drop.wav
+192,192,69012,1,0,0:0:0:70:LR_Snare Hit.wav
+448,192,69318,128,0,69624:0:0:0:70:LR_Kick Beat Drop.wav
+192,192,69624,128,0,69930:0:0:0:70:LR_Snare Hit.wav
+320,192,69930,128,0,70237:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,70237,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,70543,128,0,70849:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,70849,128,0,71155:0:0:0:70:LR_Snare Hit.wav
+448,192,71155,128,0,71461:0:0:0:70:LR_Kick Beat Drop.wav
+320,192,71461,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,71767,128,0,72073:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,72073,128,0,72379:0:0:0:70:LR_Snare Hit.wav
+448,192,72379,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,72532,128,0,72992:0:0:0:70:HHOpen.wav
+64,192,72992,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,73145,1,0,0:0:0:70:HHOpen.wav
+448,192,73298,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,73451,1,0,0:0:0:70:HHOpen.wav
+192,192,73604,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,73910,1,0,0:0:0:70:LR_Snare Hit.wav
+448,192,74216,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,74522,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,74828,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,75135,1,0,0:0:0:70:LR_Snare Hit.wav
+448,192,75441,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,75747,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,76053,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,76359,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,76665,128,0,76971:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,76971,128,0,77277:0:0:0:70:LR_Snare Hit.wav
+448,192,77277,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,77583,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,77890,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,78196,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,78349,1,0,0:0:0:70:HHOpen.wav
+192,192,78502,128,0,78808:0:0:0:70:LR_Kick Beat Drop.wav
+448,192,78808,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,79114,128,0,79420:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,79420,128,0,79726:0:0:0:70:LR_Snare Hit.wav
+192,192,79726,128,0,80032:0:0:0:70:LR_Kick Beat Drop.wav
+448,192,80032,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,80339,128,0,80645:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,80645,128,0,80951:0:0:0:70:LR_Snare Hit.wav
+192,192,80951,128,0,81257:0:0:0:70:LR_Kick Beat Drop.wav
+320,192,81257,1,0,0:0:0:70:LR_Snare Hit.wav
+448,192,81563,128,0,81869:0:0:0:70:LR_Kick Beat Drop.wav
+64,192,81869,128,0,82175:0:0:0:70:LR_Snare Hit.wav
+192,192,82328,128,0,82788:0:0:0:0:
+448,192,82788,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,82941,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,83094,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,83247,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,83400,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,84624,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,85237,1,0,0:0:0:30:LR_Snare Hit.wav
+192,192,85849,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,87073,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,87379,1,0,0:0:0:0:
+320,192,87532,1,0,0:0:0:70:HHOpen.wav
+192,192,87686,1,0,0:0:0:30:LR_Snare Hit.wav
+448,192,87992,1,0,0:0:0:0:
+64,192,88298,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,88604,1,0,0:0:0:0:
+320,192,88910,1,0,0:0:0:30:LR_Snare Hit.wav
+64,192,89216,1,0,0:0:0:0:
+192,192,89369,1,0,0:0:0:70:HHOpen.wav
+320,192,89522,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,90441,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,90594,1,0,0:0:0:70:HHOpen.wav
+192,192,90747,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,91971,128,0,92583:0:0:0:50:LR_Kick Beat Drop.wav
+448,192,92583,128,0,93196:0:0:0:70:LR_Kick Beat Drop.wav
+192,192,93196,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,93502,1,0,0:0:0:70:LR_Snare Hit.wav
+64,192,93808,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,94114,1,0,0:0:0:70:LR_Snare Hit.wav
+64,192,94420,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,94726,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,95032,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,95339,1,0,0:0:0:70:LR_Snare Hit.wav
+64,192,95645,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,95951,1,0,0:0:0:70:LR_Snare Hit.wav
+448,192,96257,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,96563,1,0,0:0:0:70:LR_Snare Hit.wav
+64,192,96869,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,97175,1,0,0:0:0:70:LR_Snare Hit.wav
+448,192,97328,1,0,0:0:0:70:HHOpen.wav
+320,192,97481,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,97788,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,98094,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+64,192,98400,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,98706,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,99012,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,99165,1,0,0:0:0:70:HHOpen.wav
+192,192,99318,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,99624,1,0,0:0:0:70:LR_Snare Hit.wav
+64,192,99930,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,100237,1,0,0:0:0:70:LR_Snare Hit.wav
+192,192,100390,1,0,0:0:0:70:HHOpen.wav
+64,192,100543,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+320,192,100849,1,0,0:0:0:70:LR_Snare Hit.wav
+64,192,101155,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,101461,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,101767,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+192,192,101920,1,0,0:0:0:70:HHOpen.wav
+448,192,102226,1,0,0:0:0:70:HHOpen.wav
+64,192,102379,1,0,0:0:0:70:LR_Snare Hit.wav
+320,192,102532,1,0,0:0:0:70:HHOpen.wav
+192,192,102686,1,0,0:0:0:70:LR_Kick Beat Drop.wav
+448,192,102839,1,0,0:0:0:70:HHOpen.wav
+64,192,102992,1,0,0:0:0:0:
+64,192,103451,1,0,0:0:0:0:
+448,192,104216,128,0,104828:0:0:0:0:
+192,192,104828,128,0,105441:0:0:0:0:
+320,192,105441,1,0,0:0:0:0:
+320,192,105900,1,0,0:0:0:0:
+64,192,106665,128,0,107277:0:0:0:0:
+448,192,107277,128,0,107890:0:0:0:0:
+192,192,107890,1,0,0:0:0:0:
+192,192,108349,1,0,0:0:0:0:
+64,192,109114,128,0,109726:0:0:0:0:
+320,192,109726,128,0,110339:0:0:0:0:
+192,192,110339,1,0,0:0:0:0:
+192,192,110798,1,0,0:0:0:0:
+448,192,110951,128,0,111563:0:0:0:0:
+64,192,111563,128,0,112175:0:0:0:0:
+320,192,112328,128,0,112788:0:0:0:0:
+64,192,112788,1,0,0:0:0:0:

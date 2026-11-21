@@ -6,6 +6,13 @@
 - 곡·기능 추가: 부 버전
 - 버그 수정·UI 다듬기: 수 버전
 
+## 0.2.1 — 2026-11-21
+
+### 삭제
+
+- DEMON'S SHOT (Trailer Version) 곡과 5개 4키 채보 삭제
+- Lemon's Panty Shots Selections 곡과 18개 4키 채보 삭제
+
 ## 0.2.0 — 2026-11-21
 
 ### 추가

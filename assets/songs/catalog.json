@@ -5343,7 +5343,7 @@
       "838465_audio_2f8521fa.mp3",
       "838465_audio_2f8521fa.mp3"
     ],
-    "background": "838465_background_2efde8e8.jpg",
+    "background": "838465_official_cover.jpg",
     "video": null,
     "chart_names": [
       "838465_2_5e5fdd8f",
@@ -5408,7 +5408,13 @@
         "bpm": 243,
         "length": 107
       }
-    ]
+    ],
+    "map_background": "838465_background_2efde8e8.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=znaGTU3ERCY",
+      "video_title": "Bison Charge - Umeboshi Chazuke",
+      "channel": "Fukushuu Channel"
+    }
   },
   {
     "id": "400078",
@@ -5420,7 +5426,7 @@
     "audio": [
       "400078_audio_362e0c63.mp3"
     ],
-    "background": "400078_background_2b09a737.jpg",
+    "background": "400078_official_cover.jpg",
     "video": null,
     "chart_names": [
       "400078_0_60e11733"
@@ -5437,7 +5443,13 @@
         "bpm": 520,
         "length": 405
       }
-    ]
+    ],
+    "map_background": "400078_background_2b09a737.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=VJFNcHgQ4HM",
+      "video_title": "黒皇帝 - Galaxy Collapse",
+      "channel": "Kurokotei / 黒皇帝"
+    }
   },
   {
     "id": "277421",
@@ -5451,7 +5463,7 @@
       "277421_audio_29b1e8f0.mp3",
       "277421_audio_29b1e8f0.mp3"
     ],
-    "background": "277421_background_edf66a53.jpg",
+    "background": "277421_official_cover.jpg",
     "video": null,
     "chart_names": [
       "277421_1_606e5591",
@@ -5476,7 +5488,13 @@
         "bpm": 154,
         "length": 187
       }
-    ]
+    ],
+    "map_background": "277421_background_edf66a53.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=6-wEAeNcA_A",
+      "video_title": "Lindsey Stirling - Senbonzakura (Kurousa Cover)",
+      "channel": "Lindsey Stirling"
+    }
   },
   {
     "id": "2558979",
@@ -5494,7 +5512,7 @@
       "2558979_audio_d0928ac9.ogg",
       "2558979_audio_d0928ac9.ogg"
     ],
-    "background": "2558979_background_97493ae5.jpg",
+    "background": "2558979_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2558979_1_e02a076c",
@@ -5535,7 +5553,13 @@
         "bpm": 168,
         "length": 199
       }
-    ]
+    ],
+    "map_background": "2558979_background_97493ae5.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=3_0Ut2tlxLM",
+      "video_title": "아카네 리제(Akane Lize) | ‘Festa!’",
+      "channel": "아카네 리제 AKANE LIZE"
+    }
   },
   {
     "id": "2555177",
@@ -5553,7 +5577,7 @@
       "2555177_audio_2f8521fa.mp3",
       "2555177_audio_2f8521fa.mp3"
     ],
-    "background": "2555177_background_3aadae15.png",
+    "background": "2555177_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2555177_0_98a543cf",
@@ -5594,7 +5618,13 @@
         "bpm": 140,
         "length": 172
       }
-    ]
+    ],
+    "map_background": "2555177_background_3aadae15.png",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=oAa_PoRopSs",
+      "video_title": "Rumor ルーマー (Police Piccadilly) / 아오쿠모 린(Aokumo Rin) Cover",
+      "channel": "아오쿠모 린 AOKUMO RIN"
+    }
   },
   {
     "id": "2637990",
@@ -5610,7 +5640,7 @@
       "2637990_audio_2f8521fa.mp3",
       "2637990_audio_2f8521fa.mp3"
     ],
-    "background": "2637990_background_0c23f6fb.jpg",
+    "background": "2637990_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2637990_1_73b56f15",
@@ -5643,7 +5673,13 @@
         "bpm": 160,
         "length": 247
       }
-    ]
+    ],
+    "map_background": "2637990_background_0c23f6fb.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=SddbtLOBa8A",
+      "video_title": "Horang pungryuga┃Cover by Raon Lee",
+      "channel": "Raon"
+    }
   },
   {
     "id": "2555261",
@@ -5661,7 +5697,7 @@
       "2555261_audio_2f8521fa.mp3",
       "2555261_audio_2f8521fa.mp3"
     ],
-    "background": "2555261_background_3aadae15.png",
+    "background": "2555261_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2555261_0_c031a1bf",
@@ -5702,7 +5738,13 @@
         "bpm": 208,
         "length": 192
       }
-    ]
+    ],
+    "map_background": "2555261_background_3aadae15.png",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=lfxl4YlY0lE",
+      "video_title": "용사(YOASOBI) / 유즈하 리코(Yuzuha Riko) cover",
+      "channel": "유즈하 리코 YUZUHA RIKO"
+    }
   },
   {
     "id": "2595298",
@@ -5720,7 +5762,7 @@
       "2595298_audio_2f8521fa.mp3",
       "2595298_audio_2f8521fa.mp3"
     ],
-    "background": "2595298_background_3aadae15.png",
+    "background": "2595298_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2595298_1_c51879ff",
@@ -5761,7 +5803,13 @@
         "bpm": 158,
         "length": 244
       }
-    ]
+    ],
+    "map_background": "2595298_background_3aadae15.png",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=ajDAmJYPQ-U",
+      "video_title": "藍璃かんな(Airi Kanna) | ‘最終花’",
+      "channel": "Airi Kanna"
+    }
   },
   {
     "id": "2558358",
@@ -5781,7 +5829,7 @@
       "2558358_audio_d0928ac9.ogg",
       "2558358_audio_d0928ac9.ogg"
     ],
-    "background": "2558358_background_accf102c.jpg",
+    "background": "2558358_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2558358_0_d8ac128d",
@@ -5830,7 +5878,13 @@
         "bpm": 190,
         "length": 202
       }
-    ]
+    ],
+    "map_background": "2558358_background_accf102c.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=XR81lQrRceg",
+      "video_title": "스텔라이브 (StelLive) Cliché | '유성우'",
+      "channel": "스텔라이브 STELLIVE OFFICIAL"
+    }
   },
   {
     "id": "2597490",
@@ -5852,7 +5906,7 @@
       "2597490_audio_2f8521fa.mp3",
       "2597490_audio_2f8521fa.mp3"
     ],
-    "background": "2597490_background_34e0e5a9.jpg",
+    "background": "2597490_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2597490_1_01ccdc2c",
@@ -5909,7 +5963,13 @@
         "bpm": 120,
         "length": 108
       }
-    ]
+    ],
+    "map_background": "2597490_background_34e0e5a9.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=TrNzpOgq1PI",
+      "video_title": "imase - NIGHT DANCER / THE FIRST TAKE",
+      "channel": "THE FIRST TAKE"
+    }
   },
   {
     "id": "2340442",
@@ -5925,7 +5985,7 @@
       "2340442_audio_d0928ac9.ogg",
       "2340442_audio_d0928ac9.ogg"
     ],
-    "background": "2340442_background_31176b3b.jpg",
+    "background": "2340442_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2340442_1_bfec4d83",
@@ -5958,7 +6018,13 @@
         "bpm": 205,
         "length": 136
       }
-    ]
+    ],
+    "map_background": "2340442_background_31176b3b.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=rjLPvpNxtRI",
+      "video_title": "[MIRRORED] DECO*27 - TELEPATHY feat. Hatsune Miku Dance Choreography",
+      "channel": "NIGHT CH."
+    }
   },
   {
     "id": "1213119",
@@ -5978,7 +6044,7 @@
       "1213119_audio_2f8521fa.mp3",
       "1213119_audio_2f8521fa.mp3"
     ],
-    "background": "1213119_background_f6db0943.jpg",
+    "background": "1213119_official_cover.jpg",
     "video": null,
     "chart_names": [
       "1213119_1_5961d344",
@@ -6027,7 +6093,13 @@
         "bpm": 186,
         "length": 97
       }
-    ]
+    ],
+    "map_background": "1213119_background_f6db0943.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=WhUgoaSNPmQ",
+      "video_title": "【IA】Six Trillion Years and Overnight Story【VOCALOID-PV】",
+      "channel": "reddevils500a"
+    }
   },
   {
     "id": "301331",
@@ -6045,7 +6117,7 @@
       "301331_audio_26fa002f.mp3",
       "301331_audio_26fa002f.mp3"
     ],
-    "background": "301331_background_f7b7e760.jpg",
+    "background": "301331_official_cover.jpg",
     "video": null,
     "chart_names": [
       "301331_3_d7a4f5ae",
@@ -6086,7 +6158,13 @@
         "bpm": 185,
         "length": 172
       }
-    ]
+    ],
+    "map_background": "301331_background_f7b7e760.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=G1iWc9jbYlY",
+      "video_title": "[EngSub] Asu no Yozora Shoukaihan [Yuaru]",
+      "channel": "kray"
+    }
   },
   {
     "id": "2403602",
@@ -6106,7 +6184,7 @@
       "2403602_audio_f2f65501.mp3",
       "2403602_audio_50af0879.mp3"
     ],
-    "background": "2403602_background_97493ae5.jpg",
+    "background": "2403602_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2403602_4_35ccdc1c",
@@ -6155,7 +6233,13 @@
         "bpm": 202,
         "length": 96
       }
-    ]
+    ],
+    "map_background": "2403602_background_97493ae5.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=9Lq_bF4yirY",
+      "video_title": "THIS ISN'T FAIR \"Loveit\" [9Lana Reaction]",
+      "channel": "parkerv9d"
+    }
   },
   {
     "id": "2547173",
@@ -6173,7 +6257,7 @@
       "2547173_audio_2f8521fa.mp3",
       "2547173_audio_2f8521fa.mp3"
     ],
-    "background": "2547173_background_88889f7c.jpg",
+    "background": "2547173_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2547173_3_b040f23e",
@@ -6214,7 +6298,13 @@
         "bpm": 168,
         "length": 231
       }
-    ]
+    ],
+    "map_background": "2547173_background_88889f7c.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=Z_jbvUnQOqs",
+      "video_title": "[한글자막] 프로포즈 (propose) - 9Lana",
+      "channel": "쿠이누"
+    }
   },
   {
     "id": "741355",
@@ -6260,7 +6350,7 @@
       "741355_audio_aa4f495f.mp3",
       "741355_audio_998e6bf7.mp3"
     ],
-    "background": "741355_background_cea5780d.jpg",
+    "background": "741355_official_cover.jpg",
     "video": null,
     "chart_names": [
       "741355_17_ea99f2f8",
@@ -6413,7 +6503,13 @@
         "bpm": 290,
         "length": 171
       }
-    ]
+    ],
+    "map_background": "741355_background_cea5780d.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=L8ZPp3EvKYQ",
+      "video_title": "Coi Leray - Lemon Cars (Official Music Video)",
+      "channel": "Coi Leray"
+    }
   },
   {
     "id": "2555047",
@@ -6433,7 +6529,7 @@
       "2555047_audio_70a0699e.mp3",
       "2555047_audio_fd8017c9.ogg"
     ],
-    "background": "2555047_background_b8fd46c5.jpg",
+    "background": "2555047_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2555047_0_27afc844",
@@ -6482,7 +6578,13 @@
         "bpm": 126,
         "length": 64
       }
-    ]
+    ],
+    "map_background": "2555047_background_b8fd46c5.jpg",
+    "official_art": {
+      "video_url": "https://www.youtube.com/watch?v=OWDcn7hl16A",
+      "video_title": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]",
+      "channel": "Aiobahn"
+    }
   },
   {
     "id": "2641761",
@@ -6498,7 +6600,7 @@
       "2641761_audio_2f8521fa.mp3",
       "2641761_audio_2f8521fa.mp3"
     ],
-    "background": "2641761_background_3aadae15.png",
+    "background": "2641761_official_cover.jpg",
     "video": null,
     "chart_names": [
       "2641761_2_831bb59e",
@@ -6531,6 +6633,12 @@
         "bpm": 126,
         "length": 109
       }
-    ]
+    ],
+    "map_background": "2641761_background_3aadae15.png",
+    "official_art": {
+      "video_url": "https://music.apple.com/us/album/demons-shot-single/6813022242",
+      "video_title": "DEMON'S SHOT - Single",
+      "channel": "Aiobahn +81 & DEMONDICE"
+    }
   }
 ]

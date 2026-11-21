@@ -1,13 +1,13 @@
 """Bump OFFSET's semantic version and prepend an entry to CHANGELOG.md.
 
 Usage:
-    python scripts/new_update.py 0.1.1 "곡 선택 애니메이션 개선" "새 곡 3개 추가"
+    python scripts/new_update.py 0.1.1 --added "새 곡 3개" --adjusted "판정 조정"
 """
 
 from __future__ import annotations
 
+import argparse
 import re
-import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -19,10 +19,18 @@ VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+$")
 
 
 def main() -> None:
-    if len(sys.argv) < 3:
-        raise SystemExit("Usage: python scripts/new_update.py 0.1.1 \"변경 내용\" [\"변경 내용\" ...]")
-
-    version, *changes = sys.argv[1:]
+    parser = argparse.ArgumentParser(description="버전과 분류된 업데이트 로그를 함께 갱신합니다.")
+    parser.add_argument("version")
+    parser.add_argument("--added", action="append", default=[], metavar="내용")
+    parser.add_argument("--removed", action="append", default=[], metavar="내용")
+    parser.add_argument("--changed", action="append", default=[], metavar="내용")
+    parser.add_argument("--adjusted", action="append", default=[], metavar="내용")
+    parser.add_argument("--fixed", action="append", default=[], metavar="내용")
+    args = parser.parse_args()
+    version = args.version
+    groups = (("추가", args.added), ("삭제", args.removed), ("기능 변경", args.changed), ("조정", args.adjusted), ("수정", args.fixed))
+    if not any(items for _, items in groups):
+        raise SystemExit("추가·삭제·기능 변경·조정·수정 중 최소 한 항목을 입력하세요.")
     if not VERSION_PATTERN.fullmatch(version):
         raise SystemExit("버전은 0.0.0 형식이어야 합니다.")
 
@@ -34,7 +42,8 @@ def main() -> None:
 
     VERSION_FILE.write_text(f'"""Single source of truth for the game\'s release version."""\n\nVERSION = "{version}"\n', encoding="utf-8")
     changelog = CHANGELOG.read_text(encoding="utf-8")
-    section = f"## {version} — {datetime.now():%Y-%m-%d}\n\n" + "\n".join(f"- {change}" for change in changes) + "\n\n"
+    details = "\n".join(f"### {name}\n\n" + "\n".join(f"- {item}" for item in items) for name, items in groups if items)
+    section = f"## {version} — {datetime.now():%Y-%m-%d}\n\n{details}\n\n"
     index = changelog.find("## ")
     if index < 0:
         raise SystemExit("CHANGELOG.md에 버전 섹션이 없습니다.")

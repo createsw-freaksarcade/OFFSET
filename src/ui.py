@@ -11,6 +11,7 @@ from .records import SongRecord
 from .settings import GameSettings
 from .note import FallingNote, draw_judgement_targets
 from .audio_info import audio_duration, format_duration
+from .update_log import load_update_log
 
 MUTED, PANEL, PANEL_DIM = (173, 175, 172), (28, 29, 29), (36, 38, 38)
 BLUE, LINE = (176, 211, 224), (91, 94, 94)
@@ -340,11 +341,11 @@ def draw_top_nav(surface, fonts, active):
     pygame.draw.line(surface, LINE, (0, 64), (SCREEN_WIDTH, 64), 1)
     text(surface, GAME_TITLE, editorial_font(28, True), 39, 15, (244, 239, 227))
     pygame.draw.line(surface, LINE, (280, 17), (280, 48), 1)
-    for index, (key, label) in enumerate((("songs", "곡 선택"), ("settings", "설정"), ("help", "도움말"))):
+    for index, (key, label) in enumerate((("songs", "곡 선택"), ("settings", "설정"), ("updates", "업데이트"), ("help", "도움말"))):
         x = 355 + index * 145
         text(surface, label, ui_font(18, key == active), x, 22, WHITE if key == active else MUTED)
         if key == active:
-            pygame.draw.rect(surface, BLUE, (x - 4, 61, 77, 2))
+            pygame.draw.rect(surface, BLUE, (x - 4, 61, 92, 2))
 
 
 def draw_art(surface, rect, selected=True, accent=(55, 125, 235), image_path=None):
@@ -526,10 +527,10 @@ def _draw_song_select_editorial(surface, record, speed, difficulty_index, songs,
     text(surface, GAME_TITLE, editorial_font(31), 34, 8, ink)
     pygame.draw.line(surface, LINE, (207, 12), (207, 54), 1)
     text(surface, "곡 선택", ui_font(18), 232, 20, ink)
-    for index, label in enumerate(("설정", "도움말")):
-        x = 806 + index * 154
+    for index, label in enumerate(("설정", "업데이트", "도움말")):
+        x = 740 + index * 160
         fitted_centered(surface, label, ui_font(17), x + 61, 34, 120, ink)
-        if index < 1:
+        if index < 2:
             pygame.draw.line(surface, LINE, (x + 142, 16), (x + 142, 52), 1)
     filters = (("ALL", "전체"), ("FAVORITE", "즐겨찾기"), ("RECENT", "최근"), ("DIFFICULTY", "난이도"), ("RANK", "랭크"))
     old_clip = surface.get_clip()
@@ -995,6 +996,35 @@ def draw_help(surface, fonts):
         pygame.draw.line(surface, LINE, (80, y + 94), (1190, y + 94), 1)
         text(surface, title, fonts["menu"], 82, y)
         fitted(surface, description, fonts["small"], 82, y + 40, 1120, MUTED)
+
+
+def draw_updates(surface, fonts, page: int = 0):
+    draw_background(surface)
+    draw_top_nav(surface, fonts, "updates")
+    entries = load_update_log()
+    text(surface, "업데이트 로그", fonts["title"], 52, 92, (244, 239, 227))
+    text(surface, "추가 · 삭제 · 기능 변경 · 조정 내역", fonts["small"], 54, 133, MUTED)
+    pygame.draw.line(surface, LINE, (52, 164), (1225, 164), 1)
+    visible = entries[max(0, page) * 2:max(0, page) * 2 + 2]
+    if not visible:
+        text(surface, "표시할 업데이트가 없습니다.", fonts["menu"], 82, 220, MUTED)
+        return
+    colors = {"추가": BLUE, "삭제": (222, 133, 126), "기능 변경": (211, 190, 129), "조정": (171, 204, 164), "수정": (171, 204, 164), "첫 공개 빌드": BLUE}
+    y = 198
+    for entry in visible:
+        text(surface, f"v{entry['version']}", editorial_font(31, True), 80, y, (244, 239, 227))
+        text(surface, entry["date"], fonts["small"], 250, y + 12, MUTED)
+        y += 49
+        for category, items in entry["groups"]:
+            text(surface, category, fonts["small"], 100, y, colors.get(category, (213, 215, 208)))
+            y += 27
+            for item in items[:4]:
+                fitted(surface, f"· {item}", fonts["small"], 128, y, 1010, (222, 220, 214))
+                y += 25
+        pygame.draw.line(surface, LINE, (80, y + 12), (1192, y + 12), 1)
+        y += 44
+    total_pages = max(1, (len(entries) + 1) // 2)
+    fitted(surface, f"← →  버전 이동     {page + 1} / {total_pages}", fonts["small"], 80, 678, 500, MUTED)
 
 
 def draw_result(surface, fonts, state, title: str = "", artist: str = "", difficulty: str = "", art_path=None, failed: bool = False):

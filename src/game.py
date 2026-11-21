@@ -17,7 +17,8 @@ from .note import FallingNote, _target_sprite, draw_judgement_targets
 from .records import SongRecord, load_all_records, load_favorites, load_record, save_record, toggle_favorite
 from .settings import GameSettings
 from .song_intro import INTRO_DURATION_MS, SongIntro
-from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_help, draw_pause, draw_play_preview, draw_records, draw_result, draw_resume_countdown, draw_settings, draw_song_select_v2, draw_title, fitted_centered, fitted, text, editorial_font, rendered_text, preload_song_art, rank_for_accuracy, settings_rows, song_list_rows, title_menu_rect
+from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_help, draw_pause, draw_play_preview, draw_records, draw_result, draw_resume_countdown, draw_settings, draw_song_select_v2, draw_title, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, preload_song_art, rank_for_accuracy, settings_rows, song_list_rows, title_menu_rect
+from .update_log import load_update_log
 from .video_background import VideoBackground
 
 
@@ -138,7 +139,8 @@ class RhythmGame:
         self.title_seek_base = 0.0
         self.title_position = 0.0
         self.title_dragging = False
-        self.nav_modes = ["songs", "settings", "help"]
+        self.nav_modes = ["songs", "settings", "updates", "help"]
+        self.update_page = 0
         self.running = True
         self.notes: list[FallingNote] = []
         self.note_times: list[int] = []
@@ -186,7 +188,7 @@ class RhythmGame:
     @mode.setter
     def mode(self, value: str) -> None:
         old = getattr(self, "_mode", None)
-        if old is not None and old != value and value in {"title", "songs", "settings", "records", "help"}:
+        if old is not None and old != value and value in {"title", "songs", "settings", "records", "updates", "help"}:
             self.transition_frame = self.screen.copy()
             self.transition_started = pygame.time.get_ticks()
         self._mode = value
@@ -267,7 +269,7 @@ class RhythmGame:
             if len(self.current_song[3]) > 4 and 591 <= x <= 637 and 495 <= y <= 535:
                 return pygame.Rect(591, 495, 46, 40)
             if 18 <= y <= 51:
-                for start in (806, 960):
+                for start in (740, 900, 1060):
                     if start <= x < start + 125:
                         return pygame.Rect(start, 18, 125, 34)
             return None
@@ -330,7 +332,7 @@ class RhythmGame:
     def draw_button_hover(self) -> None:
         if self.mode == "title":
             return
-        if self.mode not in {"title", "songs", "play_preview", "settings", "records", "help", "pause", "result"}:
+        if self.mode not in {"title", "songs", "play_preview", "settings", "records", "updates", "help", "pause", "result"}:
             self.hover_rect = None
             self.hover_strength = 0.0
             return
@@ -1155,7 +1157,7 @@ class RhythmGame:
             return
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             x, y = self.screen_point(event.pos)
-            if self.mode in {"title", "songs", "play_preview", "settings", "records", "help", "pause", "result"} and self.button_rect(event) is None:
+            if self.mode in {"title", "songs", "play_preview", "settings", "records", "updates", "help", "pause", "result"} and self.button_rect(event) is None:
                 return
             if self.mode == "title" and 340 <= x <= 632 and 548 <= y <= 563:
                 self.title_dragging = True
@@ -1195,7 +1197,7 @@ class RhythmGame:
                 return
             if y <= 65 and self.mode in self.nav_modes:
                 if self.mode == "songs":
-                    for start, target in ((806, "settings"), (960, "help")):
+                    for start, target in ((740, "settings"), (900, "updates"), (1060, "help")):
                         if start <= x < start + 125:
                             self.menu_origin = "songs"
                             self.mode = target
@@ -1301,7 +1303,7 @@ class RhythmGame:
                 self.intro_previous = None
             if self.mode == "play_preview":
                 self.mode = "songs"
-            elif self.mode in ("settings", "records", "help"):
+            elif self.mode in ("settings", "records", "updates", "help"):
                 self.mode = self.menu_origin
             elif self.mode == "songs":
                 self.music.stop()
@@ -1363,6 +1365,12 @@ class RhythmGame:
             elif event.key == pygame.K_LEFT: self.adjust_setting(-1)
             elif event.key == pygame.K_RIGHT: self.adjust_setting(1)
             elif event.key == pygame.K_RETURN and self.setting_key == "key_bindings": self.binding_lane = 0
+        elif self.mode == "updates":
+            pages = max(1, (len(load_update_log()) + 1) // 2)
+            if event.key == pygame.K_UP: self.update_page = max(0, self.update_page - 1)
+            elif event.key == pygame.K_DOWN: self.update_page = min(pages - 1, self.update_page + 1)
+            elif event.key == pygame.K_RIGHT: self.switch_nav(1)
+            elif event.key == pygame.K_LEFT: self.switch_nav(-1)
         elif self.mode in ("records", "help"):
             if event.key == pygame.K_RIGHT: self.switch_nav(1)
             elif event.key == pygame.K_LEFT: self.switch_nav(-1)
@@ -1447,6 +1455,7 @@ class RhythmGame:
             elif self.mode == "play_preview":
                 draw_play_preview(self.screen, self.fonts, self.settings, self.current_display_song, self.difficulty_name, self.play_preview_selection, pygame.time.get_ticks(), self.play_modes)
             elif self.mode == "records": draw_records(self.screen, self.fonts, self.record, self.current_song[0], self.difficulty_name, len(self.chart))
+            elif self.mode == "updates": draw_updates(self.screen, self.fonts, self.update_page)
             elif self.mode == "help": draw_help(self.screen, self.fonts)
             elif self.mode == "intro":
                 self.draw_song_intro()
@@ -1500,6 +1509,6 @@ class RhythmGame:
             # report rate, and lower render latency keeps those reports timely.
             # A paced 240 Hz presentation is smoother than an uncapped loop:
             # it prevents uneven frame bursts while retaining low input latency.
-            self.clock.tick(240 if self.mode in ("playing", "preroll", "countdown", "lead_in") else 120 if self.mode in ("title", "songs", "settings", "records", "help") else 60)
+            self.clock.tick(240 if self.mode in ("playing", "preroll", "countdown", "lead_in") else 120 if self.mode in ("title", "songs", "settings", "records", "updates", "help") else 60)
         pygame.mouse.set_visible(True)
         self.video.close(); pygame.quit()

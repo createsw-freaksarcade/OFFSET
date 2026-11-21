@@ -98,27 +98,9 @@ def rank_for_accuracy(accuracy: float, has_record: bool = True) -> str:
 
 
 def title_menu_rect(index: int, expanded: int | None = None, progress: float = 0.0) -> pygame.Rect:
-    progress = max(0.0, min(1.0, progress))
-    # Preserve the outer endpoints. Neighbours yield more space than distant
-    # rows, so the active entry visibly pushes the surrounding menu.
-    base = 70
-    extra = round(40 * progress) if expanded is not None else 0
-    heights = [base] * 4
-    if expanded is not None:
-        heights[expanded] += extra
-        others = [i for i in range(4) if i != expanded]
-        weights = {other: 4 - abs(other - expanded) for other in others}
-        total = sum(weights.values())
-        shares = {other: extra * weights[other] // total for other in others}
-        remainder = extra - sum(shares.values())
-        for other in sorted(others, key=lambda i: (abs(i - expanded), i))[:remainder]:
-            shares[other] += 1
-        for other in others:
-            heights[other] -= shares[other]
-    gaps = (7, 7, 7)
-    y = 240 + sum(heights[:index]) + sum(gaps[:index])
-    # Each complete row follows the same diagonal rhythm as the hover shape.
-    return pygame.Rect(764 - index * 18, y, 494 - (3 - index) * 18, heights[index])
+    # The title layout keeps every menu edge perfectly stable; only the fill
+    # and ink change on hover, so the premium editorial grid never jitters.
+    return pygame.Rect(900, 154 + index * 104, 330, 82)
 
 
 def draw_title(surface, songs, song_index: int, selected: int, transition: float = 1.0, position: float = 0, duration: float = 0, paused: bool = False, hovered: int | None = None, hover_progress: float = 0.0) -> None:
@@ -135,78 +117,64 @@ def draw_title(surface, songs, song_index: int, selected: int, transition: float
 
 
 def draw_title_player(surface, position: float, duration: float, paused: bool):
-    left, right, y = 340, 632, 555
-    pygame.draw.line(surface, (90, 94, 93), (left, y), (right, y), 2)
+    left, right, y = 884, 1183, 660
+    pygame.draw.line(surface, (86, 91, 94), (left, y), (right, y), 2)
     fraction = max(0.0, min(1.0, position / duration)) if duration > 0 else 0.0
     x = round(left + (right - left) * fraction)
     if x > left: pygame.draw.line(surface, BLUE, (left, y), (x, y), 2)
-    pygame.draw.circle(surface, BLUE, (x, y), 4)
-    text(surface, format_duration(position), ui_font(12), 286, 548, MUTED)
-    fitted(surface, format_duration(duration), ui_font(12), 642, 548, 42, MUTED)
-    for x, label in ((425, "‹‹"), (482, "▶" if paused else "Ⅱ"), (539, "››")):
-        fitted_centered(surface, label, ui_font(20, True), x, 587, 38, (235, 232, 224))
+    pygame.draw.circle(surface, (244, 239, 227), (x, y), 5)
+    text(surface, format_duration(position), ui_font(11), 884, 671, MUTED)
+    fitted(surface, format_duration(duration), ui_font(11), 1144, 671, 40, MUTED)
+    for x, label in ((802, "‹"), (829, "▶" if paused else "Ⅱ"), (856, "›")):
+        fitted_centered(surface, label, ui_font(15, True), x, 676, 24, (235, 232, 224))
 
 
 def _draw_title(surface, songs, song_index: int, selected: int, transition: float = 1.0, hovered: int | None = None) -> None:
     draw_background(surface)
     song = songs[song_index]
-    rule = (174, 171, 163)
-    pygame.draw.line(surface, rule, (28, 17), (28, 704), 1)
-    pygame.draw.line(surface, rule, (28, 17), (1252, 17), 1)
+    rule = (194, 190, 180)
+    pygame.draw.line(surface, rule, (28, 14), (28, 704), 1)
+    pygame.draw.line(surface, rule, (28, 14), (1252, 14), 1)
     pygame.draw.line(surface, rule, (28, 704), (1252, 704), 1)
-    pygame.draw.line(surface, rule, (1252, 17), (1252, 704), 1)
+    pygame.draw.line(surface, rule, (1252, 14), (1252, 704), 1)
     draw_title_curve(surface)
-    smooth_polygon(surface, (58, 72, 79), ((1080, 18), (1251, 18), (1251, 127)))
-    smooth_polygon(surface, (58, 72, 79), ((29, 616), (29, 703), (157, 703)))
-    text(surface, "4 KEY   /   RHYTHM GAME", editorial_font(14), 58, 36, (228, 224, 214))
-    text(surface, GAME_TITLE, editorial_font(119, True), 66, 124, (244, 239, 227))
-    pygame.draw.line(surface, rule, (91, 293), (387, 293), 1)
-    for index in range(4):
-        pygame.draw.line(surface, (244, 239, 227), (401 + index * 18, 285), (411 + index * 18, 285), 5)
-    text(surface, "F O U R   K E Y   R H Y T H M", editorial_font(15), 90, 309, (228, 224, 214))
-    text(surface, "N O W   P L A Y I N G", editorial_font(14), 85, 381, (244, 239, 227))
-    pygame.draw.line(surface, rule, (310, 391), (642, 391), 1)
-    draw_art(surface, pygame.Rect(84, 415, 174, 174), image_path=song[5])
-    fitted(surface, song[0], editorial_font(31, True), 284, 433, 365, (244, 239, 227))
+    smooth_polygon(surface, (45, 57, 65), ((0, 0), (255, 0), (173, 100), (0, 100)))
+    smooth_polygon(surface, (40, 51, 61), ((414, 704), (603, 704), (698, 459), (576, 459)))
+    pygame.draw.line(surface, rule, (62, 309), (590, 309), 1)
+    text(surface, GAME_TITLE, editorial_font(110, True), 58, 126, (244, 239, 227))
+    text(surface, "F O U R   K E Y   R H Y T H M", editorial_font(16), 64, 291, (235, 231, 222))
+    pygame.draw.line(surface, rule, (503, 304), (646, 304), 1)
+    draw_art(surface, pygame.Rect(66, 376, 202, 202), image_path=song[5])
+    text(surface, "NOW PLAYING", editorial_font(13), 299, 396, (235, 231, 222))
+    pygame.draw.line(surface, rule, (299, 419), (642, 419), 1)
+    fitted(surface, song[0], editorial_font(31, True), 299, 447, 345, (244, 239, 227))
     preview_index = next((i for i, (audio, rate) in enumerate(zip(song[6], song[10])) if audio == song[2] and abs(rate - 1.0) < .001), 0)
     preview_artist = song[11][preview_index] if len(song) > 11 and preview_index < len(song[11]) else song[1]
-    fitted(surface, preview_artist, editorial_font(19), 286, 481, 360, (234, 229, 219))
-    pygame.draw.line(surface, rule, (86, 666), (1190, 666), 1)
-    text(surface, "INDEX   01", editorial_font(12), 89, 675, MUTED)
-    text(surface, f"v{VERSION}", editorial_font(11), 1148, 675, MUTED)
+    fitted(surface, preview_artist, editorial_font(19), 300, 501, 330, (234, 229, 219))
+    pygame.draw.line(surface, rule, (66, 598), (642, 598), 1)
+    pygame.draw.rect(surface, (19, 22, 24), (770, 589, 450, 104))
+    pygame.draw.rect(surface, rule, (770, 589, 450, 104), 1)
+    draw_art(surface, pygame.Rect(790, 606, 56, 56), image_path=song[5])
+    text(surface, "NOW PLAYING", editorial_font(11), 871, 605, (235, 231, 222))
+    fitted(surface, song[0], editorial_font(17, True), 871, 624, 300, (244, 239, 227))
+    text(surface, f"v{VERSION}", editorial_font(12), 48, 678, (220, 216, 205))
 
 
 def draw_title_menu(surface, hovered: int | None, progress: float) -> None:
-    """Expand the active row and push the following rows down."""
+    """Premium title actions: stable geometry with a crisp fill response."""
     progress = max(0.0, min(1.0, progress))
     eased = 1 - (1 - progress) ** 4
-    for index, label in enumerate(("게임 시작", "설정", "도움말", "종료")):
+    for index, label in enumerate(("PLAY", "SETTINGS", "UPDATE LOG", "EXIT")):
         rect = title_menu_rect(index, hovered, eased)
         active = hovered == index and eased > 0
         if active:
-            step = round(eased * 32)
-            if (index, step) not in _title_hover_card_cache:
-                height = 70 + round(40 * step / 32)
-                scale = ratio(surface)
-                factor = scale * 4
-                width = rect.width
-                high = native_pygame.Surface((round(width * factor), round(height * factor)), native_pygame.SRCALPHA)
-                vertices = [(round(x * factor), round(y * factor)) for x, y in
-                            ((22, 0), (width, 0), (width, height - 17), (0, height))]
-                native_pygame.gfxdraw.filled_polygon(high, vertices, (*BLUE, 255))
-                native_pygame.gfxdraw.aapolygon(high, vertices, (*BLUE, 255))
-                pixels = native_pygame.transform.smoothscale(high, (round(width * scale), round(height * scale)))
-                _title_hover_card_cache[(index, step)] = pygame.Surface.wrap(pixels, scale)
-            surface.blit(_title_hover_card_cache[(index, step)], rect.topleft)
-        text_y = rect.centery - 18
-        # Put the resting typography on the same diagonal axis as the blue
-        # expanded state; keep one anchor through the whole animation.
-        text(surface, f"0{index + 1}", editorial_font(19, True), rect.x + 45, text_y + 8, BLACK if active else MUTED)
-        text(surface, label, ui_font(25), rect.x + 131, text_y, BLACK if active else (244, 239, 227))
-        if active:
-            text(surface, "4 KEY" if index == 0 else "→", editorial_font(16), rect.x + 132 if index == 0 else rect.right - 67, text_y + 35, BLACK)
-        else:
-            pygame.draw.line(surface, (174, 171, 163), (rect.x + 45, rect.bottom - 4), (rect.right - 37, rect.bottom - 4), 1)
+            fill = pygame.Surface(rect.size, pygame.SRCALPHA)
+            fill.fill((*BLUE, round(230 * eased)))
+            surface.blit(fill, rect.topleft)
+        pygame.draw.rect(surface, (210, 207, 197), rect, 1)
+        if index == 0:
+            text(surface, "▶", ui_font(22, True), rect.x + 42, rect.centery - 14, BLACK if active else (244, 239, 227))
+        fitted_centered(surface, label, editorial_font(25), rect.centerx + (18 if index == 0 else 0), rect.centery, 245, BLACK if active else (244, 239, 227))
 
 
 def preload_song_art(songs):

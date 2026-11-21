@@ -229,10 +229,10 @@ class RhythmGame:
                 rect = self.title_button_rect(index)
                 if rect.collidepoint(x, y): return rect
         if self.mode == "title":
-            if 340 <= x <= 632 and 548 <= y <= 563: return pygame.Rect(340, 548, 292, 15)
-            for cx in (425, 482, 539):
-                if cx - 18 <= x <= cx + 18 and 573 <= y <= 601:
-                    return pygame.Rect(cx - 18, 573, 36, 28)
+            if 884 <= x <= 1183 and 652 <= y <= 668: return pygame.Rect(884, 652, 299, 16)
+            for cx in (802, 829, 856):
+                if cx - 12 <= x <= cx + 12 and 665 <= y <= 696:
+                    return pygame.Rect(cx - 12, 665, 24, 31)
         if self.mode == "play_preview":
             if 42 <= x <= 836 and 252 <= y < 582:
                 top = 252 + ((y - 252) // 55) * 55
@@ -633,7 +633,7 @@ class RhythmGame:
             self.mode = "settings"
         elif self.title_selection == 2:
             self.menu_origin = "title"
-            self.mode = "help"
+            self.mode = "updates"
         else:
             self.running = False
 
@@ -1149,27 +1149,27 @@ class RhythmGame:
             if self.title_dragging and self.mode == "title":
                 self.title_dragging = False
                 x, _ = self.screen_point(event.pos)
-                self.play_title_song(audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - 340) / 292)))
+                self.play_title_song(audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - 884) / 299)))
             return
         if event.type == pygame.MOUSEMOTION and self.title_dragging and self.mode == "title":
             x, _ = self.screen_point(event.pos)
-            self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - 340) / 292))
+            self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - 884) / 299))
             return
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             x, y = self.screen_point(event.pos)
             if self.mode in {"title", "songs", "play_preview", "settings", "records", "updates", "help", "pause", "result"} and self.button_rect(event) is None:
                 return
-            if self.mode == "title" and 340 <= x <= 632 and 548 <= y <= 563:
+            if self.mode == "title" and 884 <= x <= 1183 and 652 <= y <= 668:
                 self.title_dragging = True
-                self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - 340) / 292))
+                self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - 884) / 299))
                 return
-            if self.mode == "title" and 573 <= y <= 601:
-                if 407 <= x <= 443: self.change_title_song(-1)
-                elif 464 <= x <= 500:
+            if self.mode == "title" and 665 <= y <= 696:
+                if 790 <= x <= 814: self.change_title_song(-1)
+                elif 817 <= x <= 841:
                     self.title_paused = not self.title_paused
                     if self.title_paused: self.music.pause()
                     else: self.music.unpause()
-                elif 521 <= x <= 557: self.change_title_song(1)
+                elif 844 <= x <= 868: self.change_title_song(1)
                 return
             if self.mode == "title":
                 for index in range(4):

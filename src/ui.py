@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from .rendering import pygame, raw, ratio
+from .version import VERSION
 import pygame as native_pygame
 import math
 import random
@@ -171,6 +172,7 @@ def _draw_title(surface, songs, song_index: int, selected: int, transition: floa
     fitted(surface, preview_artist, editorial_font(19), 286, 481, 360, (234, 229, 219))
     pygame.draw.line(surface, rule, (86, 666), (1190, 666), 1)
     text(surface, "INDEX   01", editorial_font(12), 89, 675, MUTED)
+    text(surface, f"v{VERSION}", editorial_font(11), 1148, 675, MUTED)
 
 
 def draw_title_menu(surface, hovered: int | None, progress: float) -> None:

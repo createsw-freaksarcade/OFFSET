@@ -5,6 +5,8 @@ import re
 import sys
 from pathlib import Path
 
+from .version import VERSION
+
 # PyInstaller exposes bundled assets through _MEIPASS; regular Python keeps
 # using the project root.  Both builds therefore resolve the same assets path.
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))

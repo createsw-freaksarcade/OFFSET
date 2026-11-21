@@ -52,6 +52,16 @@ def compact(value: str) -> str:
     return re.sub(r"[^a-z0-9가-힣ぁ-んァ-ン一-龥]", "", value.casefold())
 
 
+def title_variants(value: str) -> set[str]:
+    """Allow harmless catalog decorations without accepting another song."""
+    lowered = value.casefold()
+    base = re.sub(r"\([^)]*\)|\[[^]]*\]", " ", lowered)
+    base = re.sub(r"\bfeat\.?\s+.*$", " ", base)
+    base = re.sub(r"\b(?:cut\s*ver(?:sion)?|tv\s*size|cover|4k\s*pack)\b", " ", base)
+    options = {compact(value), compact(base)}
+    return {item for item in options if len(item) >= 5}
+
+
 def candidates(title: str, artist: str) -> list[dict[str, str]]:
     # Keep the artist and title only. Appending English marketing terms makes
     # YouTube skip many Korean/Japanese cover uploads from the actual artist.
@@ -75,14 +85,14 @@ def candidates(title: str, artist: str) -> list[dict[str, str]]:
 
 
 def choose(rows: list[dict[str, str]], title: str, artist: str) -> dict[str, str] | None:
-    title_key, artist_key = compact(title), compact(artist)
-    title_matches = [row for row in rows if title_key and title_key in compact(row["title"])]
+    title_keys, artist_key = title_variants(title), compact(artist)
+    title_matches = [row for row in rows if any(key in compact(row["title"]) for key in title_keys)]
     if not title_matches:
         return None
     def score(row: dict[str, str]) -> int:
         haystack = compact(f"{row['title']} {row['uploader']}")
         value = 0
-        if title_key and title_key in haystack:
+        if any(key in haystack for key in title_keys):
             value += 12
         if artist_key and artist_key in haystack:
             value += 8

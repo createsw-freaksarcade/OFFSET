@@ -59,10 +59,11 @@
     ],
     "map_background": "background desuuu.jpg",
     "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=k-3y2LVF_SE",
-      "video_title": "Freedom Dive",
-      "channel": "xi - Topic",
-      "views": 8927276
+      "source": "Apple Music / iTunes",
+      "url": "https://music.apple.com/us/album/freedom-dive/1350310311?i=1350310324&uo=4",
+      "source_title": "Freedom Dive",
+      "source_artist": "xi",
+      "collection": "Parousia"
     }
   },
   {
@@ -105,10 +106,11 @@
     ],
     "map_background": "tpazolite_-_Gumbarlzo_2560x1440.png",
     "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=Qr1rcXJSijE",
-      "video_title": "t+pazolite - Gumbarlzo! [OWC2025 Tiebreaker](Official Audio)",
-      "channel": "t+pazolite",
-      "views": 276290
+      "source": "Apple Music / iTunes",
+      "url": "https://music.apple.com/us/album/gumbarlzo/1857845812?i=1857845817&uo=4",
+      "source_title": "Gumbarlzo!",
+      "source_artist": "T+Pazolite",
+      "collection": "Gumbarlzo! - Single"
     }
   },
   {
@@ -181,10 +183,11 @@
     ],
     "map_background": "ghost.png",
     "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=OjbjZcBctuM",
-      "video_title": "Camellia - GHOST (from Cyphisonia E.P.)",
-      "channel": "Camellia Official",
-      "views": 5513231
+      "source": "Apple Music / iTunes",
+      "url": "https://music.apple.com/us/album/ghost/1176411990?i=1176412476&uo=4",
+      "source_title": "Ghost",
+      "source_artist": "Camellia",
+      "collection": "Cyphisonia - EP"
     }
   },
   {
@@ -207,7 +210,7 @@
       "censored.mp3",
       "censored.mp3"
     ],
-    "background": "476221_official_cover.jpg",
+    "background": "BG.png",
     "video": null,
     "chart_names": [
       "BASIC!!",
@@ -265,13 +268,7 @@
         "length": 114
       }
     ],
-    "map_background": "BG.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=rIPOOoQxquE",
-      "video_title": "t+pazolite - CENSORED!!",
-      "channel": "t+pazolite",
-      "views": 4727755
-    }
+    "map_background": "BG.png"
   },
   {
     "id": "2624899",
@@ -310,7 +307,8 @@
         "bpm": 170,
         "length": 217
       }
-    ]
+    ],
+    "map_background": "Rhq720.jpg"
   },
   {
     "id": "2631705",
@@ -342,9 +340,11 @@
     ],
     "map_background": "bg.jpg",
     "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=RqUcApyABtU",
-      "video_title": "Villain Alert!",
-      "channel": "Release - Topic"
+      "source": "Apple Music / iTunes",
+      "url": "https://music.apple.com/us/album/villain-alert/6793463407?i=6793463412&uo=4",
+      "source_title": "Villain Alert!",
+      "source_artist": "유즈하리코(Yuzuha Riko)",
+      "collection": "Colorful Strokes"
     }
   },
   {
@@ -367,7 +367,7 @@
       "audio.mp3",
       "audio 1.400x.mp3"
     ],
-    "background": "2489547_official_cover.jpg",
+    "background": "maxresdefault.jpg",
     "video": null,
     "chart_names": [
       "HOLY AHHH CJ",
@@ -425,13 +425,7 @@
         "length": 97
       }
     ],
-    "map_background": "maxresdefault.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=Zz4xa_nGc1w",
-      "video_title": "[DDR] Teto the 31st (feat. Ui, Kasane Teto) - @hallocel1031",
-      "channel": "CowEye",
-      "views": 44927
-    }
+    "map_background": "maxresdefault.jpg"
   },
   {
     "id": "2361526",
@@ -451,7 +445,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2361526_official_cover.jpg",
+    "background": "DKBK.jpg",
     "video": "videoplayback (1).mp4",
     "chart_names": [
       "Normal",
@@ -501,13 +495,7 @@
         "length": 187
       }
     ],
-    "map_background": "DKBK.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=afEBlydVfD0",
-      "video_title": "TAK - DKBK feat. Tenko Shibuki FULL LN 95.79% 8,72★",
-      "channel": "cassio",
-      "views": 48
-    }
+    "map_background": "DKBK.jpg"
   },
   {
     "id": "2416410",
@@ -525,7 +513,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2416410_official_cover.jpg",
+    "background": "BG.jpg",
     "video": "Video.avi",
     "chart_names": [
       "Easy",
@@ -567,13 +555,7 @@
         "length": 138
       }
     ],
-    "map_background": "BG.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=O-bI-z65a4I",
-      "video_title": "[한글자막] 체리 팝 (Cherry Pop) - DECO*27 feat. 하츠네 미쿠",
-      "channel": "쿠이누",
-      "views": 85411
-    }
+    "map_background": "BG.jpg"
   },
   {
     "id": "2613662",
@@ -591,7 +573,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "2613662_official_cover.jpg",
+    "background": "bg.jpg",
     "video": null,
     "chart_names": [
       "Easy",
@@ -633,13 +615,7 @@
         "length": 223
       }
     ],
-    "map_background": "bg.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=dJm8mPhkO8M",
-      "video_title": "Heart Score (Inst.)",
-      "channel": "스텔라이브 STELLIVE OFFICIAL",
-      "views": 8107
-    }
+    "map_background": "bg.jpg"
   },
   {
     "id": "1277503",
@@ -659,7 +635,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "1277503_official_cover.jpg",
+    "background": "maxresdefault.png",
     "video": null,
     "chart_names": [
       "Beginner!",
@@ -709,13 +685,7 @@
         "length": 131
       }
     ],
-    "map_background": "maxresdefault.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=yAq1U9A1QhI",
-      "video_title": "Umeboshi Chazuke - Panic! Pop'n! Picnic!",
-      "channel": "uooohh",
-      "views": 285
-    }
+    "map_background": "maxresdefault.png"
   },
   {
     "id": "1667815",
@@ -735,7 +705,7 @@
       "Phi 1.300x (pitch raised).mp3",
       "Phi 1.400x (pitch raised).mp3"
     ],
-    "background": "1667815_official_cover.jpg",
+    "background": "bg.png",
     "video": null,
     "chart_names": [
       "Flawless",
@@ -785,12 +755,7 @@
         "length": 88
       }
     ],
-    "map_background": "bg.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=4z2DtNW79sQ",
-      "video_title": "Bruce Springsteen - Streets of Philadelphia (Official Video)",
-      "channel": "Bruce Springsteen"
-    }
+    "map_background": "bg.png"
   },
   {
     "id": "1744186",
@@ -812,7 +777,7 @@
       "machinegun poem doll.mp3",
       "machinegun poem doll.mp3"
     ],
-    "background": "1744186_official_cover.jpg",
+    "background": "bg.jpg",
     "video": null,
     "chart_names": [
       "Easy",
@@ -870,13 +835,7 @@
         "length": 136
       }
     ],
-    "map_background": "bg.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=iWZ4TD4RdvI",
-      "video_title": "【 cosMo@Bousou-P ft.Hatsune Miku 】マシンガンポエムドール (Machine Gun Poem Doll) [CC lyrics TH/EN]",
-      "channel": "DINSOR Zz ♪",
-      "views": 28689
-    }
+    "map_background": "bg.jpg"
   },
   {
     "id": "1840509",
@@ -918,10 +877,11 @@
     ],
     "map_background": "lain12.jpg",
     "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=Uoox9fpmDP0",
-      "video_title": "Bôa -  Duvet (Official Video)",
-      "channel": "Bôa",
-      "views": 62010181
+      "source": "Apple Music / iTunes",
+      "url": "https://music.apple.com/us/album/duvet/1596227761?i=1596227762&uo=4",
+      "source_title": "Duvet",
+      "source_artist": "bôa",
+      "collection": "Twilight"
     }
   },
   {
@@ -948,7 +908,7 @@
       "2010988_audio_59b81616.mp3",
       "2010988_audio_59b81616.mp3"
     ],
-    "background": "1894825_official_cover.jpg",
+    "background": "bocchi.jpg",
     "video": null,
     "chart_names": [
       "Loneliness  EASY",
@@ -1022,13 +982,7 @@
         "length": 226
       }
     ],
-    "map_background": "bocchi.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=z9USIS0iM98",
-      "video_title": "osu! / kessoku band - Guitar to Kodoku to Aoi Hoshi [Ame's Insane] HD",
-      "channel": "Shinobu Koori",
-      "views": 18
-    }
+    "map_background": "bocchi.jpg"
   },
   {
     "id": "1925721",
@@ -1040,7 +994,7 @@
     "audio": [
       "Fallen Symphony.ogg"
     ],
-    "background": "1925721_official_cover.jpg",
+    "background": "Fallen_Symphony_AlexDunk_edit.jpg",
     "video": null,
     "chart_names": [
       "Incomprehensible Musicality"
@@ -1058,13 +1012,7 @@
         "length": 555
       }
     ],
-    "map_background": "Fallen_Symphony_AlexDunk_edit.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=aTMbKsucD7U",
-      "video_title": "Fallen Symphony",
-      "channel": "Ludicin - Topic",
-      "views": 1941804
-    }
+    "map_background": "Fallen_Symphony_AlexDunk_edit.jpg"
   },
   {
     "id": "2105540",
@@ -1084,7 +1032,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2105540_official_cover.jpg",
+    "background": "catJAM.jpg",
     "video": null,
     "chart_names": [
       "Normal Jam",
@@ -1134,13 +1082,7 @@
         "length": 75
       }
     ],
-    "map_background": "catJAM.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=Xq65hnJxW1k",
-      "video_title": "Christell - Dubidubidu (Cut Ver) [catJAM]",
-      "channel": "Creafy",
-      "views": 65012
-    }
+    "map_background": "catJAM.jpg"
   },
   {
     "id": "2124747",
@@ -1219,7 +1161,8 @@
         "bpm": 255,
         "length": 106
       }
-    ]
+    ],
+    "map_background": "68747470733a2f2f66696c65732e636174626f782e6d6f652f3064393279772e6a7067.jpg"
   },
   {
     "id": "2136188",
@@ -1231,7 +1174,7 @@
     "audio": [
       "audio.ogg"
     ],
-    "background": "2136188_official_cover.jpg",
+    "background": "Entering Cyber Spaaaaaaaaaaaaaaaaaaaaaaaaaace.jpg",
     "video": null,
     "chart_names": [
       "Console.log(error bm8gaGF5IGZpZGVvcwo=)"
@@ -1249,12 +1192,7 @@
         "length": 294
       }
     ],
-    "map_background": "Entering Cyber Spaaaaaaaaaaaaaaaaaaaaaaaaaace.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=0EDuPTC7hxw",
-      "video_title": "Laur - SYSTEM ERROR [2nd Album “Collapse”]",
-      "channel": "Laur"
-    }
+    "map_background": "Entering Cyber Spaaaaaaaaaaaaaaaaaaaaaaaaaace.jpg"
   },
   {
     "id": "2143210",
@@ -1274,7 +1212,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "2143210_official_cover.jpg",
+    "background": "Background by aweirua.jpg",
     "video": null,
     "chart_names": [
       "Easy",
@@ -1324,13 +1262,7 @@
         "length": 117
       }
     ],
-    "map_background": "Background by aweirua.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=TqaNuICkvGU",
-      "video_title": "Dive into Summer",
-      "channel": "ミツキヨ (Mitsukiyo)",
-      "views": 129155
-    }
+    "map_background": "Background by aweirua.jpg"
   },
   {
     "id": "2161669",
@@ -1348,7 +1280,7 @@
       "cat.mp3",
       "cat.mp3"
     ],
-    "background": "2161669_official_cover.jpg",
+    "background": "cat.jpg",
     "video": null,
     "chart_names": [
       "Uno",
@@ -1390,13 +1322,7 @@
         "length": 31
       }
     ],
-    "map_background": "cat.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=uKYXcL3Zvfg",
-      "video_title": "Hechizeros Band x Koji Kondo - El Sonidito x Athletic Theme [Sotarks'...] +HDDT with pp at the side",
-      "channel": "TheRockzSG Osu",
-      "views": 1856
-    }
+    "map_background": "cat.jpg"
   },
   {
     "id": "2168317",
@@ -1418,7 +1344,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2168317_official_cover.jpg",
+    "background": "vampirebg.jpg",
     "video": null,
     "chart_names": [
       "Beginner",
@@ -1476,13 +1402,7 @@
         "length": 177
       }
     ],
-    "map_background": "vampirebg.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=vg1ofaFeM-M",
-      "video_title": "HATSUNE MIKU: COLORFUL STAGE! - The Vampire by DECO*27 & Rockwell 3D Music Video - MORE MORE JUMP!",
-      "channel": "HATSUNE MIKU: COLORFUL STAGE!",
-      "views": 777046
-    }
+    "map_background": "vampirebg.jpg"
   },
   {
     "id": "2175251",
@@ -1504,7 +1424,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "2175251_official_cover.jpg",
+    "background": "BG.jpg",
     "video": null,
     "chart_names": [
       "Easy",
@@ -1562,13 +1482,7 @@
         "length": 157
       }
     ],
-    "map_background": "BG.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=YUobVENA0DE",
-      "video_title": "rabbit hole (deco*27) ♥ english cover【rachie】 ラビットホール",
-      "channel": "rachie 🎀💌",
-      "views": 14648704
-    }
+    "map_background": "BG.jpg"
   },
   {
     "id": "2181733",
@@ -1586,7 +1500,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "2181733_official_cover.jpg",
+    "background": "BG.jpg",
     "video": null,
     "chart_names": [
       "Remi vs Worthless' Normal",
@@ -1628,13 +1542,7 @@
         "length": 259
       }
     ],
-    "map_background": "BG.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=j47QKKrIUpY",
-      "video_title": "a crowd of rebellion / Nex:us [Official Music Video]",
-      "channel": "a crowd of rebellion",
-      "views": 1195742
-    }
+    "map_background": "BG.jpg"
   },
   {
     "id": "2192542",
@@ -1646,7 +1554,7 @@
     "audio": [
       "audio.mp3"
     ],
-    "background": "2192542_official_cover.jpg",
+    "background": "bg.jpg",
     "video": null,
     "chart_names": [
       "Re #Stream_Simp"
@@ -1664,13 +1572,7 @@
         "length": 278
       }
     ],
-    "map_background": "bg.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=ERd__Sg6MF0",
-      "video_title": "#WE_STILL_LOVE_PERFUME (katagiri) SoundCloud",
-      "channel": "ᶻ 𝗓 𐰁",
-      "views": 9646
-    }
+    "map_background": "bg.jpg"
   },
   {
     "id": "2200258",
@@ -1692,7 +1594,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "2200258_official_cover.jpg",
+    "background": "bg.jpeg",
     "video": null,
     "chart_names": [
       "Easy",
@@ -1750,13 +1652,7 @@
         "length": 85
       }
     ],
-    "map_background": "bg.jpeg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=AY-I15reuGM",
-      "video_title": "Kashii Moimi feat. KAFU - Cat Loving (kageminori bootleg)",
-      "channel": "kageminori",
-      "views": 37783
-    }
+    "map_background": "bg.jpeg"
   },
   {
     "id": "2229950",
@@ -1774,7 +1670,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2229950_official_cover.jpg",
+    "background": "bogie.png",
     "video": null,
     "chart_names": [
       "Normal",
@@ -1816,12 +1712,7 @@
         "length": 152
       }
     ],
-    "map_background": "bogie.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=fYr75ojcyM4",
-      "video_title": "【混沌ブギ/Konton Boogie】abagaadwiabで歌ってみた‼️Maria Marionette, Reimu Endou, Kaelix Debonair & Zeal Ginjoka",
-      "channel": "Maria Marionette 【NIJISANJI EN】"
-    }
+    "map_background": "bogie.png"
   },
   {
     "id": "2254087",
@@ -1839,7 +1730,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2254087_official_cover.jpg",
+    "background": "kita.jpg",
     "video": null,
     "chart_names": [
       "easy",
@@ -1881,13 +1772,7 @@
         "length": 74
       }
     ],
-    "map_background": "kita.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=-iM7KCEt5zs",
-      "video_title": "doodle",
-      "channel": "Zachz Winner",
-      "views": 3937667
-    }
+    "map_background": "kita.jpg"
   },
   {
     "id": "2266951",
@@ -1899,7 +1784,7 @@
     "audio": [
       "audio.mp3"
     ],
-    "background": "2266951_official_cover.jpg",
+    "background": "eternity.jpg",
     "video": null,
     "chart_names": [
       "This is Eternity"
@@ -1917,13 +1802,7 @@
         "length": 405
       }
     ],
-    "map_background": "eternity.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=VmMyY6W-93E",
-      "video_title": "Ludicin - Everlasting Eternity [BSWC 2023 Grand Finals Tiebreaker]",
-      "channel": "Ludicin",
-      "views": 289334
-    }
+    "map_background": "eternity.jpg"
   },
   {
     "id": "2273820",
@@ -2002,7 +1881,8 @@
         "bpm": 192,
         "length": 201
       }
-    ]
+    ],
+    "map_background": "bgbeam.jpg"
   },
   {
     "id": "2278375",
@@ -2022,7 +1902,7 @@
       "audio 1.300x.mp3",
       "audio 1.400x.mp3"
     ],
-    "background": "2278375_official_cover.jpg",
+    "background": "98ce34fc25faec134d1fc863633c2266.jpg",
     "video": null,
     "chart_names": [
       "Embrace Obscurity",
@@ -2072,13 +1952,7 @@
         "length": 153
       }
     ],
-    "map_background": "98ce34fc25faec134d1fc863633c2266.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=L2hzsXOT0Nc",
-      "video_title": "オブソミート / 初音ミク・重音テトSV - Obsolete Meat",
-      "channel": "32ki",
-      "views": 28453988
-    }
+    "map_background": "98ce34fc25faec134d1fc863633c2266.jpg"
   },
   {
     "id": "2299124",
@@ -2094,7 +1968,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2299124_official_cover.jpg",
+    "background": "bg.jpg",
     "video": null,
     "chart_names": [
       "anatha's going insane",
@@ -2128,13 +2002,7 @@
         "length": 175
       }
     ],
-    "map_background": "bg.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=qVyW5iSnrF0",
-      "video_title": "monitoring (deco*27) ♥ english cover【rachie】モニタリング",
-      "channel": "rachie 🎀💌",
-      "views": 4440269
-    }
+    "map_background": "bg.jpg"
   },
   {
     "id": "2321063",
@@ -2154,7 +2022,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2321063_official_cover.jpg",
+    "background": "BG.png",
     "video": null,
     "chart_names": [
       "Hard",
@@ -2204,13 +2072,7 @@
         "length": 236
       }
     ],
-    "map_background": "BG.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=VLxM8q6PF4I",
-      "video_title": "Ave Mujica - Mas?uerade Rhapsody Re?uest (Official Music Video)",
-      "channel": "Ave Mujica",
-      "views": 1230446
-    }
+    "map_background": "BG.png"
   },
   {
     "id": "2365717",
@@ -2232,7 +2094,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "2365717_official_cover.jpg",
+    "background": "dundundun.jpg",
     "video": null,
     "chart_names": [
       "Normal",
@@ -2290,13 +2152,7 @@
         "length": 43
       }
     ],
-    "map_background": "dundundun.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=Ho5XYZ0aNGw",
-      "video_title": "GARAMARARAM FUNK",
-      "channel": "GAVORN",
-      "views": 6251304
-    }
+    "map_background": "dundundun.jpg"
   },
   {
     "id": "2367084",
@@ -2318,7 +2174,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2367084_official_cover.jpg",
+    "background": "bg67compressed.png",
     "video": null,
     "chart_names": [
       "Beginner",
@@ -2376,12 +2232,7 @@
         "length": 96
       }
     ],
-    "map_background": "bg67compressed.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=d2vHKcAjr7Q",
-      "video_title": "Mrs. Green Apple - Ao to Natsu (katagiri Bootleg) (sped up & cut ver.) [Miau's hard] #osumania #osu",
-      "channel": "JIXBY"
-    }
+    "map_background": "bg67compressed.png"
   },
   {
     "id": "2368620",
@@ -2401,7 +2252,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2368620_official_cover.jpg",
+    "background": "Begeh.jpg",
     "video": null,
     "chart_names": [
       "Easy  Stage 1",
@@ -2451,13 +2302,7 @@
         "length": 124
       }
     ],
-    "map_background": "Begeh.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=oADBoxNFZ6o",
-      "video_title": "[12.1⭐] Relax | METKIY | beatMARIO x MARON - Chou Night of Knights [skyapple] +RX 98.52% 1718pp 1❌",
-      "channel": "Akatsuki",
-      "views": 296
-    }
+    "map_background": "Begeh.jpg"
   },
   {
     "id": "2420331",
@@ -2475,7 +2320,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2420331_official_cover.jpg",
+    "background": "bg.jpg",
     "video": null,
     "chart_names": [
       "Normal",
@@ -2517,13 +2362,7 @@
         "length": 55
       }
     ],
-    "map_background": "bg.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=ksdvNgqOToQ",
-      "video_title": "どっちにするの？ / 初音ミク・重音テト - Which one？",
-      "channel": "hiroki.",
-      "views": 4981974
-    }
+    "map_background": "bg.jpg"
   },
   {
     "id": "2473741",
@@ -2543,7 +2382,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "2473741_official_cover.jpg",
+    "background": "reze.jpg",
     "video": null,
     "chart_names": [
       "Easy",
@@ -2593,13 +2432,7 @@
         "length": 146
       }
     ],
-    "map_background": "reze.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=LmZD-TU96q4",
-      "video_title": "米津玄師  Kenshi Yonezu - IRIS OUT",
-      "channel": "Kenshi Yonezu  米津玄師",
-      "views": 242851651
-    }
+    "map_background": "reze.jpg"
   },
   {
     "id": "2513917",
@@ -2619,7 +2452,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "2513917_official_cover.jpg",
+    "background": "hello-bpm-2023.jpg",
     "video": null,
     "chart_names": [
       "Hard",
@@ -2669,13 +2502,7 @@
         "length": 154
       }
     ],
-    "map_background": "hello-bpm-2023.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=pDUQ-FuGv80",
-      "video_title": "Camellia - Hello (BPM) 2023",
-      "channel": "Camellia Official",
-      "views": 568230
-    }
+    "map_background": "hello-bpm-2023.jpg"
   },
   {
     "id": "2528018",
@@ -2695,7 +2522,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2528018_official_cover.jpg",
+    "background": "a1295446495_10.png",
     "video": null,
     "chart_names": [
       "astat11's Lure  Easy",
@@ -2745,13 +2572,7 @@
         "length": 185
       }
     ],
-    "map_background": "a1295446495_10.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=--lu7TkJodM",
-      "video_title": "Laur - Calamity of the Mystic Garden : Doom",
-      "channel": "Laur",
-      "views": 250250
-    }
+    "map_background": "a1295446495_10.png"
   },
   {
     "id": "2554830",
@@ -2763,7 +2584,7 @@
     "audio": [
       "audio.mp3"
     ],
-    "background": "2554830_official_cover.jpg",
+    "background": "Coolup.jpg",
     "video": null,
     "chart_names": [
       "Gotta Have a Good Time"
@@ -2781,13 +2602,7 @@
         "length": 294
       }
     ],
-    "map_background": "Coolup.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=x_k7pZdENv0",
-      "video_title": "Cool Up - De Lux (FIFA 21 Official Soundtrack)",
-      "channel": "favelamarek",
-      "views": 621507
-    }
+    "map_background": "Coolup.jpg"
   },
   {
     "id": "2555216",
@@ -2805,7 +2620,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2555216_official_cover.jpg",
+    "background": "bg.png",
     "video": null,
     "chart_names": [
       "1",
@@ -2847,12 +2662,7 @@
         "length": 254
       }
     ],
-    "map_background": "bg.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=oo66CQlH4nM",
-      "video_title": "【 Cover 】私は最強 (나는 최강, I’m invincible)┃from ONE PIECE FILM RED",
-      "channel": "빈"
-    }
+    "map_background": "bg.png"
   },
   {
     "id": "2524611",
@@ -2921,7 +2731,8 @@
         "bpm": 130,
         "length": 89
       }
-    ]
+    ],
+    "map_background": "2524611_background_97493ae5.jpg"
   },
   {
     "id": "1818450",
@@ -2939,7 +2750,7 @@
       "1818450_audio_87659342.mp3",
       "1818450_audio_1ac09e48.mp3"
     ],
-    "background": "1818450_official_cover.jpg",
+    "background": "1818450_background_6b16445f.png",
     "video": null,
     "chart_names": [
       "1818450_3_d7e0b7cf",
@@ -2981,13 +2792,7 @@
         "length": 193
       }
     ],
-    "map_background": "1818450_background_6b16445f.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=na6bysYNuS0",
-      "video_title": "【ORIGINAL MV】PLAY DICE! || HAKOS BAELZ",
-      "channel": "Hakos Baelz Ch. hololive",
-      "views": 12297275
-    }
+    "map_background": "1818450_background_6b16445f.png"
   },
   {
     "id": "2513899",
@@ -3076,7 +2881,8 @@
         "bpm": 300,
         "length": 129
       }
-    ]
+    ],
+    "map_background": "2513899_background_89cc4568.jpg"
   },
   {
     "id": "2438960",
@@ -3090,7 +2896,7 @@
       "2438960_audio_2f8521fa.mp3",
       "2438960_audio_2f8521fa.mp3"
     ],
-    "background": "2438960_official_cover.jpg",
+    "background": "2438960_background_97697d91.jpg",
     "video": null,
     "chart_names": [
       "2438960_0_a2aebb9f",
@@ -3116,13 +2922,7 @@
         "length": 193
       }
     ],
-    "map_background": "2438960_background_97697d91.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=nqYEO7gob_0",
-      "video_title": "OSU! Aitsuki Nakuru - Ai no Zanshi (Wither) [Insane]",
-      "channel": "Dvoynoy_akut",
-      "views": 109
-    }
+    "map_background": "2438960_background_97697d91.jpg"
   },
   {
     "id": "2543663",
@@ -3140,7 +2940,7 @@
       "2543663_audio_d0928ac9.ogg",
       "2543663_audio_d0928ac9.ogg"
     ],
-    "background": "2543663_official_cover.jpg",
+    "background": "2543663_background_1c50402a.jpg",
     "video": null,
     "chart_names": [
       "2543663_3_fcaa637d",
@@ -3182,13 +2982,7 @@
         "length": 102
       }
     ],
-    "map_background": "2543663_background_1c50402a.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=lRDhvbr0eww",
-      "video_title": "Maro Note / UNA ALARM feat. Otomachi Una / 1 Hour Loop",
-      "channel": "Azzimoda, huh?⁴²",
-      "views": 456
-    }
+    "map_background": "2543663_background_1c50402a.jpg"
   },
   {
     "id": "2574711",
@@ -3204,7 +2998,7 @@
       "2574711_audio_2f8521fa.mp3",
       "2574711_audio_2f8521fa.mp3"
     ],
-    "background": "2574711_official_cover.jpg",
+    "background": "2574711_background_be54bc0a.jpg",
     "video": null,
     "chart_names": [
       "2574711_2_54b9f03a",
@@ -3238,13 +3032,7 @@
         "length": 143
       }
     ],
-    "map_background": "2574711_background_be54bc0a.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=tZObfRqoJbk",
-      "video_title": "Caetan | Kaga Sumire - Lead Control [Signal | Insane] SS 995.290",
-      "channel": "osu!mania Brasil",
-      "views": 6
-    }
+    "map_background": "2574711_background_be54bc0a.jpg"
   },
   {
     "id": "2597846",
@@ -3262,7 +3050,7 @@
       "2597846_audio_d0928ac9.ogg",
       "2597846_audio_d0928ac9.ogg"
     ],
-    "background": "2597846_official_cover.jpg",
+    "background": "2597846_background_97493ae5.jpg",
     "video": null,
     "chart_names": [
       "2597846_0_86df13af",
@@ -3304,13 +3092,7 @@
         "length": 155
       }
     ],
-    "map_background": "2597846_background_97493ae5.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=qxv17JgQ-H4",
-      "video_title": "[NEW ORIGINAL SONG] Otonose Kanade ♬You & 合図 (You & AIzu) @音乃瀬奏生誕祭2026",
-      "channel": "KeiHoloArchive",
-      "views": 66055
-    }
+    "map_background": "2597846_background_97493ae5.jpg"
   },
   {
     "id": "2510087",
@@ -3328,7 +3110,7 @@
       "2595229_audio_2f8521fa.mp3",
       "2595229_audio_2f8521fa.mp3"
     ],
-    "background": "2510087_official_cover.jpg",
+    "background": "2510087_background_abdb9fe2.jpg",
     "video": null,
     "chart_names": [
       "2595229_1_397334fe",
@@ -3370,13 +3152,7 @@
         "length": 189
       }
     ],
-    "map_background": "2510087_background_abdb9fe2.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=S2Xu6_XWy4M",
-      "video_title": "【MV】 「BALALAIKA」 /  9Lana",
-      "channel": "9Lana",
-      "views": 12672673
-    }
+    "map_background": "2510087_background_abdb9fe2.jpg"
   },
   {
     "id": "2058416",
@@ -3392,7 +3168,7 @@
       "2058416_audio_2f8521fa.mp3",
       "2058416_audio_2f8521fa.mp3"
     ],
-    "background": "2058416_official_cover.jpg",
+    "background": "2058416_background_dc73990e.jpg",
     "video": null,
     "chart_names": [
       "2058416_1_138336ff",
@@ -3426,12 +3202,7 @@
         "length": 188
       }
     ],
-    "map_background": "2058416_background_dc73990e.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=QZ6qZGMSjgo",
-      "video_title": "[MV] 아도(Ado) - Show | 한글자막 뮤직비디오",
-      "channel": "유니버설 뮤직 코리아 Universal Music Korea"
-    }
+    "map_background": "2058416_background_dc73990e.jpg"
   },
   {
     "id": "2090452",
@@ -3455,7 +3226,7 @@
       "2090452_audio_2f8521fa.mp3",
       "2090452_audio_2f8521fa.mp3"
     ],
-    "background": "2090452_official_cover.jpg",
+    "background": "2090452_background_8d7c2575.jpg",
     "video": null,
     "chart_names": [
       "2090452_3_b935af39",
@@ -3521,13 +3292,7 @@
         "length": 232
       }
     ],
-    "map_background": "2090452_background_8d7c2575.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=eZuDklxsaRg",
-      "video_title": "【Ado】unravel 歌いました",
-      "channel": "Ado",
-      "views": 51009820
-    }
+    "map_background": "2090452_background_8d7c2575.jpg"
   },
   {
     "id": "1864902",
@@ -3547,7 +3312,7 @@
       "1864902_audio_2f8521fa.mp3",
       "1864902_audio_2f8521fa.mp3"
     ],
-    "background": "1864902_official_cover.jpg",
+    "background": "1864902_background_a3fce43f.jpg",
     "video": null,
     "chart_names": [
       "1864902_1_ff79c867",
@@ -3597,13 +3362,7 @@
         "length": 202
       }
     ],
-    "map_background": "1864902_background_a3fce43f.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=EHBFKhLUVig",
-      "video_title": "ピノキオピー - 神っぽいな feat. 初音ミク / God-ish",
-      "channel": "ピノキオピー PINOCCHIOP OFFICIAL CHANNEL",
-      "views": 95023019
-    }
+    "map_background": "1864902_background_a3fce43f.jpg"
   },
   {
     "id": "1507514",
@@ -3621,7 +3380,7 @@
       "1507514_audio_2f8521fa.mp3",
       "1507514_audio_2f8521fa.mp3"
     ],
-    "background": "1507514_official_cover.jpg",
+    "background": "1507514_background_bad41804.jpg",
     "video": null,
     "chart_names": [
       "1507514_0_89e93495",
@@ -3663,13 +3422,7 @@
         "length": 200
       }
     ],
-    "map_background": "1507514_background_bad41804.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=iqebPY9jpvM",
-      "video_title": "USSEEWA (English Cover)【Will Stetson】「 うっせぇわ 」",
-      "channel": "Will Stetson",
-      "views": 5941360
-    }
+    "map_background": "1507514_background_bad41804.jpg"
   },
   {
     "id": "1706026",
@@ -3745,7 +3498,8 @@
         "bpm": 143,
         "length": 9
       }
-    ]
+    ],
+    "map_background": "1706026_background_213600ca.jpg"
   },
   {
     "id": "932914",
@@ -3759,7 +3513,7 @@
       "932914_audio_2f8521fa.mp3",
       "932914_audio_2f8521fa.mp3"
     ],
-    "background": "932914_official_cover.jpg",
+    "background": "932914_background_b41f048e.jpg",
     "video": null,
     "chart_names": [
       "932914_1_b4a1e5f8",
@@ -3785,13 +3539,7 @@
         "length": 210
       }
     ],
-    "map_background": "932914_background_b41f048e.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=PJYaeTSJoUQ",
-      "video_title": "【Remix】Orangestar - 未完成タイムリミッター / Mikansei Time Limiter",
-      "channel": "Zysche",
-      "views": 12340
-    }
+    "map_background": "932914_background_b41f048e.jpg"
   },
   {
     "id": "1751800",
@@ -3807,7 +3555,7 @@
       "1751800_audio_2f8521fa.mp3",
       "1751800_audio_2f8521fa.mp3"
     ],
-    "background": "1751800_official_cover.jpg",
+    "background": "1751800_background_f23e5c15.png",
     "video": null,
     "chart_names": [
       "1751800_1_6ebaac67",
@@ -3841,13 +3589,7 @@
         "length": 118
       }
     ],
-    "map_background": "1751800_background_f23e5c15.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=QvWsAIc5mO8",
-      "video_title": "Orangestar - Surges (feat. 夏背 & ルワン) / カロリーメイト web movie",
-      "channel": "Orangestar",
-      "views": 74522569
-    }
+    "map_background": "1751800_background_f23e5c15.png"
   },
   {
     "id": "2312875",
@@ -3863,7 +3605,7 @@
       "2312875_audio_2f8521fa.mp3",
       "2312875_audio_2f8521fa.mp3"
     ],
-    "background": "2312875_official_cover.jpg",
+    "background": "2312875_background_ec1ebcb8.jpg",
     "video": null,
     "chart_names": [
       "2312875_0_8de0a597",
@@ -3897,13 +3639,7 @@
         "length": 133
       }
     ],
-    "map_background": "2312875_background_ec1ebcb8.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=IxX_QHay02M",
-      "video_title": "W&W - OIIA OIIA (Spinning Cat)",
-      "channel": "W&W",
-      "views": 774680116
-    }
+    "map_background": "2312875_background_ec1ebcb8.jpg"
   },
   {
     "id": "2045217",
@@ -3932,7 +3668,8 @@
         "bpm": 150,
         "length": 59
       }
-    ]
+    ],
+    "map_background": "2045217_background_60ebd86c.jpg"
   },
   {
     "id": "2157900",
@@ -3944,7 +3681,7 @@
     "audio": [
       "2157900_audio_d0928ac9.ogg"
     ],
-    "background": "2157900_official_cover.jpg",
+    "background": "2157900_background_652f2988.jpg",
     "video": null,
     "chart_names": [
       "2157900_0_9a3b87b0"
@@ -3962,13 +3699,7 @@
         "length": 181
       }
     ],
-    "map_background": "2157900_background_652f2988.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=lwLLFbC1H0c",
-      "video_title": "The Kiffness x Lonely Cat - Sometimes I'm Alone (Singing Cat)",
-      "channel": "The Kiffness",
-      "views": 27919310
-    }
+    "map_background": "2157900_background_652f2988.jpg"
   },
   {
     "id": "986700",
@@ -3992,7 +3723,7 @@
       "986700_audio_c52a0e00.mp3",
       "986700_audio_21128c03.mp3"
     ],
-    "background": "986700_official_cover.jpg",
+    "background": "986700_background_accf102c.jpg",
     "video": null,
     "chart_names": [
       "986700_1_4c046ccd",
@@ -4058,13 +3789,7 @@
         "length": 98
       }
     ],
-    "map_background": "986700_background_accf102c.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=FPXrLLDae2U",
-      "video_title": "Nyan Cat - daniwell feat. Momone Momo",
-      "channel": "daniwell",
-      "views": 658460
-    }
+    "map_background": "986700_background_accf102c.jpg"
   },
   {
     "id": "1917603",
@@ -4080,7 +3805,7 @@
       "1917603_audio_2f8521fa.mp3",
       "1917603_audio_2f8521fa.mp3"
     ],
-    "background": "1917603_official_cover.jpg",
+    "background": "1917603_background_e7cbf1f5.jpg",
     "video": null,
     "chart_names": [
       "1917603_0_bb5c22ca",
@@ -4114,13 +3839,7 @@
         "length": 14
       }
     ],
-    "map_background": "1917603_background_e7cbf1f5.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=9eTyy2-RFGo",
-      "video_title": "Maxwell The Cat (Lionjei Version) (feat. Mr Weebl)",
-      "channel": "Lionjei",
-      "views": 1599
-    }
+    "map_background": "1917603_background_e7cbf1f5.jpg"
   },
   {
     "id": "2515207",
@@ -4138,7 +3857,7 @@
       "2515207_audio_2f8521fa.mp3",
       "2515207_audio_2f8521fa.mp3"
     ],
-    "background": "2515207_official_cover.jpg",
+    "background": "2515207_background_e92c2946.jpg",
     "video": null,
     "chart_names": [
       "2515207_0_e040278f",
@@ -4180,12 +3899,7 @@
         "length": 153
       }
     ],
-    "map_background": "2515207_background_e92c2946.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=sMV0pd-bNfk",
-      "video_title": "TAK - PPPP feat. Hatsune Miku, Kasane Teto (EARRAPE)",
-      "channel": "EarBreakingSounds"
-    }
+    "map_background": "2515207_background_e92c2946.jpg"
   },
   {
     "id": "2434762",
@@ -4254,7 +3968,8 @@
         "bpm": 138,
         "length": 90
       }
-    ]
+    ],
+    "map_background": "2434762_background_cc731db3.png"
   },
   {
     "id": "2397175",
@@ -4274,7 +3989,7 @@
       "2397175_audio_b3933ab9.mp3",
       "2397175_audio_24c8680f.mp3"
     ],
-    "background": "2397175_official_cover.jpg",
+    "background": "2397175_background_d0e84271.jpg",
     "video": null,
     "chart_names": [
       "2397175_4_17391500",
@@ -4324,13 +4039,7 @@
         "length": 93
       }
     ],
-    "map_background": "2397175_background_d0e84271.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=2kGcoj_kxDg",
-      "video_title": "KAISER (feat. 重音テト) (-Reloaded-)",
-      "channel": "shiki. - Topic",
-      "views": 20112
-    }
+    "map_background": "2397175_background_d0e84271.jpg"
   },
   {
     "id": "2630640",
@@ -4342,7 +4051,7 @@
     "audio": [
       "2630640_audio_0916ce30.mp3"
     ],
-    "background": "2630640_official_cover.jpg",
+    "background": "2630640_background_590bbac2.jpg",
     "video": null,
     "chart_names": [
       "2630640_0_211e3ffd"
@@ -4360,13 +4069,7 @@
         "length": 195
       }
     ],
-    "map_background": "2630640_background_590bbac2.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=ZYSQLv_L26Y",
-      "video_title": "아오쿠모 린(Aokumo Rin) | 'Maid My Way'",
-      "channel": "아오쿠모 린 AOKUMO RIN",
-      "views": 2616443
-    }
+    "map_background": "2630640_background_590bbac2.jpg"
   },
   {
     "id": "2371748",
@@ -4378,7 +4081,7 @@
     "audio": [
       "2371748_audio_2f8521fa.mp3"
     ],
-    "background": "2371748_official_cover.jpg",
+    "background": "2371748_background_42573d73.jpg",
     "video": null,
     "chart_names": [
       "2371748_0_2472c95e"
@@ -4396,13 +4099,7 @@
         "length": 661
       }
     ],
-    "map_background": "2371748_background_42573d73.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=2cw_6p-xWfM",
-      "video_title": "Prison Of Abyss",
-      "channel": "TEARS OF TRAGEDY Official",
-      "views": 37532
-    }
+    "map_background": "2371748_background_42573d73.jpg"
   },
   {
     "id": "2555160",
@@ -4418,7 +4115,7 @@
       "2555160_audio_2f8521fa.mp3",
       "2555160_audio_2f8521fa.mp3"
     ],
-    "background": "2555160_official_cover.jpg",
+    "background": "2555160_background_3aadae15.png",
     "video": null,
     "chart_names": [
       "2555160_0_3b3fb764",
@@ -4452,12 +4149,7 @@
         "length": 274
       }
     ],
-    "map_background": "2555160_background_3aadae15.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=P_CSdxSGfaA",
-      "video_title": "wowaka 『アンノウン・マザーグース』feat. 初音ミク / wowaka - Unknown Mother-Goose (Official Video) ft. Hatsune Miku",
-      "channel": "ヒトリエ / wowaka"
-    }
+    "map_background": "2555160_background_3aadae15.png"
   },
   {
     "id": "1350665",
@@ -4469,7 +4161,7 @@
     "audio": [
       "1350665_audio_2f8521fa.mp3"
     ],
-    "background": "1350665_official_cover.jpg",
+    "background": "1350665_background_2beae2ad.png",
     "video": null,
     "chart_names": [
       "1350665_0_33995068"
@@ -4487,13 +4179,7 @@
         "length": 212
       }
     ],
-    "map_background": "1350665_background_2beae2ad.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=emrt46SRyYs",
-      "video_title": "Orangestar - DAYBREAK FRONTLINE (feat. IA) Official Video",
-      "channel": "Orangestar",
-      "views": 65775330
-    }
+    "map_background": "1350665_background_2beae2ad.png"
   },
   {
     "id": "618423",
@@ -4507,7 +4193,7 @@
       "618423_audio_2f8521fa.mp3",
       "618423_audio_2f8521fa.mp3"
     ],
-    "background": "618423_official_cover.jpg",
+    "background": "618423_background_a89a4fad.jpg",
     "video": null,
     "chart_names": [
       "618423_1_c0deaed6",
@@ -4533,13 +4219,7 @@
         "length": 212
       }
     ],
-    "map_background": "618423_background_a89a4fad.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=emrt46SRyYs",
-      "video_title": "Orangestar - DAYBREAK FRONTLINE (feat. IA) Official Video",
-      "channel": "Orangestar",
-      "views": 65775330
-    }
+    "map_background": "618423_background_a89a4fad.jpg"
   },
   {
     "id": "2585848",
@@ -4557,7 +4237,7 @@
       "2585848_audio_2f8521fa.mp3",
       "2585848_audio_2f8521fa.mp3"
     ],
-    "background": "2585848_official_cover.jpg",
+    "background": "2585848_background_47574c2c.jpg",
     "video": null,
     "chart_names": [
       "2585848_3_4250b8f2",
@@ -4599,12 +4279,7 @@
         "length": 148
       }
     ],
-    "map_background": "2585848_background_47574c2c.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=cPSXLiIp6qA",
-      "video_title": "『Hanataba - MIMI ft. KAFU』- Sub-Español",
-      "channel": "MIM"
-    }
+    "map_background": "2585848_background_47574c2c.jpg"
   },
   {
     "id": "1749622",
@@ -4626,7 +4301,7 @@
       "1749622_audio_6bcc29eb.mp3",
       "1749622_audio_ddbda746.mp3"
     ],
-    "background": "1749622_official_cover.jpg",
+    "background": "1749622_background_34c589d2.jpg",
     "video": null,
     "chart_names": [
       "1749622_4_87d9a43c",
@@ -4684,13 +4359,7 @@
         "length": 189
       }
     ],
-    "map_background": "1749622_background_34c589d2.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=O5H4-PAh65Y",
-      "video_title": "Hoshimachi Suisei - Stellar Stellar | #DnB [🌸]",
-      "channel": "Paranoia Project",
-      "views": 2033
-    }
+    "map_background": "1749622_background_34c589d2.jpg"
   },
   {
     "id": "1660001",
@@ -4706,7 +4375,7 @@
       "2060770_audio_d0928ac9.ogg",
       "2060770_audio_d0928ac9.ogg"
     ],
-    "background": "1660001_official_cover.jpg",
+    "background": "1660001_background_53617370.jpg",
     "video": null,
     "chart_names": [
       "1660001_0_40298b2d",
@@ -4740,13 +4409,7 @@
         "length": 294
       }
     ],
-    "map_background": "1660001_background_53617370.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=i0L6GnrkmRU",
-      "video_title": "The8BitDrummer // Hoshimachi Suisei - Stellar Stellar",
-      "channel": "Melowee (メロウィー)",
-      "views": 405541
-    }
+    "map_background": "1660001_background_53617370.jpg"
   },
   {
     "id": "2122907",
@@ -4766,7 +4429,7 @@
       "2122907_audio_f2f65501.mp3",
       "2122907_audio_50af0879.mp3"
     ],
-    "background": "2122907_official_cover.jpg",
+    "background": "2122907_background_c078ffc6.jpg",
     "video": null,
     "chart_names": [
       "2122907_4_c271b92a",
@@ -4816,13 +4479,7 @@
         "length": 133
       }
     ],
-    "map_background": "2122907_background_c078ffc6.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=p5FycitT3dk",
-      "video_title": "The8BitDrummer // Tsumiki - Phony (Hoshimachi Suisei cover)",
-      "channel": "Melowee (メロウィー)",
-      "views": 289355
-    }
+    "map_background": "2122907_background_c078ffc6.jpg"
   },
   {
     "id": "2402920",
@@ -4848,7 +4505,7 @@
       "2402920_audio_2f8521fa.mp3",
       "2402920_audio_2f8521fa.mp3"
     ],
-    "background": "2402920_official_cover.jpg",
+    "background": "2402920_background_f7b7e760.jpg",
     "video": null,
     "chart_names": [
       "2402920_5_cdb5c817",
@@ -4922,13 +4579,7 @@
         "length": 147
       }
     ],
-    "map_background": "2402920_background_f7b7e760.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=juh9GxyC8d0",
-      "video_title": "Stained Satin",
-      "channel": "BilliumMoto - Topic",
-      "views": 12359
-    }
+    "map_background": "2402920_background_f7b7e760.jpg"
   },
   {
     "id": "2628599",
@@ -4948,7 +4599,7 @@
       "2628599_audio_d0928ac9.ogg",
       "2628599_audio_d0928ac9.ogg"
     ],
-    "background": "2628599_official_cover.jpg",
+    "background": "2628599_background_df0c7d87.jpg",
     "video": null,
     "chart_names": [
       "2628599_0_be9055bf",
@@ -4998,13 +4649,7 @@
         "length": 88
       }
     ],
-    "map_background": "2628599_background_df0c7d87.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=sxqDXLXquWE",
-      "video_title": "Sunny",
-      "channel": "milet Official YouTube Channel",
-      "views": 422816
-    }
+    "map_background": "2628599_background_df0c7d87.jpg"
   },
   {
     "id": "999747",
@@ -5024,7 +4669,7 @@
       "999747_audio_2f8521fa.mp3",
       "999747_audio_2f8521fa.mp3"
     ],
-    "background": "999747_official_cover.jpg",
+    "background": "999747_background_97493ae5.jpg",
     "video": null,
     "chart_names": [
       "999747_0_0439aafe",
@@ -5074,13 +4719,7 @@
         "length": 113
       }
     ],
-    "map_background": "999747_background_97493ae5.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=rdeIc9zk-go",
-      "video_title": "[🌟6.07] [ Osu! (Thaehan) - Yuujou [Overdose] | 99.72% | 420.12pp",
-      "channel": "Dakary- OsuCTB",
-      "views": 143
-    }
+    "map_background": "999747_background_97493ae5.jpg"
   },
   {
     "id": "934901",
@@ -5130,7 +4769,7 @@
       "934901_audio_2f8521fa.mp3",
       "934901_audio_2f8521fa.mp3"
     ],
-    "background": "934901_official_cover.jpg",
+    "background": "934901_background_4b77fc57.jpg",
     "video": null,
     "chart_names": [
       "934901_19_85223018",
@@ -5300,13 +4939,7 @@
         "length": 41
       }
     ],
-    "map_background": "934901_background_4b77fc57.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=9u9vlj8CgS0",
-      "video_title": "Gabe is running in the 90's",
-      "channel": "Corechan",
-      "views": 5241648
-    }
+    "map_background": "934901_background_4b77fc57.jpg"
   },
   {
     "id": "2322717",
@@ -5322,7 +4955,7 @@
       "2322717_audio_2f8521fa.mp3",
       "2322717_audio_2f8521fa.mp3"
     ],
-    "background": "2322717_official_cover.jpg",
+    "background": "2322717_background_e0fe29c3.jpg",
     "video": null,
     "chart_names": [
       "2322717_1_81cbad59",
@@ -5356,13 +4989,7 @@
         "length": 137
       }
     ],
-    "map_background": "2322717_background_e0fe29c3.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=HnxyPfaqN5M",
-      "video_title": "'オーバーライド(Override) /吉田夜世(Yoshida Yasei)'  COVER by ココル原人 ｜Cocolu Genjin",
-      "channel": "タイココちゃんねる",
-      "views": 1831925
-    }
+    "map_background": "2322717_background_e0fe29c3.jpg"
   },
   {
     "id": "1980711",
@@ -5394,7 +5021,7 @@
       "1980711_audio_d0928ac9.ogg",
       "1980711_audio_d0928ac9.ogg"
     ],
-    "background": "1980711_official_cover.jpg",
+    "background": "1980711_background_d0400b2e.jpg",
     "video": null,
     "chart_names": [
       "1917656_2_11a408b4",
@@ -5492,12 +5119,7 @@
         "length": 133
       }
     ],
-    "map_background": "1980711_background_d0400b2e.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=buRsvMnKa-o",
-      "video_title": "[4K 60fps #10] Plum - R | by KanoKaz & NumbEr07",
-      "channel": "ADOFAI AI"
-    }
+    "map_background": "1980711_background_d0400b2e.jpg"
   },
   {
     "id": "1436873",
@@ -5527,7 +5149,7 @@
       "1436873_audio_21016b5d.mp3",
       "1436873_audio_21016b5d.mp3"
     ],
-    "background": "1436873_official_cover.jpg",
+    "background": "1436873_background_43cc5465.jpg",
     "video": null,
     "chart_names": [
       "1436873_8_4294c5cc",
@@ -5617,13 +5239,7 @@
         "length": 209
       }
     ],
-    "map_background": "1436873_background_43cc5465.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=wgBZylNg6U0",
-      "video_title": "t+pazolite - Cheatreal",
-      "channel": "t+pazolite",
-      "views": 2515548
-    }
+    "map_background": "1436873_background_43cc5465.jpg"
   },
   {
     "id": "1808461",
@@ -5639,7 +5255,7 @@
       "1808461_audio_2f8521fa.mp3",
       "1808461_audio_2f8521fa.mp3"
     ],
-    "background": "1808461_official_cover.jpg",
+    "background": "1808461_background_9fa5b13e.jpg",
     "video": null,
     "chart_names": [
       "1808461_2_2184bfed",
@@ -5673,13 +5289,7 @@
         "length": 204
       }
     ],
-    "map_background": "1808461_background_9fa5b13e.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=fKsIYx6H6As",
-      "video_title": "inabakumori - Lost Umbrella (Slowed/Reverb)",
-      "channel": "ailurxophile",
-      "views": 5032403
-    }
+    "map_background": "1808461_background_9fa5b13e.jpg"
   },
   {
     "id": "790025",
@@ -5693,7 +5303,7 @@
       "790025_audio_2f8521fa.mp3",
       "790025_audio_2f8521fa.mp3"
     ],
-    "background": "790025_official_cover.jpg",
+    "background": "790025_background_e7cbf1f5.jpg",
     "video": null,
     "chart_names": [
       "790025_0_8ae9b727",
@@ -5719,13 +5329,7 @@
         "length": 209
       }
     ],
-    "map_background": "790025_background_e7cbf1f5.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=8oBV3jPTW4s",
-      "video_title": "Neru - ロストワンの号哭(Lost One's Weeping) feat. Kagamine Rin",
-      "channel": "Neru OFFICIAL",
-      "views": 83908712
-    }
+    "map_background": "790025_background_e7cbf1f5.jpg"
   },
   {
     "id": "2032437",
@@ -5747,7 +5351,7 @@
       "2032437_audio_2f8521fa.mp3",
       "2032437_audio_2f8521fa.mp3"
     ],
-    "background": "2032437_official_cover.jpg",
+    "background": "2032437_background_1497e37e.jpg",
     "video": null,
     "chart_names": [
       "2032437_2_e0db46c6",
@@ -5805,12 +5409,7 @@
         "length": 212
       }
     ],
-    "map_background": "2032437_background_1497e37e.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=qwoQE_rJwr4",
-      "video_title": "[온유XLowFat] - DAYBREAK FRONTLINE ver. Rap [한국어 자막]",
-      "channel": "Right_ Now"
-    }
+    "map_background": "2032437_background_1497e37e.jpg"
   },
   {
     "id": "1742708",
@@ -5822,7 +5421,7 @@
     "audio": [
       "1742708_audio_2f8521fa.mp3"
     ],
-    "background": "1742708_official_cover.jpg",
+    "background": "1742708_background_1a01c015.png",
     "video": null,
     "chart_names": [
       "1742708_0_102dedd7"
@@ -5840,13 +5439,7 @@
         "length": 212
       }
     ],
-    "map_background": "1742708_background_1a01c015.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=c_Jx2U-qel4",
-      "video_title": "비챤(VIichan) - DAYBREAK FRONTLINE [Cover Lyrics] [Jpn|Han|Eng]",
-      "channel": "ANIDGEIG",
-      "views": 196254
-    }
+    "map_background": "1742708_background_1a01c015.png"
   },
   {
     "id": "838465",
@@ -5870,7 +5463,7 @@
       "838465_audio_2f8521fa.mp3",
       "838465_audio_2f8521fa.mp3"
     ],
-    "background": "838465_official_cover.jpg",
+    "background": "838465_background_2efde8e8.jpg",
     "video": null,
     "chart_names": [
       "838465_2_5e5fdd8f",
@@ -5936,13 +5529,7 @@
         "length": 107
       }
     ],
-    "map_background": "838465_background_2efde8e8.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=0H_l6tXB6VY",
-      "video_title": "[8.05⭐Live] chocomint | Umeboshi Chazuke - Bison Charge [Extreme] +HD 99.7% {#1 725pp 1st FC} - osu!",
-      "channel": "cpol",
-      "views": 37595
-    }
+    "map_background": "838465_background_2efde8e8.jpg"
   },
   {
     "id": "400078",
@@ -5954,7 +5541,7 @@
     "audio": [
       "400078_audio_362e0c63.mp3"
     ],
-    "background": "400078_official_cover.jpg",
+    "background": "400078_background_2b09a737.jpg",
     "video": null,
     "chart_names": [
       "400078_0_60e11733"
@@ -5972,12 +5559,7 @@
         "length": 405
       }
     ],
-    "map_background": "400078_background_2b09a737.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=VJFNcHgQ4HM",
-      "video_title": "黒皇帝 - Galaxy Collapse",
-      "channel": "Kurokotei / 黒皇帝"
-    }
+    "map_background": "400078_background_2b09a737.jpg"
   },
   {
     "id": "277421",
@@ -5991,7 +5573,7 @@
       "277421_audio_29b1e8f0.mp3",
       "277421_audio_29b1e8f0.mp3"
     ],
-    "background": "277421_official_cover.jpg",
+    "background": "277421_background_edf66a53.jpg",
     "video": null,
     "chart_names": [
       "277421_1_606e5591",
@@ -6017,13 +5599,7 @@
         "length": 187
       }
     ],
-    "map_background": "277421_background_edf66a53.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=6-wEAeNcA_A",
-      "video_title": "Lindsey Stirling - Senbonzakura (Kurousa Cover)",
-      "channel": "Lindsey Stirling",
-      "views": 31757216
-    }
+    "map_background": "277421_background_edf66a53.jpg"
   },
   {
     "id": "2558979",
@@ -6041,7 +5617,7 @@
       "2558979_audio_d0928ac9.ogg",
       "2558979_audio_d0928ac9.ogg"
     ],
-    "background": "2558979_official_cover.jpg",
+    "background": "2558979_background_97493ae5.jpg",
     "video": null,
     "chart_names": [
       "2558979_1_e02a076c",
@@ -6083,13 +5659,7 @@
         "length": 199
       }
     ],
-    "map_background": "2558979_background_97493ae5.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=3_0Ut2tlxLM",
-      "video_title": "아카네 리제(Akane Lize) | ‘Festa!’",
-      "channel": "아카네 리제 AKANE LIZE",
-      "views": 1611624
-    }
+    "map_background": "2558979_background_97493ae5.jpg"
   },
   {
     "id": "2555177",
@@ -6107,7 +5677,7 @@
       "2555177_audio_2f8521fa.mp3",
       "2555177_audio_2f8521fa.mp3"
     ],
-    "background": "2555177_official_cover.jpg",
+    "background": "2555177_background_3aadae15.png",
     "video": null,
     "chart_names": [
       "2555177_0_98a543cf",
@@ -6149,13 +5719,7 @@
         "length": 172
       }
     ],
-    "map_background": "2555177_background_3aadae15.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=oAa_PoRopSs",
-      "video_title": "Rumor ルーマー (Police Piccadilly) / 아오쿠모 린(Aokumo Rin) Cover",
-      "channel": "아오쿠모 린 AOKUMO RIN",
-      "views": 3001553
-    }
+    "map_background": "2555177_background_3aadae15.png"
   },
   {
     "id": "2637990",
@@ -6171,7 +5735,7 @@
       "2637990_audio_2f8521fa.mp3",
       "2637990_audio_2f8521fa.mp3"
     ],
-    "background": "2637990_official_cover.jpg",
+    "background": "2637990_background_0c23f6fb.jpg",
     "video": null,
     "chart_names": [
       "2637990_1_73b56f15",
@@ -6205,12 +5769,7 @@
         "length": 247
       }
     ],
-    "map_background": "2637990_background_0c23f6fb.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=SddbtLOBa8A",
-      "video_title": "Horang pungryuga┃Cover by Raon Lee",
-      "channel": "Raon"
-    }
+    "map_background": "2637990_background_0c23f6fb.jpg"
   },
   {
     "id": "2555261",
@@ -6228,7 +5787,7 @@
       "2555261_audio_2f8521fa.mp3",
       "2555261_audio_2f8521fa.mp3"
     ],
-    "background": "2555261_official_cover.jpg",
+    "background": "2555261_background_3aadae15.png",
     "video": null,
     "chart_names": [
       "2555261_0_c031a1bf",
@@ -6270,12 +5829,7 @@
         "length": 192
       }
     ],
-    "map_background": "2555261_background_3aadae15.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=lfxl4YlY0lE",
-      "video_title": "용사(YOASOBI) / 유즈하 리코(Yuzuha Riko) cover",
-      "channel": "유즈하 리코 YUZUHA RIKO"
-    }
+    "map_background": "2555261_background_3aadae15.png"
   },
   {
     "id": "2595298",
@@ -6293,7 +5847,7 @@
       "2595298_audio_2f8521fa.mp3",
       "2595298_audio_2f8521fa.mp3"
     ],
-    "background": "2595298_official_cover.jpg",
+    "background": "2595298_background_3aadae15.png",
     "video": null,
     "chart_names": [
       "2595298_1_c51879ff",
@@ -6335,13 +5889,7 @@
         "length": 244
       }
     ],
-    "map_background": "2595298_background_3aadae15.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=6vcJ5bVRcjA",
-      "video_title": "The Last Flower",
-      "channel": "Airi Kanna",
-      "views": 2171038
-    }
+    "map_background": "2595298_background_3aadae15.png"
   },
   {
     "id": "2558358",
@@ -6361,7 +5909,7 @@
       "2558358_audio_d0928ac9.ogg",
       "2558358_audio_d0928ac9.ogg"
     ],
-    "background": "2558358_official_cover.jpg",
+    "background": "2558358_background_accf102c.jpg",
     "video": null,
     "chart_names": [
       "2558358_0_d8ac128d",
@@ -6411,13 +5959,7 @@
         "length": 202
       }
     ],
-    "map_background": "2558358_background_accf102c.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=XR81lQrRceg",
-      "video_title": "스텔라이브 (StelLive) Cliché | '유성우'",
-      "channel": "스텔라이브 STELLIVE OFFICIAL",
-      "views": 0
-    }
+    "map_background": "2558358_background_accf102c.jpg"
   },
   {
     "id": "2597490",
@@ -6439,7 +5981,7 @@
       "2597490_audio_2f8521fa.mp3",
       "2597490_audio_2f8521fa.mp3"
     ],
-    "background": "2597490_official_cover.jpg",
+    "background": "2597490_background_34e0e5a9.jpg",
     "video": null,
     "chart_names": [
       "2597490_1_01ccdc2c",
@@ -6497,13 +6039,7 @@
         "length": 108
       }
     ],
-    "map_background": "2597490_background_34e0e5a9.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=TrNzpOgq1PI",
-      "video_title": "imase - NIGHT DANCER / THE FIRST TAKE",
-      "channel": "THE FIRST TAKE",
-      "views": 6727358
-    }
+    "map_background": "2597490_background_34e0e5a9.jpg"
   },
   {
     "id": "2340442",
@@ -6519,7 +6055,7 @@
       "2340442_audio_d0928ac9.ogg",
       "2340442_audio_d0928ac9.ogg"
     ],
-    "background": "2340442_official_cover.jpg",
+    "background": "2340442_background_31176b3b.jpg",
     "video": null,
     "chart_names": [
       "2340442_1_bfec4d83",
@@ -6553,13 +6089,7 @@
         "length": 136
       }
     ],
-    "map_background": "2340442_background_31176b3b.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=klZBjzSVvHk",
-      "video_title": "Telepathy feat. Hatsune Miku - DECO*27 On Drums!",
-      "channel": "The8BitDrummer",
-      "views": 296811
-    }
+    "map_background": "2340442_background_31176b3b.jpg"
   },
   {
     "id": "1213119",
@@ -6579,7 +6109,7 @@
       "1213119_audio_2f8521fa.mp3",
       "1213119_audio_2f8521fa.mp3"
     ],
-    "background": "1213119_official_cover.jpg",
+    "background": "1213119_background_f6db0943.jpg",
     "video": null,
     "chart_names": [
       "1213119_1_5961d344",
@@ -6629,13 +6159,7 @@
         "length": 97
       }
     ],
-    "map_background": "1213119_background_f6db0943.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=clIF2-YtQjw",
-      "video_title": "[Karaoke] Six Trillion Years and Overnight Story - kemu",
-      "channel": "KWAIRU",
-      "views": 73864
-    }
+    "map_background": "1213119_background_f6db0943.jpg"
   },
   {
     "id": "301331",
@@ -6653,7 +6177,7 @@
       "301331_audio_26fa002f.mp3",
       "301331_audio_26fa002f.mp3"
     ],
-    "background": "301331_official_cover.jpg",
+    "background": "301331_background_f7b7e760.jpg",
     "video": null,
     "chart_names": [
       "301331_3_d7a4f5ae",
@@ -6695,13 +6219,7 @@
         "length": 172
       }
     ],
-    "map_background": "301331_background_f7b7e760.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=qhUuIjiLlH4",
-      "video_title": "Orangestar (Yuaru) - Asu no Yozora Shoukaihan (English Lyrics)",
-      "channel": "Soothing Evening",
-      "views": 2655750
-    }
+    "map_background": "301331_background_f7b7e760.jpg"
   },
   {
     "id": "2403602",
@@ -6721,7 +6239,7 @@
       "2403602_audio_f2f65501.mp3",
       "2403602_audio_50af0879.mp3"
     ],
-    "background": "2403602_official_cover.jpg",
+    "background": "2403602_background_97493ae5.jpg",
     "video": null,
     "chart_names": [
       "2403602_4_35ccdc1c",
@@ -6771,12 +6289,7 @@
         "length": 96
       }
     ],
-    "map_background": "2403602_background_97493ae5.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=9Lq_bF4yirY",
-      "video_title": "THIS ISN'T FAIR \"Loveit\" [9Lana Reaction]",
-      "channel": "parkerv9d"
-    }
+    "map_background": "2403602_background_97493ae5.jpg"
   },
   {
     "id": "2547173",
@@ -6794,7 +6307,7 @@
       "2547173_audio_2f8521fa.mp3",
       "2547173_audio_2f8521fa.mp3"
     ],
-    "background": "2547173_official_cover.jpg",
+    "background": "2547173_background_88889f7c.jpg",
     "video": null,
     "chart_names": [
       "2547173_3_b040f23e",
@@ -6836,13 +6349,7 @@
         "length": 231
       }
     ],
-    "map_background": "2547173_background_88889f7c.jpg",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=Z_jbvUnQOqs",
-      "video_title": "[한글자막] 프로포즈 (propose) - 9Lana",
-      "channel": "쿠이누",
-      "views": 1349479
-    }
+    "map_background": "2547173_background_88889f7c.jpg"
   },
   {
     "id": "2641761",
@@ -6858,7 +6365,7 @@
       "2641761_audio_2f8521fa.mp3",
       "2641761_audio_2f8521fa.mp3"
     ],
-    "background": "2641761_official_cover.jpg",
+    "background": "2641761_background_3aadae15.png",
     "video": null,
     "chart_names": [
       "2641761_2_831bb59e",
@@ -6892,12 +6399,6 @@
         "length": 109
       }
     ],
-    "map_background": "2641761_background_3aadae15.png",
-    "official_art": {
-      "video_url": "https://www.youtube.com/watch?v=JSgIKqZYePk",
-      "video_title": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (METAL REMIX)",
-      "channel": "Pandora-P",
-      "views": 66374
-    }
+    "map_background": "2641761_background_3aadae15.png"
   }
 ]

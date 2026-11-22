@@ -62,14 +62,22 @@ def title_variants(value: str) -> set[str]:
     return {item for item in options if len(item) >= 5}
 
 
+def artist_variants(value: str) -> set[str]:
+    """Return meaningful credited-artist fragments for source verification."""
+    lowered = value.casefold()
+    parts = re.split(r"\s*(?:feat\.?|featuring|,|&|\+| x )\s*", lowered)
+    values = {compact(lowered), *(compact(part) for part in parts)}
+    return {item for item in values if len(item) >= 4 and item not in {"variousartists"}}
+
+
 def candidates(title: str, artist: str) -> list[dict[str, str]]:
     # Keep the artist and title only. Appending English marketing terms makes
     # YouTube skip many Korean/Japanese cover uploads from the actual artist.
     query = f"{artist} {title}"
     command = [
         *YTDLP, "--no-playlist", "--skip-download", "--quiet", "--no-warnings", "--encoding", "utf-8",
-        "--print", "%(id)s\t%(title)s\t%(uploader)s\t%(thumbnail)s\t%(webpage_url)s",
-        f"ytsearch5:{query}",
+        "--print", "%(id)s\t%(title)s\t%(uploader)s\t%(thumbnail)s\t%(webpage_url)s\t%(view_count)s",
+        f"ytsearch12:{query}",
     ]
     environment = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
     result = subprocess.run(command, text=True, encoding="utf-8", errors="replace", capture_output=True, check=False, env=environment)
@@ -78,28 +86,38 @@ def candidates(title: str, artist: str) -> list[dict[str, str]]:
     rows = []
     for line in result.stdout.splitlines():
         fields = line.split("\t")
-        if len(fields) != 5 or not fields[3].startswith("http"):
+        if len(fields) != 6 or not fields[3].startswith("http"):
             continue
-        rows.append(dict(zip(("id", "title", "uploader", "thumbnail", "url"), fields)))
+        row = dict(zip(("id", "title", "uploader", "thumbnail", "url", "views"), fields))
+        try:
+            row["views"] = int(row["views"] or 0)
+        except ValueError:
+            row["views"] = 0
+        rows.append(row)
     return rows
 
 
 def choose(rows: list[dict[str, str]], title: str, artist: str) -> dict[str, str] | None:
-    title_keys, artist_key = title_variants(title), compact(artist)
+    title_keys, artist_keys = title_variants(title), artist_variants(artist)
     title_matches = [row for row in rows if any(key in compact(row["title"]) for key in title_keys)]
     if not title_matches:
         return None
-    def score(row: dict[str, str]) -> int:
+    verified = [row for row in title_matches if any(key in compact(f"{row['title']} {row['uploader']}") for key in artist_keys)]
+    # A known credited artist must appear in the source metadata. This avoids
+    # replacing a song with a popular but unrelated cover or reupload.
+    if artist_keys and not verified:
+        return None
+    candidates = verified or title_matches
+    def score(row: dict[str, str]) -> tuple[int, int, int]:
         haystack = compact(f"{row['title']} {row['uploader']}")
-        value = 0
-        if any(key in haystack for key in title_keys):
-            value += 12
-        if artist_key and artist_key in haystack:
-            value += 8
-        if "official" in row["title"].casefold():
-            value += 2
-        return value
-    return max(title_matches, key=score, default=None)
+        # Once the exact title test above passes, popularity is the primary
+        # signal. It reliably promotes original uploads over tiny reuploads.
+        return (
+            int(row.get("views", 0)),
+            1 if any(key in haystack for key in artist_keys) else 0,
+            1 if "official" in row["title"].casefold() else 0,
+        )
+    return max(candidates, key=score, default=None)
 
 
 def save_image(url: str, target: Path) -> None:

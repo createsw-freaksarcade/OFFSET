@@ -790,7 +790,7 @@ SETTING_HINTS = {
     "preview_volume": "타이틀 및 곡 선택 미리듣기 음량",
     "sfx_volume": "키 입력 효과음 음량",
     "background_brightness": "배경 사진과 영상의 밝기",
-    "key_bindings": "클릭 후 네 키를 차례대로 입력",
+    "key_bindings": "클릭 후 네 키를 차례대로 입력 · 중복/시스템 키 사용 불가",
 }
 SETTING_DESCRIPTIONS = {
     "인게임": ("인게임", "플레이 중 판정과 속도를 조절합니다."),
@@ -894,7 +894,7 @@ def draw_modes_preview(surface, fonts, settings, song, difficulty, selected, pre
     draw_live_preview(surface, fonts, settings, preview_time)
 
 
-def draw_settings(surface, fonts, settings: GameSettings, category_index: int, selected: int, preview_time: int, binding_lane: int | None):
+def draw_settings(surface, fonts, settings: GameSettings, category_index: int, selected: int, preview_time: int, binding_lane: int | None, binding_error: str = ""):
     draw_background(surface)
     draw_top_nav(surface, fonts, "settings")
     text(surface, GAME_TITLE, editorial_font(31, True), 39, 92, (244, 239, 227))
@@ -920,6 +920,8 @@ def draw_settings(surface, fonts, settings: GameSettings, category_index: int, s
         fitted(surface, label, ui_font(15, selected_now), 282, y + 3, 260, WHITE)
         if key == "key_bindings":
             fitted_centered(surface, value, ui_font(15, True), 725, y + 13, 190, WHITE if selected_now else MUTED)
+            if binding_error:
+                fitted(surface, binding_error, ui_font(12, True), 282, y + 31, 530, (225, 133, 133))
         else:
             centered(surface, "‹", ui_font(19), 635, y + 13, MUTED)
             fitted_centered(surface, value, editorial_font(15), 728, y + 13, 160, BLUE if selected_now else WHITE)

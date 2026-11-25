@@ -15,7 +15,7 @@ from .config import BLACK, DIFFICULTY_COLORS, GAME_TITLE, SONGS, EDGE, FPS, KEYS
 from .gpu_renderer import GPUCanvas
 from .note import FallingNote, _target_sprite, draw_judgement_targets
 from .records import SongRecord, load_all_records, load_favorites, load_record, save_record, toggle_favorite
-from .settings import GameSettings
+from .settings import GameSettings, is_allowed_binding
 from .song_intro import INTRO_DURATION_MS, SongIntro
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_help, draw_pause, draw_play_preview, draw_records, draw_result, draw_resume_countdown, draw_settings, draw_song_select_v2, draw_title, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, preload_song_art, rank_for_accuracy, settings_rows, song_list_rows, title_menu_rect
 from .update_log import load_update_log
@@ -161,6 +161,8 @@ class RhythmGame:
         self.setting_category = 1
         self.setting_index = 0
         self.binding_lane: int | None = None
+        self.binding_error = ""
+        self.binding_error_until = 0
         self.pause_frame: pygame.Surface | None = None
         self.paused_mode = "playing"
         self.pause_started = 0
@@ -1145,6 +1147,33 @@ class RhythmGame:
             return
         if event.type == pygame.VIDEORESIZE:
             return
+        if event.type == pygame.MOUSEWHEEL:
+            x, y = self.screen_point(pygame.mouse.get_pos())
+            direction = -event.y
+            if not direction:
+                return
+            if self.mode == "songs":
+                if 680 <= x <= 1234 and 150 <= y <= 698:
+                    self.select_song(direction)
+                elif 17 <= x <= 637 and 447 <= y <= 560:
+                    self.select_difficulty(self.difficulty_index + direction)
+                return
+            if self.mode == "play_preview" and 42 <= x <= 836 and 252 <= y < 582:
+                self.play_preview_selection = (y - 252) // 55
+                self.adjust_play_preview(direction)
+                return
+            if self.mode == "settings" and 270 <= x <= 836:
+                for group_index, index, key, top in settings_rows():
+                    if top <= y < top + 27:
+                        self.setting_category = group_index
+                        self.setting_index = index
+                        if key != "key_bindings":
+                            self.adjust_setting(direction)
+                        return
+            if self.mode == "updates":
+                pages = max(1, (len(load_update_log()) + 1) // 2)
+                self.update_page = max(0, min(pages - 1, self.update_page + direction))
+            return
         if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
             if self.title_dragging and self.mode == "title":
                 self.title_dragging = False
@@ -1269,7 +1298,9 @@ class RhythmGame:
                         if top <= y < top + 27:
                             self.setting_category = group_index
                             self.setting_index = index
-                            if key == "key_bindings": self.binding_lane = 0
+                            if key == "key_bindings":
+                                self.binding_lane = 0
+                                self.binding_error = ""
                             elif x >= 790: self.adjust_setting(1)
                             elif 610 <= x < 665: self.adjust_setting(-1)
                             break
@@ -1283,7 +1314,17 @@ class RhythmGame:
         if event.type != pygame.KEYDOWN:
             return
         if self.binding_lane is not None:
-            self.settings.key_bindings[self.binding_lane] = pygame.key.name(event.key)
+            key_name = pygame.key.name(event.key)
+            if not is_allowed_binding(key_name):
+                self.binding_error = "시스템 및 제어 키는 레인에 지정할 수 없습니다."
+                self.binding_error_until = pygame.time.get_ticks() + 2200
+                return
+            if key_name in (self.settings.key_bindings[:self.binding_lane] + self.settings.key_bindings[self.binding_lane + 1:]):
+                self.binding_error = "같은 키는 두 레인에 중복 지정할 수 없습니다."
+                self.binding_error_until = pygame.time.get_ticks() + 2200
+                return
+            self.settings.key_bindings[self.binding_lane] = key_name
+            self.binding_error = ""
             self.binding_lane = None if self.binding_lane == 3 else self.binding_lane + 1
             self.settings.save(); return
         if event.key == pygame.K_ESCAPE:
@@ -1364,7 +1405,9 @@ class RhythmGame:
             elif event.key == pygame.K_DOWN: self.setting_index = (self.setting_index + 1) % len(keys)
             elif event.key == pygame.K_LEFT: self.adjust_setting(-1)
             elif event.key == pygame.K_RIGHT: self.adjust_setting(1)
-            elif event.key == pygame.K_RETURN and self.setting_key == "key_bindings": self.binding_lane = 0
+            elif event.key == pygame.K_RETURN and self.setting_key == "key_bindings":
+                self.binding_lane = 0
+                self.binding_error = ""
         elif self.mode == "updates":
             pages = max(1, (len(load_update_log()) + 1) // 2)
             if event.key == pygame.K_UP: self.update_page = max(0, self.update_page - 1)
@@ -1451,7 +1494,9 @@ class RhythmGame:
                 if self.setting_category == 3:
                     if self.menu_origin == "songs": self.update_song_preview()
                     else: self.update_title_preview()
-                draw_settings(self.screen, self.fonts, self.settings, self.setting_category, self.setting_index, pygame.time.get_ticks(), self.binding_lane)
+                if self.binding_error and pygame.time.get_ticks() >= self.binding_error_until:
+                    self.binding_error = ""
+                draw_settings(self.screen, self.fonts, self.settings, self.setting_category, self.setting_index, pygame.time.get_ticks(), self.binding_lane, self.binding_error)
             elif self.mode == "play_preview":
                 draw_play_preview(self.screen, self.fonts, self.settings, self.current_display_song, self.difficulty_name, self.play_preview_selection, pygame.time.get_ticks(), self.play_modes)
             elif self.mode == "records": draw_records(self.screen, self.fonts, self.record, self.current_song[0], self.difficulty_name, len(self.chart))

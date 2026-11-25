@@ -827,10 +827,10 @@ def draw_live_preview(surface, fonts, settings: GameSettings, preview_time: int)
         fitted_centered(surface, label.upper(), fonts["menu"], playfield.left + lane * LANE_WIDTH + LANE_WIDTH / 2, 700, LANE_WIDTH - 10)
 
 
-def draw_play_preview(surface, fonts, settings: GameSettings, song, difficulty: str, selected: int, preview_time: int, modes=None):
+def draw_play_preview(surface, fonts, settings: GameSettings, song, difficulty: str, selected: int, preview_time: int, modes=None, page: int = 0, binding_lane: int | None = None, binding_error: str = ""):
     """Pre-play confirmation with the live lane at its gameplay size."""
     if modes is not None:
-        draw_modes_preview(surface, fonts, settings, song, difficulty, selected, preview_time, modes)
+        draw_modes_preview(surface, fonts, settings, song, difficulty, selected, preview_time, modes, page, binding_lane, binding_error)
         return
     draw_background(surface)
     pygame.draw.rect(surface, (13, 18, 25), (0, 0, 850, SCREEN_HEIGHT))
@@ -863,7 +863,7 @@ def draw_play_preview(surface, fonts, settings: GameSettings, song, difficulty: 
     text(surface, "↑ ↓  항목 선택     ESC  곡 선택", ui_font(14), 277, 686, MUTED)
 
 
-def draw_modes_preview(surface, fonts, settings, song, difficulty, selected, preview_time, modes, artist=None):
+def draw_modes_preview(surface, fonts, settings, song, difficulty, selected, preview_time, modes, page=0, binding_lane=None, binding_error="", artist=None):
     draw_background(surface)
     text(surface, GAME_TITLE, editorial_font(34, True), 39, 20, (244, 239, 227))
     pygame.draw.line(surface, LINE, (214, 48), (836, 48), 1)
@@ -871,23 +871,41 @@ def draw_modes_preview(surface, fonts, settings, song, difficulty, selected, pre
     fitted(surface, song[0], editorial_font(30), 206, 93, 605)
     fitted(surface, artist or song[1], editorial_font(17), 208, 145, 600, MUTED)
     text(surface, f"{difficulty}  ·  4 KEY", editorial_font(15), 208, 183, BLUE)
+    tabs = ("설정", "모드", "키 설정")
+    for i, name in enumerate(tabs):
+        rect = pygame.Rect(42 + i * 138, 205, 126, 28)
+        draw_box(surface, rect, BLUE if i == page else PANEL, 2, BLUE if i == page else LINE)
+        fitted_centered(surface, name, ui_font(13, True), rect.centerx, rect.centery, 112, BLACK if i == page else WHITE)
     pygame.draw.line(surface, LINE, (42, 242), (836, 242), 1)
-    rows = (("노트 속도", f"{settings.note_speed:.1f}", "0.1 단위 · 1 / 2"),
-            ("노트 모양", "원형" if settings.tap_note_style == "circle" else "바", "원형 / 바"),
-            ("자동 플레이", "켜짐" if modes.auto else "꺼짐", "연습용 · 기록 미저장"),
-            ("완벽주의", "켜짐" if modes.perfect_only else "꺼짐", "PERFECT 외 판정 시 종료"),
-            ("판정 난이도", {"EASY": "쉬움", "NORMAL": "보통", "HARD": "어려움"}[modes.judgment], "쉬움 / 보통 / 어려움"),
-            ("노트 배치", {"NORMAL": "기본", "RANDOM": "랜덤", "MAX RANDOM": "맥스 랜덤"}[modes.arrangement], "기본 / 랜덤 / 맥스 랜덤"))
+    pages = (
+        (("노트 속도", f"{settings.note_speed:.1f}", "0.1 단위 · 1 / 2"),
+         ("일반 노트", "원형" if settings.tap_note_style == "circle" else "바", "원형 / 바"),
+         ("롱노트", {"same": "일반 노트와 동일", "circle": "원형", "bar": "바"}[settings.hold_note_style], "머리·끝·몸통 모양 유지")),
+        (("자동 플레이", "켜짐" if modes.auto else "꺼짐", "연습용 · 기록 미저장"),
+         ("완벽주의자", "켜짐" if modes.perfect_only else "꺼짐", "X / ± PERFECT 외 실패"),
+         ("노미스", "켜짐" if modes.no_miss else "꺼짐", "MISS 발생 시 실패"),
+         ("픽셀", "켜짐" if modes.pixel else "꺼짐", "콤보가 이어질수록 화면이 픽셀화"),
+         ("하드 판정", {"EASY": "쉬움", "NORMAL": "보통", "HARD": "DJMAX 스타일"}[modes.judgment], "쉬움 / 보통 / 하드"),
+         ("노트 배치", {"NORMAL": "기본", "RANDOM": "랜덤", "MAX RANDOM": "맥스 랜덤"}[modes.arrangement], "기본 / 랜덤 / 맥스 랜덤")),
+        tuple((f"{i + 1}번 레인", key.upper(), "아무 키나 입력 · 중복 불가") for i, key in enumerate(settings.key_bindings)),
+    )
+    rows = pages[page]
     for index, (label, value, hint) in enumerate(rows):
         y = 252 + index * 55
         active = index == selected
         draw_box(surface, pygame.Rect(42, y, 794, 49), PANEL_DIM if active else PANEL, 2, BLUE if active else LINE)
         text(surface, label, ui_font(15), 58, y + 4)
         fitted(surface, hint, ui_font(11), 59, y + 27, 395, MUTED)
-        centered(surface, "‹", ui_font(22), 635, y + 24, MUTED)
-        fitted_centered(surface, value, ui_font(17), 724, y + 24, 145, BLUE if active else WHITE)
-        centered(surface, "›", ui_font(22), 813, y + 24, MUTED)
-    text(surface, "모드 변경 시 일반 기록에 저장되지 않습니다", ui_font(12), 46, 591, MUTED)
+        if page == 2:
+            fitted_centered(surface, "입력 대기" if binding_lane == index else value, ui_font(17), 724, y + 24, 170, BLUE if active else WHITE)
+        else:
+            centered(surface, "‹", ui_font(22), 635, y + 24, MUTED)
+            fitted_centered(surface, value, ui_font(17), 724, y + 24, 145, BLUE if active else WHITE)
+            centered(surface, "›", ui_font(22), 813, y + 24, MUTED)
+    if binding_error:
+        fitted(surface, binding_error, ui_font(11, True), 46, 591, 760, (226, 135, 135))
+    else:
+        text(surface, "모드 변경 시 일반 기록에 저장되지 않습니다", ui_font(12), 46, 591, MUTED)
     draw_box(surface, pygame.Rect(42, 615, 794, 45), BLUE, 2)
     centered(surface, "게임 시작", ui_font(22), 439, 637, BLACK)
     text(surface, "ENTER 시작   ·   ↑ ↓ 선택   ·   ← → 변경   ·   ESC 뒤로", ui_font(13), 43, 683, MUTED)
@@ -1018,14 +1036,14 @@ def draw_result(surface, fonts, state, title: str = "", artist: str = "", diffic
     fitted(surface, f"{state.accuracy:.2f}%", ui_font(50, True), 84, 477, 455)
     text(surface, "MAX COMBO", ui_font(16), 88, 540)
     fitted(surface, str(state.best_combo), ui_font(43, True), 86, 560, 360)
-    colors = {"PERFECT": (112, 191, 245), "GREAT": (124, 211, 180), "GOOD": (225, 197, 112), "BAD": (229, 151, 111), "MISS": (215, 105, 115)}
+    colors = {"X PERFECT": (112, 191, 245), "+ PERFECT": (150, 213, 166), "- PERFECT": (183, 218, 169), "GREAT": (124, 211, 180), "GOOD": (225, 197, 112), "BAD": (229, 151, 111), "MISS": (215, 105, 115)}
     labels = tuple(colors)
     for index, label in enumerate(labels):
-        y = 139 + index * 50
-        text(surface, label, ui_font(29, True), 626, y, colors[label])
-        value = rendered_text(f"{state.counts[label]:,}", ui_font(30, True))
+        y = 125 + index * 39
+        text(surface, label, ui_font(20, True), 626, y, colors[label])
+        value = rendered_text(f"{state.counts[label]:,}", ui_font(22, True))
         surface.blit(value, value.get_rect(topright=(1194, y)))
-        pygame.draw.line(surface, LINE, (625, y + 46), (1195, y + 46), 1)
+        pygame.draw.line(surface, LINE, (625, y + 35), (1195, y + 35), 1)
     text(surface, "J U D G M E N T   D I S T R I B U T I O N", ui_font(15), 626, 415)
     total = sum(state.counts.values())
     x = 626
@@ -1038,7 +1056,7 @@ def draw_result(surface, fonts, state, title: str = "", artist: str = "", diffic
     for label in labels:
         pygame.draw.rect(surface, colors[label], (legend_x, 504, 12, 12), border_radius=2)
         text(surface, f"{label}  {state.counts[label] / total * 100:.1f}%" if total else f"{label}  0%", ui_font(11, True), legend_x + 18, 502)
-        legend_x += 117
+        legend_x += 82
     draw_box(surface, pygame.Rect(503, 632, 347, 58), PANEL_DIM, 2, LINE)
     draw_box(surface, pygame.Rect(853, 632, 365, 58), BLUE, 2)
     centered(surface, "←  곡 선택", ui_font(24, True), 678, 661)

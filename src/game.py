@@ -6,6 +6,8 @@ import time
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field
 
+import pygame as native_pygame
+
 from .rendering import pygame, raw, SCALE
 
 from .chart import load_osu_chart, count_chart_features
@@ -1033,10 +1035,13 @@ class RhythmGame:
         # full-screen scale. Nearest-neighbour scaling intentionally retains
         # razor-sharp blocks; the high-resolution HUD is composited afterward.
         size = (round(160 - 128 * strength), round(90 - 72 * strength))
-        # `scale` is nearest-neighbour here: colours remain exact and vivid;
-        # only spatial detail is destroyed (no blurred colour mixing).
-        coarse = pygame.transform.scale(self.screen, size)
-        self.screen.blit(pygame.transform.scale(coarse, (SCREEN_WIDTH, SCREEN_HEIGHT)), (0, 0))
+        # The wrapper's normal transform is deliberately smooth for UI. Pixel
+        # mode bypasses it and uses native nearest-neighbour scaling twice, so
+        # every enlarged block has a hard edge and untouched colour.
+        pixels = raw(self.screen)
+        native_size = tuple(max(1, round(value * SCALE)) for value in size)
+        coarse = native_pygame.transform.scale(pixels, native_size)
+        pixels.blit(native_pygame.transform.scale(coarse, pixels.get_size()), (0, 0))
 
     def draw_fps(self) -> None:
         """Update the diagnostic label four times per second, not every frame."""

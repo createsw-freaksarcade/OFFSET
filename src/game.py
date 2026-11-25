@@ -922,8 +922,8 @@ class RhythmGame:
         del self.active_holds[lane]
 
     def judgment_windows(self):
-        # HARD follows the tight DJMAX-style feel: the perfect band narrows
-        # first while lower judgments stay playable rather than arbitrary.
+        # HARD uses the compact DJMAX timing profile, with the X/± PERFECT
+        # bands narrowed before the lower judgments.
         return {"EASY": (65, 115, 160, 220), "NORMAL": (45, 85, 125, 180), "HARD": (25, 52, 86, 125)}[self.play_modes.judgment]
 
     def judgement_for_delta(self, signed_delta: int) -> tuple[str, int]:

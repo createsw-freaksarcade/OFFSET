@@ -885,7 +885,7 @@ def draw_modes_preview(surface, fonts, settings, song, difficulty, selected, pre
          ("완벽주의자", "켜짐" if modes.perfect_only else "꺼짐", "X / ± PERFECT 외 실패"),
          ("노미스", "켜짐" if modes.no_miss else "꺼짐", "MISS 발생 시 실패"),
          ("픽셀", "켜짐" if modes.pixel else "꺼짐", "콤보가 이어질수록 화면이 픽셀화"),
-         ("하드 판정", {"EASY": "쉬움", "NORMAL": "보통", "HARD": "DJMAX 스타일"}[modes.judgment], "쉬움 / 보통 / 하드"),
+         ("판정", {"EASY": "EASY", "NORMAL": "NORMAL", "HARD": "HARD"}[modes.judgment], "EASY / NORMAL / HARD"),
          ("노트 배치", {"NORMAL": "기본", "RANDOM": "랜덤", "MAX RANDOM": "맥스 랜덤"}[modes.arrangement], "기본 / 랜덤 / 맥스 랜덤")),
         tuple((f"{i + 1}번 레인", key.upper(), "아무 키나 입력 · 중복 불가") for i, key in enumerate(settings.key_bindings)),
     )

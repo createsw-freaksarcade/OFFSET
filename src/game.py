@@ -1024,13 +1024,13 @@ class RhythmGame:
 
     def apply_pixel_mode(self) -> None:
         """PIXEL mode progressively coarsens the complete play surface with combo."""
-        if not self.play_modes.pixel or self.score_state.combo < 24:
+        if not self.play_modes.pixel or self.score_state.combo < 8:
             return
-        strength = min(1.0, (self.score_state.combo - 24) / 72)
-        # The source field reaches 96×54 (roughly a 100×100-class source
-        # image at 16:9). Nearest-neighbour scaling intentionally retains
+        strength = min(1.0, (self.score_state.combo - 8) / 32)
+        # The source field reaches 32×18: deliberately near-unreadable at
+        # full-screen scale. Nearest-neighbour scaling intentionally retains
         # razor-sharp blocks; the high-resolution HUD is composited afterward.
-        size = (round(320 - 224 * strength), round(180 - 126 * strength))
+        size = (round(160 - 128 * strength), round(90 - 72 * strength))
         coarse = pygame.transform.scale(self.screen, size)
         self.screen.blit(pygame.transform.scale(coarse, (SCREEN_WIDTH, SCREEN_HEIGHT)), (0, 0))
 

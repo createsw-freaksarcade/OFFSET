@@ -989,16 +989,12 @@ class RhythmGame:
         for note in self.active_holds.values():
             if note.time_ms < now - self.judgment_windows()[3] and not note.judged:
                 note.draw(self.screen, now, approach, judge_y, circle_scale, bar_scale, sprite=bar_sprite if note.is_bar else circle_sprite)
-        # Pixelate the rendered play scene before drawing HUD text. This keeps
-        # the window/UI crisp while the gameplay itself becomes deliberately
-        # difficult to read, rather than merely lowering application quality.
-        self.apply_pixel_mode()
         self.draw_score_header()
         state = self.score_state
         self.draw_health_and_progress(now)
         recent_judgement = bool(state.judgement) and pygame.time.get_ticks() - state.judgement_time <= 600
         if recent_judgement:
-            colors = {"X PERFECT": (116, 201, 255), "+ PERFECT": (171, 208, 159), "- PERFECT": (171, 208, 159), "GREAT": (163, 198, 173), "GOOD": (224, 204, 157), "BAD": (217, 159, 132), "MISS": (211, 138, 143)}
+            colors = {"X PERFECT": (82, 193, 255), "+ PERFECT": (84, 245, 139), "- PERFECT": (183, 247, 116), "GREAT": (87, 224, 165), "GOOD": (255, 215, 84), "BAD": (255, 139, 91), "MISS": (255, 100, 116)}
             judge = rendered_text(state.judgement, editorial_font(25), colors[state.judgement])
             self.screen.blit(judge, judge.get_rect(center=(SCREEN_WIDTH // 2, 335)))
             if state.judgement in {"+ PERFECT", "- PERFECT"}:
@@ -1021,6 +1017,12 @@ class RhythmGame:
             self.screen.blit(combo, combo.get_rect(center=(SCREEN_WIDTH // 2, 375)))
         alpha = 255 if now < 2200 else max(0, int(255 * (3000 - now) / 800))
         self.draw_targets_and_keys(alpha)
+        # The playfield, judgment text and combo are all part of PIXEL mode.
+        # Repaint only the score header so essential score/accuracy remains
+        # readable while timing feedback becomes deliberately difficult.
+        self.apply_pixel_mode()
+        if self.play_modes.pixel and self.score_state.combo >= 8:
+            self.draw_score_header()
 
     def apply_pixel_mode(self) -> None:
         """PIXEL mode progressively coarsens the complete play surface with combo."""
@@ -1031,6 +1033,8 @@ class RhythmGame:
         # full-screen scale. Nearest-neighbour scaling intentionally retains
         # razor-sharp blocks; the high-resolution HUD is composited afterward.
         size = (round(160 - 128 * strength), round(90 - 72 * strength))
+        # `scale` is nearest-neighbour here: colours remain exact and vivid;
+        # only spatial detail is destroyed (no blurred colour mixing).
         coarse = pygame.transform.scale(self.screen, size)
         self.screen.blit(pygame.transform.scale(coarse, (SCREEN_WIDTH, SCREEN_HEIGHT)), (0, 0))
 

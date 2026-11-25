@@ -52,7 +52,8 @@ class ScoreState:
     total_value: int = 0
     judgement: str = ""
     judgement_time: int = 0
-    counts: dict[str, int] = field(default_factory=lambda: {name: 0 for name in ("PERFECT", "GREAT", "GOOD", "BAD", "MISS")})
+    judgement_delta: int = 0
+    counts: dict[str, int] = field(default_factory=lambda: {name: 0 for name in ("X PERFECT", "+ PERFECT", "- PERFECT", "GREAT", "GOOD", "BAD", "MISS")})
 
     @property
     def accuracy(self) -> float:
@@ -127,6 +128,9 @@ class RhythmGame:
         self.menu_origin = "title"
         self.title_selection = 0
         self.play_preview_selection = 0
+        self.play_preview_page = 0
+        self.binding_error = ""
+        self.binding_error_until = 0
         self.play_modes = PlayModes()
         self.auto_note_index = 0
         self.title_song_index = random.randrange(len(SONGS))
@@ -236,6 +240,8 @@ class RhythmGame:
                 if cx - 12 <= x <= cx + 12 and 665 <= y <= 696:
                     return pygame.Rect(cx - 12, 665, 24, 31)
         if self.mode == "play_preview":
+            if 42 <= x <= 456 and 205 <= y <= 233:
+                return pygame.Rect(42 + ((x - 42) // 138) * 138, 205, 126, 28)
             if 42 <= x <= 836 and 252 <= y < 582:
                 top = 252 + ((y - 252) // 55) * 55
                 if y < top + 49: return pygame.Rect(42, top, 794, 49)
@@ -663,23 +669,58 @@ class RhythmGame:
 
     def begin_play_preview(self) -> None:
         self.play_preview_selection = 0
+        self.play_preview_page = 0
         self.mode = "play_preview"
 
     def adjust_play_preview(self, direction: int) -> None:
-        if self.play_preview_selection == 0:
+        if self.play_preview_page == 0 and self.play_preview_selection == 0:
             self.settings.note_speed = max(.5, min(40., round(self.settings.note_speed + direction * .1, 1)))
-        elif self.play_preview_selection == 1:
+        elif self.play_preview_page == 0 and self.play_preview_selection == 1:
             self.settings.tap_note_style = "bar" if self.settings.tap_note_style == "circle" else "circle"
             self.settings.preview_note = self.settings.tap_note_style
-        elif self.play_preview_selection == 2: self.play_modes.auto = not self.play_modes.auto
-        elif self.play_preview_selection == 3: self.play_modes.perfect_only = not self.play_modes.perfect_only
-        elif self.play_preview_selection == 4:
+        elif self.play_preview_page == 0 and self.play_preview_selection == 2:
+            styles = ("same", "circle", "bar")
+            self.settings.hold_note_style = styles[(styles.index(self.settings.hold_note_style) + direction) % len(styles)]
+        elif self.play_preview_page == 1 and self.play_preview_selection == 0: self.play_modes.auto = not self.play_modes.auto
+        elif self.play_preview_page == 1 and self.play_preview_selection == 1: self.play_modes.perfect_only = not self.play_modes.perfect_only
+        elif self.play_preview_page == 1 and self.play_preview_selection == 2: self.play_modes.no_miss = not self.play_modes.no_miss
+        elif self.play_preview_page == 1 and self.play_preview_selection == 3: self.play_modes.pixel = not self.play_modes.pixel
+        elif self.play_preview_page == 1 and self.play_preview_selection == 4:
             values = ("EASY", "NORMAL", "HARD")
             self.play_modes.judgment = values[(values.index(self.play_modes.judgment) + direction) % len(values)]
-        elif self.play_preview_selection == 5:
+        elif self.play_preview_page == 1 and self.play_preview_selection == 5:
             values = ("NORMAL", "RANDOM", "MAX RANDOM")
             self.play_modes.arrangement = values[(values.index(self.play_modes.arrangement) + direction) % len(values)]
-        if self.play_preview_selection < 2: self.settings.save()
+        if self.play_preview_page == 0: self.settings.save()
+
+    def play_preview_row_count(self) -> int:
+        return (3, 6, 4)[self.play_preview_page]
+
+    def set_play_preview_page(self, page: int) -> None:
+        self.play_preview_page = page % 3
+        self.play_preview_selection = 0
+
+    @staticmethod
+    def forbidden_binding_keys() -> set[int]:
+        names = ("K_ESCAPE", "K_TAB", "K_RETURN", "K_KP_ENTER", "K_SPACE", "K_BACKSPACE", "K_DELETE", "K_LALT", "K_RALT", "K_LGUI", "K_RGUI", "K_MENU")
+        return {getattr(pygame, name) for name in names if hasattr(pygame, name)}
+
+    def assign_binding(self, key: int) -> None:
+        if self.binding_lane is None:
+            return
+        if key in self.forbidden_binding_keys():
+            self.binding_error = "ESC · Windows · Alt · Tab · Enter · Space 등은 사용할 수 없습니다"
+            self.binding_error_until = pygame.time.get_ticks() + 2200
+            return
+        name = pygame.key.name(key)
+        if name in self.settings.key_bindings and self.settings.key_bindings.index(name) != self.binding_lane:
+            self.binding_error = "같은 키는 두 레인에 중복으로 지정할 수 없습니다"
+            self.binding_error_until = pygame.time.get_ticks() + 2200
+            return
+        self.settings.key_bindings[self.binding_lane] = name
+        self.binding_lane = None if self.binding_lane == 3 else self.binding_lane + 1
+        self.binding_error = ""
+        self.settings.save()
 
     def draw_song_intro(self) -> None:
         elapsed = pygame.time.get_ticks() - self.intro_start
@@ -760,6 +801,8 @@ class RhythmGame:
         active_modes = []
         if self.play_modes.auto: active_modes.append("AUTO")
         if self.play_modes.perfect_only: active_modes.append("PERFECT ONLY")
+        if self.play_modes.no_miss: active_modes.append("NO MISS")
+        if self.play_modes.pixel: active_modes.append("PIXEL")
         if self.play_modes.judgment != "NORMAL": active_modes.append(self.play_modes.judgment)
         if self.play_modes.arrangement != "NORMAL": active_modes.append(self.play_modes.arrangement)
         if active_modes:
@@ -784,18 +827,20 @@ class RhythmGame:
             self.dim_alpha = alpha
         self.screen.blit(self.dim, (0, 0))
 
-    def register_judgement(self, label: str, value: int) -> None:
+    def register_judgement(self, label: str, value: int, delta_ms: int = 0) -> None:
         state = self.score_state
         state.judgement, state.judgement_time = label, pygame.time.get_ticks()
+        state.judgement_delta = delta_ms
         state.counts[label] += 1
-        if self.play_modes.perfect_only and label != "PERFECT":
+        is_perfect = label.endswith("PERFECT")
+        if (self.play_modes.perfect_only and not is_perfect) or (self.play_modes.no_miss and label == "MISS"):
             state.health = 0
             state.depleted = True
             return
         # Once health reaches zero, the chart continues to its natural end.
         # Hits still receive scores and judgments, but health cannot recover.
         if not state.depleted:
-            state.health = max(0.0, min(100.0, state.health + {"PERFECT": .8, "GREAT": .55, "GOOD": .3, "BAD": -4.0, "MISS": -7.0}[label]))
+            state.health = max(0.0, min(100.0, state.health + {"X PERFECT": .9, "+ PERFECT": .8, "- PERFECT": .8, "GREAT": .55, "GOOD": .3, "BAD": -4.0, "MISS": -7.0}[label]))
             if state.health <= 0:
                 state.depleted = True
         state.total_value += 100
@@ -817,11 +862,12 @@ class RhythmGame:
         if not candidates:
             return
         note = min(candidates, key=lambda item: abs(item.time_ms - now))
-        delta = abs(note.time_ms - now)
+        signed_delta = round(now - note.time_ms)
+        delta = abs(signed_delta)
         if delta > windows[3]:
             return
-        label, value = ("PERFECT", 100) if delta <= windows[0] else ("GREAT", 75) if delta <= windows[1] else ("GOOD", 50) if delta <= windows[2] else ("BAD", 20)
-        self.register_judgement(label, value)
+        label, value = self.judgement_for_delta(signed_delta)
+        self.register_judgement(label, value, signed_delta)
         if note.is_long:
             previous = self.active_holds.get(lane)
             if previous is not None and not previous.judged:
@@ -867,13 +913,30 @@ class RhythmGame:
         now = self.song_time() + self.settings.judgement_offset
         delta = abs((note.end_time_ms or now) - now)
         a, b, c, d = self.judgment_windows()
-        label, value = ("PERFECT", 100) if delta <= a else ("GREAT", 75) if delta <= b else ("GOOD", 50) if delta <= c else ("BAD", 20) if delta <= d else ("MISS", 0)
+        signed_delta = round(now - (note.end_time_ms or now))
+        label, value = self.judgement_for_delta(signed_delta)
+        if abs(signed_delta) > d:
+            label, value = "MISS", 0
         note.judged = True
-        self.register_judgement(label, value)
+        self.register_judgement(label, value, signed_delta)
         del self.active_holds[lane]
 
     def judgment_windows(self):
-        return {"EASY": (65, 115, 160, 220), "NORMAL": (45, 85, 125, 180), "HARD": (25, 55, 90, 130)}[self.play_modes.judgment]
+        # HARD follows the tight DJMAX-style feel: the perfect band narrows
+        # first while lower judgments stay playable rather than arbitrary.
+        return {"EASY": (65, 115, 160, 220), "NORMAL": (45, 85, 125, 180), "HARD": (25, 52, 86, 125)}[self.play_modes.judgment]
+
+    def judgement_for_delta(self, signed_delta: int) -> tuple[str, int]:
+        perfect, great, good, _ = self.judgment_windows()
+        delta = abs(signed_delta)
+        x_window = {"EASY": 18, "NORMAL": 12, "HARD": 8}[self.play_modes.judgment]
+        if delta <= x_window:
+            return "X PERFECT", 100
+        if delta <= perfect:
+            return ("+ PERFECT" if signed_delta > 0 else "- PERFECT"), 100
+        if delta <= great: return "GREAT", 75
+        if delta <= good: return "GOOD", 50
+        return "BAD", 20
 
     def update_auto(self):
         now = self.song_time()
@@ -881,7 +944,7 @@ class RhythmGame:
             note = self.notes[self.auto_note_index]
             self.auto_note_index += 1
             if note.judged: continue
-            self.register_judgement("PERFECT", 100)
+            self.register_judgement("X PERFECT", 100)
             if note.is_long:
                 note.started = True
                 note.next_tick_ms = note.time_ms + 125
@@ -892,7 +955,7 @@ class RhythmGame:
         for lane, note in list(self.active_holds.items()):
             if note.end_time_ms <= now:
                 note.judged = True
-                self.register_judgement("PERFECT", 100)
+                self.register_judgement("X PERFECT", 100)
                 del self.active_holds[lane]
 
     def draw_game(self) -> None:
@@ -931,8 +994,13 @@ class RhythmGame:
         self.draw_health_and_progress(now)
         recent_judgement = bool(state.judgement) and pygame.time.get_ticks() - state.judgement_time <= 600
         if recent_judgement:
-            judge = rendered_text(state.judgement, editorial_font(25), {"PERFECT": (171, 208, 159), "GREAT": (163, 198, 173), "GOOD": (224, 204, 157), "BAD": (217, 159, 132), "MISS": (211, 138, 143)}[state.judgement])
+            colors = {"X PERFECT": (116, 201, 255), "+ PERFECT": (171, 208, 159), "- PERFECT": (171, 208, 159), "GREAT": (163, 198, 173), "GOOD": (224, 204, 157), "BAD": (217, 159, 132), "MISS": (211, 138, 143)}
+            judge = rendered_text(state.judgement, editorial_font(25), colors[state.judgement])
             self.screen.blit(judge, judge.get_rect(center=(SCREEN_WIDTH // 2, 335)))
+            if state.judgement in {"+ PERFECT", "- PERFECT"}:
+                timing = f"{'LATE' if state.judgement_delta > 0 else 'EARLY'}  {state.judgement_delta:+d} ms"
+                timing_image = rendered_text(timing, editorial_font(12), (220, 216, 205))
+                self.screen.blit(timing_image, timing_image.get_rect(center=(SCREEN_WIDTH // 2, 308)))
         if state.combo and (recent_judgement or self.active_holds):
             combo = self.combo_outline_cache.get(state.combo)
             if combo is None:
@@ -949,6 +1017,17 @@ class RhythmGame:
             self.screen.blit(combo, combo.get_rect(center=(SCREEN_WIDTH // 2, 375)))
         alpha = 255 if now < 2200 else max(0, int(255 * (3000 - now) / 800))
         self.draw_targets_and_keys(alpha)
+        self.apply_pixel_mode()
+
+    def apply_pixel_mode(self) -> None:
+        """PIXEL mode progressively coarsens the complete play surface with combo."""
+        if not self.play_modes.pixel or self.score_state.combo < 24:
+            return
+        strength = min(1.0, (self.score_state.combo - 24) / 120)
+        divisor = 1.0 + strength * 9.0
+        size = (max(120, round(SCREEN_WIDTH / divisor)), max(68, round(SCREEN_HEIGHT / divisor)))
+        coarse = pygame.transform.scale(self.screen, size)
+        self.screen.blit(pygame.transform.scale(coarse, (SCREEN_WIDTH, SCREEN_HEIGHT)), (0, 0))
 
     def draw_fps(self) -> None:
         """Update the diagnostic label four times per second, not every frame."""
@@ -1071,7 +1150,7 @@ class RhythmGame:
         self.pressed_lanes.clear()
         self.failed = failed
         if not failed:
-            if not self.play_modes.auto and self.play_modes.judgment == "NORMAL" and self.play_modes.arrangement == "NORMAL" and not self.play_modes.perfect_only:
+            if not self.play_modes.auto and self.play_modes.judgment == "NORMAL" and self.play_modes.arrangement == "NORMAL" and not self.play_modes.perfect_only and not self.play_modes.no_miss and not self.play_modes.pixel:
                 self.record = save_record(f"{self.song_index}:{self.difficulty_name}", SongRecord(self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, bool(self.notes) and self.score_state.counts["MISS"] == 0 and self.score_state.counts["BAD"] == 0))
             self.clear_frame = self.screen.copy()
             self.clear_result = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -1218,9 +1297,17 @@ class RhythmGame:
                 elif 853 <= x <= 1218: self.start_song()
                 return
             if self.mode == "play_preview":
+                if 42 <= x <= 456 and 205 <= y <= 233:
+                    self.set_play_preview_page((x - 42) // 138)
+                    return
                 if 42 <= x <= 836 and 252 <= y < 582:
                     self.play_preview_selection = (y - 252) // 55
-                    if x >= 600: self.adjust_play_preview(-1 if x < 690 else 1)
+                    if self.play_preview_selection < self.play_preview_row_count():
+                        if self.play_preview_page == 2:
+                            self.binding_lane = self.play_preview_selection
+                            self.binding_error = ""
+                        elif x >= 600:
+                            self.adjust_play_preview(-1 if x < 690 else 1)
                 elif 42 <= x <= 836 and 615 <= y <= 660:
                     self.begin_song_intro()
                 return
@@ -1314,6 +1401,10 @@ class RhythmGame:
         if event.type != pygame.KEYDOWN:
             return
         if self.binding_lane is not None:
+            if event.key == pygame.K_ESCAPE:
+                self.binding_lane = None
+                self.binding_error = ""
+                return
             key_name = pygame.key.name(event.key)
             if not is_allowed_binding(key_name):
                 self.binding_error = "시스템 및 제어 키는 레인에 지정할 수 없습니다."
@@ -1326,7 +1417,8 @@ class RhythmGame:
             self.settings.key_bindings[self.binding_lane] = key_name
             self.binding_error = ""
             self.binding_lane = None if self.binding_lane == 3 else self.binding_lane + 1
-            self.settings.save(); return
+            self.settings.save()
+            return
         if event.key == pygame.K_ESCAPE:
             if self.mode in ("playing", "countdown", "lead_in", "preroll"):
                 self.pause_game()
@@ -1387,11 +1479,14 @@ class RhythmGame:
             elif event.key == pygame.K_RIGHT: self.select_difficulty(self.difficulty_index + 1)
             elif event.key == pygame.K_LEFT: self.select_difficulty(self.difficulty_index - 1)
         elif self.mode == "play_preview":
-            if event.key == pygame.K_RETURN: self.begin_song_intro()
-            elif event.key == pygame.K_UP: self.play_preview_selection = (self.play_preview_selection - 1) % 6
-            elif event.key == pygame.K_DOWN: self.play_preview_selection = (self.play_preview_selection + 1) % 6
+            if event.key == pygame.K_RETURN and self.play_preview_page != 2: self.begin_song_intro()
+            elif event.key == pygame.K_TAB: self.set_play_preview_page(self.play_preview_page + 1)
+            elif event.key == pygame.K_UP: self.play_preview_selection = (self.play_preview_selection - 1) % self.play_preview_row_count()
+            elif event.key == pygame.K_DOWN: self.play_preview_selection = (self.play_preview_selection + 1) % self.play_preview_row_count()
             elif event.key == pygame.K_LEFT: self.adjust_play_preview(-1)
             elif event.key == pygame.K_RIGHT: self.adjust_play_preview(1)
+            elif event.key == pygame.K_RETURN and self.play_preview_page == 2:
+                self.binding_lane = self.play_preview_selection
             elif event.key == pygame.K_1:
                 self.play_preview_selection = 0; self.adjust_play_preview(-1)
             elif event.key == pygame.K_2:
@@ -1498,7 +1593,8 @@ class RhythmGame:
                     self.binding_error = ""
                 draw_settings(self.screen, self.fonts, self.settings, self.setting_category, self.setting_index, pygame.time.get_ticks(), self.binding_lane, self.binding_error)
             elif self.mode == "play_preview":
-                draw_play_preview(self.screen, self.fonts, self.settings, self.current_display_song, self.difficulty_name, self.play_preview_selection, pygame.time.get_ticks(), self.play_modes)
+                error = self.binding_error if pygame.time.get_ticks() < self.binding_error_until else ""
+                draw_play_preview(self.screen, self.fonts, self.settings, self.current_display_song, self.difficulty_name, self.play_preview_selection, pygame.time.get_ticks(), self.play_modes, self.play_preview_page, self.binding_lane, error)
             elif self.mode == "records": draw_records(self.screen, self.fonts, self.record, self.current_song[0], self.difficulty_name, len(self.chart))
             elif self.mode == "updates": draw_updates(self.screen, self.fonts, self.update_page)
             elif self.mode == "help": draw_help(self.screen, self.fonts)

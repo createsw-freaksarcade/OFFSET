@@ -7,6 +7,8 @@ import random
 class PlayModes:
     auto: bool = False
     perfect_only: bool = False
+    no_miss: bool = False
+    pixel: bool = False
     judgment: str = "NORMAL"
     arrangement: str = "NORMAL"
 

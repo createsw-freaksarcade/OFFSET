@@ -1,0 +1,140 @@
+"""Import user-selected osu!mania archives into OFFSET."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import sys
+import threading
+import zipfile
+from pathlib import Path
+import tkinter as tk
+from tkinter import filedialog, ttk
+
+ROOT = Path(sys.executable).resolve().parent.parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[1]
+SONGS = ROOT / "assets" / "songs"
+CATALOG = SONGS / "catalog.json"
+sys.path.insert(0, str(ROOT))
+from import_osz_batch import background, extract_charts, field
+from src.difficulty import analyse_chart, label_for_level
+
+
+def import_archive(source: Path) -> str:
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    with zipfile.ZipFile(source) as archive:
+        charts = extract_charts(archive)
+        if not charts:
+            return f"건너뜀 · 4키 채보 없음 · {source.name}"
+        first = charts[0][2]
+        title, artist = field(first, "Title"), field(first, "Artist")
+        if not title or not artist:
+            raise ValueError("곡 제목 또는 아티스트 정보가 없습니다")
+        same = lambda value: " ".join(value.casefold().split())
+        song = next((s for s in catalog if same(s['title']) == same(title) and same(s['artist']) == same(artist)), None)
+        created = song is None
+        archive_id = re.match(r"\d+", source.stem)
+        safe_id = archive_id.group() if archive_id else hashlib.sha256(str(source).encode()).hexdigest()[:16]
+        if created:
+            if (SONGS / safe_id).exists() or any(str(s['id']) == safe_id for s in catalog):
+                safe_id = f"{safe_id}_{hashlib.sha256(str(source).encode()).hexdigest()[:8]}"
+            song = {"id": safe_id, "title": title, "artist": artist, "charts": [], "audio": [], "background": None, "video": None, "chart_names": [], "labels": [], "levels": [], "difficulty_info": []}
+        folder = SONGS / str(song['id'])
+        folder.mkdir(parents=True, exist_ok=True)
+        members = {Path(name.replace('\\', '/')).name.casefold(): name for name in archive.namelist() if not name.endswith('/')}
+        def resolve(name):
+            return members.get(Path((name or '').replace('\\', '/')).name.casefold())
+        def copy(member, prefix):
+            raw = archive.read(member)
+            name = f"{prefix}_{hashlib.sha256(raw).hexdigest()[:16]}{Path(member).suffix.lower()}"
+            target = folder / name
+            if not target.exists():
+                target.write_bytes(raw)
+            return name
+        existing = {hashlib.sha256((folder / name).read_bytes()).hexdigest() for name in song['charts'] if (folder / name).exists()}
+        for key, fallback in (("chart_names", ""), ("labels", "HARD"), ("levels", 0), ("difficulty_info", None)):
+            song.setdefault(key, [fallback] * len(song['charts']))
+        old_count = len(song['charts'])
+        for member, raw, data in charts:
+            if same(field(data, 'Title')) != same(title) or same(field(data, 'Artist')) != same(artist):
+                continue
+            digest = hashlib.sha256(raw).hexdigest()
+            audio = resolve(field(data, 'AudioFilename'))
+            if digest in existing or not audio:
+                continue
+            chart_name = copy(member, "chart")
+            audio_name = copy(audio, "audio")
+            info = analyse_chart(folder / chart_name)
+            song['charts'].append(chart_name)
+            song['audio'].append(audio_name)
+            song['chart_names'].append(field(data, 'Version') or '4K')
+            song['labels'].append(label_for_level(info.level))
+            song['levels'].append(info.level)
+            song['difficulty_info'].append({"notes": info.notes, "bpm": info.bpm, "length": info.length_seconds})
+            for key, default in (("audio_rates", 1.0), ("artists_by_difficulty", artist)):
+                if key in song:
+                    song[key].append(default)
+            existing.add(digest)
+        added = len(song['charts']) - old_count
+        if not added:
+            return f"건너뜀 · 추가할 채보 없음 · {title}"
+        if not song.get('background'):
+            image = resolve(background(first)) or next((name for name in members.values() if Path(name).suffix.casefold() in {'.jpg', '.jpeg', '.png', '.webp'}), None)
+            if image:
+                song['background'] = copy(image, 'background')
+        if created:
+            catalog.append(song)
+        temp = CATALOG.with_suffix('.json.tmp')
+        temp.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        os.replace(temp, CATALOG)
+        return f"{'추가' if created else '난이도 합침'} · {title} — {artist} · 4키 {added}개"
+
+
+class SongImporter:
+    def __init__(self, root):
+        self.root = root
+        root.title("OFFSET 곡 추가")
+        root.geometry("820x560")
+        root.configure(bg="#11151a")
+        style = ttk.Style(root)
+        style.theme_use("clam")
+        style.configure(".", background="#161b22", foreground="#e9edf2", font=("맑은 고딕", 10))
+        style.configure("TFrame", background="#161b22")
+        style.configure("TLabel", background="#161b22", foreground="#e9edf2")
+        style.configure("TButton", padding=(15, 10), background="#a9d3ea", foreground="#101820")
+        frame = ttk.Frame(root, padding=24)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text="OFFSET  /  곡 추가", font=("맑은 고딕", 18, "bold")).pack(anchor="w")
+        ttk.Label(frame, text="osu!mania .osz 또는 .zip 파일에서 4키 채보를 추가합니다.").pack(anchor="w", pady=(8, 20))
+        self.button = ttk.Button(frame, text="곡 파일 선택", command=self.choose)
+        self.button.pack(anchor="w")
+        self.status = ttk.Label(frame, text="여러 파일을 한 번에 선택할 수 있습니다.")
+        self.status.pack(anchor="w", pady=12)
+        self.log = tk.Text(frame, bg="#10151b", fg="#e9edf2", relief="flat", wrap="word", font=("맑은 고딕", 10))
+        self.log.pack(fill="both", expand=True)
+
+    def choose(self):
+        paths = filedialog.askopenfilenames(filetypes=[("osu! 비트맵", "*.osz *.zip")])
+        if not paths:
+            return
+        self.button.configure(state="disabled")
+        def run():
+            for path in paths:
+                try:
+                    result = import_archive(Path(path))
+                except (OSError, ValueError, zipfile.BadZipFile, KeyError) as error:
+                    result = f"오류 · {Path(path).name} · {error}"
+                self.root.after(0, lambda text=result: self.log.insert("end", text + "\n"))
+            self.root.after(0, self.finished)
+        threading.Thread(target=run, daemon=True).start()
+
+    def finished(self):
+        self.button.configure(state="normal")
+        self.status.configure(text="완료. 게임이 실행 중이면 다시 시작하세요.")
+        self.log.see("end")
+
+
+if __name__ == "__main__":
+    window = tk.Tk()
+    SongImporter(window)
+    window.mainloop()

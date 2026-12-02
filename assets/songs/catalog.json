@@ -15,7 +15,7 @@
       "Freedom Dive.mp3",
       "Freedom Dive.mp3"
     ],
-    "background": "173612_official_cover.jpg",
+    "background": "173612_selected_cover.png",
     "video": null,
     "chart_names": [
       "4K Normal",
@@ -59,11 +59,10 @@
     ],
     "map_background": "background desuuu.jpg",
     "official_art": {
-      "source": "Apple Music / iTunes",
-      "url": "https://music.apple.com/us/album/freedom-dive/1350310311?i=1350310324&uo=4",
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=k-3y2LVF_SE",
       "source_title": "Freedom Dive",
-      "source_artist": "xi",
-      "collection": "Parousia"
+      "source_artist": "xi - Topic"
     }
   },
   {
@@ -78,7 +77,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "2472360_official_cover.jpg",
+    "background": "2472360_selected_cover.png",
     "video": null,
     "chart_names": [
       "Hidden's Festival",
@@ -106,11 +105,10 @@
     ],
     "map_background": "tpazolite_-_Gumbarlzo_2560x1440.png",
     "official_art": {
-      "source": "Apple Music / iTunes",
-      "url": "https://music.apple.com/us/album/gumbarlzo/1857845812?i=1857845817&uo=4",
-      "source_title": "Gumbarlzo!",
-      "source_artist": "T+Pazolite",
-      "collection": "Gumbarlzo! - Single"
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=Qr1rcXJSijE",
+      "source_title": "t+pazolite - Gumbarlzo! [OWC2025 Tiebreaker](Official Audio)",
+      "source_artist": "t+pazolite"
     }
   },
   {
@@ -210,7 +208,7 @@
       "censored.mp3",
       "censored.mp3"
     ],
-    "background": "BG.png",
+    "background": "476221_official_cover.jpg",
     "video": null,
     "chart_names": [
       "BASIC!!",
@@ -268,7 +266,14 @@
         "length": 114
       }
     ],
-    "map_background": "BG.png"
+    "map_background": "BG.png",
+    "official_art": {
+      "source": "YouTube artist channel",
+      "url": "https://www.youtube.com/watch?v=rIPOOoQxquE",
+      "source_title": "t+pazolite - CENSORED!!",
+      "source_artist": "t+pazolite",
+      "collection": "YouTube"
+    }
   },
   {
     "id": "2624899",
@@ -320,7 +325,7 @@
     "audio": [
       "audio.mp3"
     ],
-    "background": "2631705_official_cover.jpg",
+    "background": "2631705_selected_cover.png",
     "video": null,
     "chart_names": [
       "Warning"
@@ -340,11 +345,10 @@
     ],
     "map_background": "bg.jpg",
     "official_art": {
-      "source": "Apple Music / iTunes",
-      "url": "https://music.apple.com/us/album/villain-alert/6793463407?i=6793463412&uo=4",
-      "source_title": "Villain Alert!",
-      "source_artist": "유즈하리코(Yuzuha Riko)",
-      "collection": "Colorful Strokes"
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=P_oxx3_VpIY",
+      "source_title": "유즈하 리코(Yuzuha Riko) | '악당주의보'",
+      "source_artist": "유즈하 리코 YUZUHA RIKO"
     }
   },
   {
@@ -635,7 +639,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "maxresdefault.png",
+    "background": "1277503_selected_cover.png",
     "video": null,
     "chart_names": [
       "Beginner!",
@@ -685,7 +689,13 @@
         "length": 131
       }
     ],
-    "map_background": "maxresdefault.png"
+    "map_background": "maxresdefault.png",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=yAq1U9A1QhI",
+      "source_title": "Umeboshi Chazuke - Panic! Pop'n! Picnic!",
+      "source_artist": "uooohh"
+    }
   },
   {
     "id": "1667815",
@@ -849,7 +859,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "1840509_official_cover.jpg",
+    "background": "1840509_selected_cover.png",
     "video": null,
     "chart_names": [
       "hana's insane",
@@ -877,11 +887,10 @@
     ],
     "map_background": "lain12.jpg",
     "official_art": {
-      "source": "Apple Music / iTunes",
-      "url": "https://music.apple.com/us/album/duvet/1596227761?i=1596227762&uo=4",
-      "source_title": "Duvet",
-      "source_artist": "bôa",
-      "collection": "Twilight"
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=Uoox9fpmDP0",
+      "source_title": "Bôa -  Duvet (Official Video)",
+      "source_artist": "Bôa"
     }
   },
   {
@@ -908,7 +917,7 @@
       "2010988_audio_59b81616.mp3",
       "2010988_audio_59b81616.mp3"
     ],
-    "background": "bocchi.jpg",
+    "background": "1894825_selected_cover.png",
     "video": null,
     "chart_names": [
       "Loneliness  EASY",
@@ -982,7 +991,13 @@
         "length": 226
       }
     ],
-    "map_background": "bocchi.jpg"
+    "map_background": "bocchi.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=SDk1RA4g8CA",
+      "source_title": "Guitar, Loneliness and Blue Planet",
+      "source_artist": "kessoku band - Topic"
+    }
   },
   {
     "id": "1925721",
@@ -994,7 +1009,7 @@
     "audio": [
       "Fallen Symphony.ogg"
     ],
-    "background": "Fallen_Symphony_AlexDunk_edit.jpg",
+    "background": "1925721_official_cover.jpg",
     "video": null,
     "chart_names": [
       "Incomprehensible Musicality"
@@ -1012,7 +1027,14 @@
         "length": 555
       }
     ],
-    "map_background": "Fallen_Symphony_AlexDunk_edit.jpg"
+    "map_background": "Fallen_Symphony_AlexDunk_edit.jpg",
+    "official_art": {
+      "source": "Apple Music / iTunes",
+      "url": "https://music.apple.com/us/album/fallen-symphony/1559835401?i=1559835402&uo=4",
+      "source_title": "Fallen Symphony",
+      "source_artist": "Ludicin",
+      "collection": "Fallen Symphony - Single"
+    }
   },
   {
     "id": "2105540",
@@ -1174,7 +1196,7 @@
     "audio": [
       "audio.ogg"
     ],
-    "background": "Entering Cyber Spaaaaaaaaaaaaaaaaaaaaaaaaaace.jpg",
+    "background": "2136188_selected_cover.png",
     "video": null,
     "chart_names": [
       "Console.log(error bm8gaGF5IGZpZGVvcwo=)"
@@ -1192,7 +1214,13 @@
         "length": 294
       }
     ],
-    "map_background": "Entering Cyber Spaaaaaaaaaaaaaaaaaaaaaaaaaace.jpg"
+    "map_background": "Entering Cyber Spaaaaaaaaaaaaaaaaaaaaaaaaaace.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=0EDuPTC7hxw",
+      "source_title": "Laur - SYSTEM ERROR [2nd Album “Collapse”]",
+      "source_artist": "Laur"
+    }
   },
   {
     "id": "2143210",
@@ -1212,7 +1240,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "Background by aweirua.jpg",
+    "background": "2143210_official_cover.jpg",
     "video": null,
     "chart_names": [
       "Easy",
@@ -1262,7 +1290,14 @@
         "length": 117
       }
     ],
-    "map_background": "Background by aweirua.jpg"
+    "map_background": "Background by aweirua.jpg",
+    "official_art": {
+      "source": "Apple Music / iTunes",
+      "url": "https://music.apple.com/us/album/dive-into-summer/1817103481?i=1817103605&uo=4",
+      "source_title": "Dive into Summer",
+      "source_artist": "Mitsukiyo",
+      "collection": "Blue Archive 3.5th Anniversary (Original Soundtrack)"
+    }
   },
   {
     "id": "2161669",
@@ -1500,7 +1535,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "BG.jpg",
+    "background": "2181733_selected_cover.png",
     "video": null,
     "chart_names": [
       "Remi vs Worthless' Normal",
@@ -1542,7 +1577,13 @@
         "length": 259
       }
     ],
-    "map_background": "BG.jpg"
+    "map_background": "BG.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=j47QKKrIUpY",
+      "source_title": "a crowd of rebellion / Nex:us [Official Music Video]",
+      "source_artist": "a crowd of rebellion"
+    }
   },
   {
     "id": "2192542",
@@ -1554,7 +1595,7 @@
     "audio": [
       "audio.mp3"
     ],
-    "background": "bg.jpg",
+    "background": "2192542_selected_cover.png",
     "video": null,
     "chart_names": [
       "Re #Stream_Simp"
@@ -1572,7 +1613,13 @@
         "length": 278
       }
     ],
-    "map_background": "bg.jpg"
+    "map_background": "bg.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=ERd__Sg6MF0",
+      "source_title": "#WE_STILL_LOVE_PERFUME (katagiri) SoundCloud",
+      "source_artist": "ᶻ 𝗓 𐰁"
+    }
   },
   {
     "id": "2200258",
@@ -1594,7 +1641,7 @@
       "audio.ogg",
       "audio.ogg"
     ],
-    "background": "bg.jpeg",
+    "background": "2200258_selected_cover.png",
     "video": null,
     "chart_names": [
       "Easy",
@@ -1652,7 +1699,13 @@
         "length": 85
       }
     ],
-    "map_background": "bg.jpeg"
+    "map_background": "bg.jpeg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=AY-I15reuGM",
+      "source_title": "Kashii Moimi feat. KAFU - Cat Loving (kageminori bootleg)",
+      "source_artist": "kageminori"
+    }
   },
   {
     "id": "2229950",
@@ -1784,7 +1837,7 @@
     "audio": [
       "audio.mp3"
     ],
-    "background": "eternity.jpg",
+    "background": "2266951_selected_cover.png",
     "video": null,
     "chart_names": [
       "This is Eternity"
@@ -1802,7 +1855,13 @@
         "length": 405
       }
     ],
-    "map_background": "eternity.jpg"
+    "map_background": "eternity.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=VmMyY6W-93E",
+      "source_title": "Ludicin - Everlasting Eternity [BSWC 2023 Grand Finals Tiebreaker]",
+      "source_artist": "Ludicin"
+    }
   },
   {
     "id": "2273820",
@@ -2320,7 +2379,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "bg.jpg",
+    "background": "2420331_official_cover.jpg",
     "video": null,
     "chart_names": [
       "Normal",
@@ -2362,7 +2421,14 @@
         "length": 55
       }
     ],
-    "map_background": "bg.jpg"
+    "map_background": "bg.jpg",
+    "official_art": {
+      "source": "Apple Music / iTunes",
+      "url": "https://music.apple.com/us/album/which-one/1832180255?i=1832180551&uo=4",
+      "source_title": "Which One?",
+      "source_artist": "hiroki.",
+      "collection": "Which One? - Single"
+    }
   },
   {
     "id": "2473741",
@@ -2522,7 +2588,7 @@
       "audio.mp3",
       "audio.mp3"
     ],
-    "background": "a1295446495_10.png",
+    "background": "2528018_selected_cover.png",
     "video": null,
     "chart_names": [
       "astat11's Lure  Easy",
@@ -2572,7 +2638,13 @@
         "length": 185
       }
     ],
-    "map_background": "a1295446495_10.png"
+    "map_background": "a1295446495_10.png",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=--lu7TkJodM",
+      "source_title": "Laur - Calamity of the Mystic Garden : Doom",
+      "source_artist": "Laur"
+    }
   },
   {
     "id": "2554830",
@@ -2682,7 +2754,7 @@
       "2524611_audio_d0928ac9.ogg",
       "2524611_audio_d0928ac9.ogg"
     ],
-    "background": "2524611_background_97493ae5.jpg",
+    "background": "2524611_selected_cover.png",
     "video": null,
     "chart_names": [
       "2524611_2_12ee4cf0",
@@ -2732,7 +2804,13 @@
         "length": 89
       }
     ],
-    "map_background": "2524611_background_97493ae5.jpg"
+    "map_background": "2524611_background_97493ae5.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=orOgilmiL_4",
+      "source_title": "ZXKAI, slxughter -  NO BATIDÃO (Official Audio)",
+      "source_artist": "알 수 없음"
+    }
   },
   {
     "id": "1818450",
@@ -2750,7 +2828,7 @@
       "1818450_audio_87659342.mp3",
       "1818450_audio_1ac09e48.mp3"
     ],
-    "background": "1818450_background_6b16445f.png",
+    "background": "1818450_selected_cover.png",
     "video": null,
     "chart_names": [
       "1818450_3_d7e0b7cf",
@@ -2792,7 +2870,13 @@
         "length": 193
       }
     ],
-    "map_background": "1818450_background_6b16445f.png"
+    "map_background": "1818450_background_6b16445f.png",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=na6bysYNuS0",
+      "source_title": "【ORIGINAL MV】PLAY DICE! || HAKOS BAELZ",
+      "source_artist": "Hakos Baelz Ch. hololive"
+    }
   },
   {
     "id": "2513899",
@@ -2816,7 +2900,7 @@
       "2513899_audio_d0928ac9.ogg",
       "2513899_audio_d0928ac9.ogg"
     ],
-    "background": "2513899_background_89cc4568.jpg",
+    "background": "2513899_selected_cover.png",
     "video": null,
     "chart_names": [
       "2513899_1_0c24e6f8",
@@ -2882,7 +2966,13 @@
         "length": 129
       }
     ],
-    "map_background": "2513899_background_89cc4568.jpg"
+    "map_background": "2513899_background_89cc4568.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=U2i_IuAB6wo",
+      "source_title": "【maimai でらっくす】殿ッ！？ご乱心！？ | Shu ft 天羽しろっぷ【公式】",
+      "source_artist": "Shu"
+    }
   },
   {
     "id": "2438960",
@@ -3312,7 +3402,7 @@
       "1864902_audio_2f8521fa.mp3",
       "1864902_audio_2f8521fa.mp3"
     ],
-    "background": "1864902_background_a3fce43f.jpg",
+    "background": "1864902_selected_cover.png",
     "video": null,
     "chart_names": [
       "1864902_1_ff79c867",
@@ -3362,7 +3452,13 @@
         "length": 202
       }
     ],
-    "map_background": "1864902_background_a3fce43f.jpg"
+    "map_background": "1864902_background_a3fce43f.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=7i_nc5GGIsI",
+      "source_title": "【Ado】 神っぽいな 歌いました",
+      "source_artist": "Ado"
+    }
   },
   {
     "id": "1507514",
@@ -4505,7 +4601,7 @@
       "2402920_audio_2f8521fa.mp3",
       "2402920_audio_2f8521fa.mp3"
     ],
-    "background": "2402920_background_f7b7e760.jpg",
+    "background": "2402920_selected_cover.png",
     "video": null,
     "chart_names": [
       "2402920_5_cdb5c817",
@@ -4579,7 +4675,13 @@
         "length": 147
       }
     ],
-    "map_background": "2402920_background_f7b7e760.jpg"
+    "map_background": "2402920_background_f7b7e760.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=IlAjqL7qO50",
+      "source_title": "Stained Satin",
+      "source_artist": "BilliumMoto"
+    }
   },
   {
     "id": "2628599",
@@ -4669,7 +4771,7 @@
       "999747_audio_2f8521fa.mp3",
       "999747_audio_2f8521fa.mp3"
     ],
-    "background": "999747_background_97493ae5.jpg",
+    "background": "999747_selected_cover.png",
     "video": null,
     "chart_names": [
       "999747_0_0439aafe",
@@ -4719,7 +4821,13 @@
         "length": 113
       }
     ],
-    "map_background": "999747_background_97493ae5.jpg"
+    "map_background": "999747_background_97493ae5.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=AKPVDC4vtX4",
+      "source_title": "Yuujou",
+      "source_artist": "Thaehan"
+    }
   },
   {
     "id": "934901",
@@ -5149,7 +5257,7 @@
       "1436873_audio_21016b5d.mp3",
       "1436873_audio_21016b5d.mp3"
     ],
-    "background": "1436873_background_43cc5465.jpg",
+    "background": "1436873_selected_cover.png",
     "video": null,
     "chart_names": [
       "1436873_8_4294c5cc",
@@ -5239,7 +5347,13 @@
         "length": 209
       }
     ],
-    "map_background": "1436873_background_43cc5465.jpg"
+    "map_background": "1436873_background_43cc5465.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=wgBZylNg6U0",
+      "source_title": "t+pazolite - Cheatreal",
+      "source_artist": "t+pazolite"
+    }
   },
   {
     "id": "1808461",
@@ -6177,7 +6291,7 @@
       "301331_audio_26fa002f.mp3",
       "301331_audio_26fa002f.mp3"
     ],
-    "background": "301331_background_f7b7e760.jpg",
+    "background": "301331_selected_cover.png",
     "video": null,
     "chart_names": [
       "301331_3_d7a4f5ae",
@@ -6219,7 +6333,13 @@
         "length": 172
       }
     ],
-    "map_background": "301331_background_f7b7e760.jpg"
+    "map_background": "301331_background_f7b7e760.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=G1iWc9jbYlY",
+      "source_title": "[EngSub] Asu no Yozora Shoukaihan [Yuaru]",
+      "source_artist": "kray"
+    }
   },
   {
     "id": "2403602",
@@ -6400,5 +6520,1390 @@
       }
     ],
     "map_background": "2641761_background_3aadae15.png"
+  },
+  {
+    "id": "2559221",
+    "title": "UNDEAD",
+    "artist": "Tenko Shibuki",
+    "charts": [
+      "chart_bc34a121e2721a68.osu"
+    ],
+    "audio": [
+      "audio_0be6c8d1b2534d06.mp3"
+    ],
+    "background": "background_4cdd309e68ea523e.png",
+    "video": null,
+    "chart_names": [
+      "UNHAPPY"
+    ],
+    "labels": [
+      "HYPER"
+    ],
+    "levels": [
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2272,
+        "bpm": 144,
+        "length": 183
+      }
+    ]
+  },
+  {
+    "id": "2252594",
+    "title": "UNDEAD",
+    "artist": "YOASOBI",
+    "charts": [
+      "chart_2a69fa527e4aef8b.osu",
+      "chart_96de59bc9783b39b.osu",
+      "chart_e57d3a7630427f88.osu",
+      "chart_ecf0c82c8014a7d9.osu",
+      "chart_b7e4eb01d60b5238.osu"
+    ],
+    "audio": [
+      "audio_9af5f0b06b89d64f.ogg",
+      "audio_9af5f0b06b89d64f.ogg",
+      "audio_9af5f0b06b89d64f.ogg",
+      "audio_9af5f0b06b89d64f.ogg",
+      "audio_9af5f0b06b89d64f.ogg"
+    ],
+    "background": "background_3bbba825d748a9a1.jpg",
+    "video": null,
+    "chart_names": [
+      "CS' EPILOGUE",
+      "GAHYEON'S EXTRA",
+      "INTERLUDE",
+      "PROLOGUE",
+      "[HAPPY ENDING] PEACEFUL PRESENT"
+    ],
+    "labels": [
+      "HARD",
+      "HARD",
+      "NORMAL",
+      "EASY",
+      "HYPER"
+    ],
+    "levels": [
+      15,
+      17,
+      11,
+      8,
+      18
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1843,
+        "bpm": 144,
+        "length": 182
+      },
+      {
+        "notes": 2195,
+        "bpm": 144,
+        "length": 182
+      },
+      {
+        "notes": 1231,
+        "bpm": 144,
+        "length": 182
+      },
+      {
+        "notes": 678,
+        "bpm": 144,
+        "length": 182
+      },
+      {
+        "notes": 2309,
+        "bpm": 144,
+        "length": 182
+      }
+    ]
+  },
+  {
+    "id": "2642261",
+    "title": "Embraced by the Flame",
+    "artist": "UNDEAD CORPORATION",
+    "charts": [
+      "chart_ada2f68d2c44541e.osu"
+    ],
+    "audio": [
+      "audio_94e333266a1081b2.mp3"
+    ],
+    "background": "background_335d3f26a6425acd.jpg",
+    "video": null,
+    "chart_names": [
+      "Rekindling of Dead Ashes"
+    ],
+    "labels": [
+      "EXTREME"
+    ],
+    "levels": [
+      25
+    ],
+    "difficulty_info": [
+      {
+        "notes": 4502,
+        "bpm": 215,
+        "length": 243
+      }
+    ]
+  },
+  {
+    "id": "1442901",
+    "title": "Gurenge (TV Size)",
+    "artist": "LiSA",
+    "charts": [
+      "chart_3057a59a2cebaed4.osu",
+      "chart_5fd8716d74fe4355.osu",
+      "chart_31130efdb2a2bf28.osu",
+      "chart_c521316202d24658.osu"
+    ],
+    "audio": [
+      "audio_92f382dd33583701.mp3",
+      "audio_92f382dd33583701.mp3",
+      "audio_92f382dd33583701.mp3",
+      "audio_92f382dd33583701.mp3"
+    ],
+    "background": "1442901_selected_cover.png",
+    "video": null,
+    "chart_names": [
+      "DH's Normal",
+      "Easy",
+      "Hard",
+      "sec's Counter Attack"
+    ],
+    "labels": [
+      "NORMAL",
+      "EASY",
+      "NORMAL",
+      "HARD"
+    ],
+    "levels": [
+      10,
+      7,
+      13,
+      14
+    ],
+    "difficulty_info": [
+      {
+        "notes": 493,
+        "bpm": 135,
+        "length": 88
+      },
+      {
+        "notes": 325,
+        "bpm": 135,
+        "length": 88
+      },
+      {
+        "notes": 768,
+        "bpm": 135,
+        "length": 88
+      },
+      {
+        "notes": 856,
+        "bpm": 135,
+        "length": 88
+      }
+    ],
+    "map_background": "background_3d05b14697ca0559.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=JHw8gwQXpWI",
+      "source_title": "Gurenge -TV version-",
+      "source_artist": "LiSA Official YouTube"
+    }
+  },
+  {
+    "id": "2128157",
+    "title": "paranoia (Extended Edit) (Sped Up Ver.)",
+    "artist": "KENTENSHI",
+    "charts": [
+      "chart_a108336d496fa113.osu",
+      "chart_1ad93cf2f4f50ae4.osu",
+      "chart_cecc0b13fb9f5732.osu",
+      "chart_3df81471e5c69998.osu",
+      "chart_e986372d8d37f5b3.osu",
+      "chart_fad3c8660615df36.osu"
+    ],
+    "audio": [
+      "audio_c753f2f3a75a0d93.ogg",
+      "audio_c753f2f3a75a0d93.ogg",
+      "audio_c753f2f3a75a0d93.ogg",
+      "audio_c753f2f3a75a0d93.ogg",
+      "audio_c753f2f3a75a0d93.ogg",
+      "audio_c753f2f3a75a0d93.ogg"
+    ],
+    "background": "background_9edd78922bc7ec34.jpg",
+    "video": null,
+    "chart_names": [
+      "a normal end",
+      "advanced depression",
+      "avel's it is hard to hear you",
+      "hera's another melancholy",
+      "kizutsukenaide",
+      "ppass' insane and cold pain"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HYPER",
+      "EXTREME",
+      "HARD"
+    ],
+    "levels": [
+      9,
+      12,
+      14,
+      20,
+      23,
+      16
+    ],
+    "difficulty_info": [
+      {
+        "notes": 482,
+        "bpm": 225,
+        "length": 102
+      },
+      {
+        "notes": 679,
+        "bpm": 225,
+        "length": 102
+      },
+      {
+        "notes": 918,
+        "bpm": 225,
+        "length": 102
+      },
+      {
+        "notes": 1397,
+        "bpm": 225,
+        "length": 102
+      },
+      {
+        "notes": 1699,
+        "bpm": 225,
+        "length": 102
+      },
+      {
+        "notes": 1122,
+        "bpm": 225,
+        "length": 102
+      }
+    ]
+  },
+  {
+    "id": "123456",
+    "title": "Crack traxxxx",
+    "artist": "Lite Show Magic",
+    "charts": [
+      "chart_f5b15bf6576dd9f4.osu",
+      "chart_48cc05a6519d2f45.osu",
+      "chart_8ff1fbfd4de6c5c1.osu"
+    ],
+    "audio": [
+      "audio_51f47bc4d2403892.mp3",
+      "audio_51f47bc4d2403892.mp3",
+      "audio_51f47bc4d2403892.mp3"
+    ],
+    "background": "background_8957c773ac42e5c9.jpg",
+    "video": null,
+    "chart_names": [
+      "4K ADV",
+      "4K EXH",
+      "4K NOV"
+    ],
+    "labels": [
+      "NORMAL",
+      "HARD",
+      "EASY"
+    ],
+    "levels": [
+      10,
+      14,
+      8
+    ],
+    "difficulty_info": [
+      {
+        "notes": 661,
+        "bpm": 220,
+        "length": 116
+      },
+      {
+        "notes": 1049,
+        "bpm": 220,
+        "length": 116
+      },
+      {
+        "notes": 443,
+        "bpm": 220,
+        "length": 116
+      }
+    ]
+  },
+  {
+    "id": "1228135",
+    "title": "Vitality (t+pazolite Remix)",
+    "artist": "Mittsies",
+    "charts": [
+      "chart_d7742ea08cd2a23f.osu",
+      "chart_0fcfd38cdc992a99.osu",
+      "chart_2c8491a724177fdd.osu",
+      "chart_c9352c1a85102be8.osu",
+      "chart_72ddfb2c5a55a32a.osu"
+    ],
+    "audio": [
+      "audio_01b57ada01571443.mp3",
+      "audio_01b57ada01571443.mp3",
+      "audio_01b57ada01571443.mp3",
+      "audio_01b57ada01571443.mp3",
+      "audio_01b57ada01571443.mp3"
+    ],
+    "background": "background_2a2cf87791e9cb0c.jpg",
+    "video": null,
+    "chart_names": [
+      "Advanced",
+      "Easy",
+      "Expert",
+      "Inferno",
+      "Normal"
+    ],
+    "labels": [
+      "HARD",
+      "EASY",
+      "HARD",
+      "HARD",
+      "NORMAL"
+    ],
+    "levels": [
+      14,
+      8,
+      15,
+      17,
+      10
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1749,
+        "bpm": 175,
+        "length": 199
+      },
+      {
+        "notes": 679,
+        "bpm": 175,
+        "length": 197
+      },
+      {
+        "notes": 1995,
+        "bpm": 175,
+        "length": 199
+      },
+      {
+        "notes": 2262,
+        "bpm": 175,
+        "length": 199
+      },
+      {
+        "notes": 1158,
+        "bpm": 175,
+        "length": 197
+      }
+    ]
+  },
+  {
+    "id": "1677199",
+    "title": "Shoujo A",
+    "artist": "siinamota",
+    "charts": [
+      "chart_3f154033e3b0eb98.osu",
+      "chart_f69edb2fcbed26a0.osu",
+      "chart_0c348527bf49397b.osu",
+      "chart_8f052b7723835038.osu",
+      "chart_ea590c06841fbd0b.osu",
+      "chart_497e68ac7b7341c2.osu",
+      "chart_064c567c117cee2c.osu",
+      "chart_c96ef3d131ae89c6.osu",
+      "chart_bdc8ef2fb3742bd7.osu",
+      "chart_7978900d20c1e24a.osu"
+    ],
+    "audio": [
+      "audio_61482b42681acc3f.mp3",
+      "audio_e6b21ad11a589d35.mp3",
+      "audio_84ff2b9b52ef058b.mp3",
+      "audio_7659c6155355aeee.mp3",
+      "audio_97b06ef0305b047c.mp3",
+      "audio_f2d89a1c9713f3a8.mp3",
+      "audio_0debf2e7bfc43c8e.mp3",
+      "audio_b8df247ac33be87e.mp3",
+      "audio_580c0e2f7c9aa4a4.mp3",
+      "audio_3ea66d09e8851069.mp3"
+    ],
+    "background": "background_54ccc0367cd6c6c9.png",
+    "video": null,
+    "chart_names": [
+      "Quick and hateful cold [1.05x Rate]",
+      "Quick and hateful cold [1.15x Rate]",
+      "Quick and hateful cold [1.1x Rate]",
+      "Quick and hateful cold [1.25x Rate]",
+      "Quick and hateful cold [1.2x Rate]",
+      "Quick and hateful cold [1.35x Rate]",
+      "Quick and hateful cold [1.3x Rate]",
+      "Quick and hateful cold [1.45x Rate]",
+      "Quick and hateful cold [1.4x Rate]",
+      "Quick and hateful cold"
+    ],
+    "labels": [
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXPERT",
+      "EXTREME"
+    ],
+    "levels": [
+      27,
+      29,
+      28,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      25
+    ],
+    "difficulty_info": [
+      {
+        "notes": 4180,
+        "bpm": 136,
+        "length": 206
+      },
+      {
+        "notes": 4180,
+        "bpm": 149,
+        "length": 188
+      },
+      {
+        "notes": 4180,
+        "bpm": 143,
+        "length": 196
+      },
+      {
+        "notes": 4180,
+        "bpm": 162,
+        "length": 173
+      },
+      {
+        "notes": 4180,
+        "bpm": 156,
+        "length": 180
+      },
+      {
+        "notes": 4180,
+        "bpm": 175,
+        "length": 160
+      },
+      {
+        "notes": 4180,
+        "bpm": 169,
+        "length": 166
+      },
+      {
+        "notes": 4180,
+        "bpm": 188,
+        "length": 149
+      },
+      {
+        "notes": 4180,
+        "bpm": 182,
+        "length": 154
+      },
+      {
+        "notes": 4180,
+        "bpm": 130,
+        "length": 216
+      }
+    ]
+  },
+  {
+    "id": "1184620",
+    "title": "#1f1e33",
+    "artist": "Camellia",
+    "charts": [
+      "chart_a36597b956ae05c2.osu",
+      "chart_0038cf53e989ac46.osu",
+      "chart_0b10b4d8e20cb65e.osu",
+      "chart_349e50e38ff8f3cc.osu",
+      "chart_ec6b6d9dfaeb1df1.osu"
+    ],
+    "audio": [
+      "audio_b53fba467127dd99.mp3",
+      "audio_b53fba467127dd99.mp3",
+      "audio_b53fba467127dd99.mp3",
+      "audio_b53fba467127dd99.mp3",
+      "audio_b53fba467127dd99.mp3"
+    ],
+    "background": "background_5cece2117b1e39b9.jpg",
+    "video": null,
+    "chart_names": [
+      "Black Fate",
+      "Chicken's Beyond",
+      "Future",
+      "McEndu's Past",
+      "Present"
+    ],
+    "labels": [
+      "HYPER",
+      "HYPER",
+      "HARD",
+      "EASY",
+      "NORMAL"
+    ],
+    "levels": [
+      22,
+      19,
+      17,
+      7,
+      12
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2600,
+        "bpm": 181,
+        "length": 158
+      },
+      {
+        "notes": 2088,
+        "bpm": 181,
+        "length": 158
+      },
+      {
+        "notes": 1791,
+        "bpm": 181,
+        "length": 158
+      },
+      {
+        "notes": 525,
+        "bpm": 181,
+        "length": 158
+      },
+      {
+        "notes": 1126,
+        "bpm": 181,
+        "length": 158
+      }
+    ]
+  },
+  {
+    "id": "1167660",
+    "title": "POP/STARS vs. MEGALOVANIA",
+    "artist": "Dj CUTMAN",
+    "charts": [
+      "chart_46ae248fe3eeb74d.osu",
+      "chart_44aa6cc38f7dfa62.osu",
+      "chart_e27c3ff5db6e5a53.osu"
+    ],
+    "audio": [
+      "audio_a95ac90f5baf8e14.mp3",
+      "audio_a95ac90f5baf8e14.mp3",
+      "audio_a95ac90f5baf8e14.mp3"
+    ],
+    "background": "background_842b8087732cbe1d.jpg",
+    "video": null,
+    "chart_names": [
+      "HARD",
+      "NORMAL",
+      "POP/SANS"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HARD"
+    ],
+    "levels": [
+      13,
+      11,
+      16
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1418,
+        "bpm": 185,
+        "length": 171
+      },
+      {
+        "notes": 1055,
+        "bpm": 185,
+        "length": 171
+      },
+      {
+        "notes": 1811,
+        "bpm": 185,
+        "length": 171
+      }
+    ]
+  },
+  {
+    "id": "1982752",
+    "title": "Idol",
+    "artist": "YOASOBI",
+    "charts": [
+      "chart_c24b7cc713342f0f.osu",
+      "chart_23b25087f8aa1804.osu",
+      "chart_6d7d23e002e70511.osu",
+      "chart_830f578bf43c51ac.osu",
+      "chart_c90e377a01ae839e.osu"
+    ],
+    "audio": [
+      "audio_46f92cbc87e98748.ogg",
+      "audio_46f92cbc87e98748.ogg",
+      "audio_46f92cbc87e98748.ogg",
+      "audio_46f92cbc87e98748.ogg",
+      "audio_46f92cbc87e98748.ogg"
+    ],
+    "background": "background_e057dd496d8fb658.jpg",
+    "video": null,
+    "chart_names": [
+      "(L)ove (I)n (E)ternity",
+      "CS' Hard",
+      "CS' Insane",
+      "Easy",
+      "Normal"
+    ],
+    "labels": [
+      "HARD",
+      "NORMAL",
+      "HARD",
+      "EASY",
+      "NORMAL"
+    ],
+    "levels": [
+      17,
+      12,
+      15,
+      8,
+      10
+    ],
+    "difficulty_info": [
+      {
+        "notes": 2550,
+        "bpm": 166,
+        "length": 211
+      },
+      {
+        "notes": 1601,
+        "bpm": 166,
+        "length": 211
+      },
+      {
+        "notes": 2138,
+        "bpm": 166,
+        "length": 211
+      },
+      {
+        "notes": 748,
+        "bpm": 166,
+        "length": 211
+      },
+      {
+        "notes": 1236,
+        "bpm": 166,
+        "length": 211
+      }
+    ]
+  },
+  {
+    "id": "366126",
+    "title": "PUPA",
+    "artist": "Morimori Atsushi",
+    "charts": [
+      "chart_8bb0479c4b0cacff.osu",
+      "chart_4d8b497b43b6e0f5.osu",
+      "chart_0123b75a850ebf24.osu",
+      "chart_8270f58142262ffc.osu",
+      "chart_6660bcc0bb7ba96c.osu"
+    ],
+    "audio": [
+      "audio_ce62d8c48b0aa699.mp3",
+      "audio_ce62d8c48b0aa699.mp3",
+      "audio_ce62d8c48b0aa699.mp3",
+      "audio_ce62d8c48b0aa699.mp3",
+      "audio_ce62d8c48b0aa699.mp3"
+    ],
+    "background": "366126_selected_cover.png",
+    "video": null,
+    "chart_names": [
+      "Another",
+      "Beginner",
+      "Hyper",
+      "Kagii's White Another",
+      "Normal"
+    ],
+    "labels": [
+      "HYPER",
+      "EASY",
+      "HARD",
+      "HYPER",
+      "NORMAL"
+    ],
+    "levels": [
+      18,
+      8,
+      14,
+      20,
+      9
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1512,
+        "bpm": 202,
+        "length": 125
+      },
+      {
+        "notes": 421,
+        "bpm": 202,
+        "length": 125
+      },
+      {
+        "notes": 1136,
+        "bpm": 202,
+        "length": 125
+      },
+      {
+        "notes": 1786,
+        "bpm": 202,
+        "length": 125
+      },
+      {
+        "notes": 604,
+        "bpm": 202,
+        "length": 125
+      }
+    ],
+    "map_background": "background_f20a155d863e6413.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=WCX3p7eHycI",
+      "source_title": "PUPA",
+      "source_artist": "モリモリあつし / Morimori Atsushi"
+    }
+  },
+  {
+    "id": "175684",
+    "title": "Lost One no Goukoku",
+    "artist": "Neru",
+    "charts": [
+      "chart_95fd18a837b48509.osu",
+      "chart_ef929d9657d62534.osu",
+      "chart_0de90d74df826eb0.osu",
+      "chart_e102e6f450b78da4.osu",
+      "chart_e008369dfbb10f3a.osu"
+    ],
+    "audio": [
+      "audio_e383a271257bcabd.mp3",
+      "audio_e383a271257bcabd.mp3",
+      "audio_e383a271257bcabd.mp3",
+      "audio_e383a271257bcabd.mp3",
+      "audio_e383a271257bcabd.mp3"
+    ],
+    "background": "175684_selected_cover.png",
+    "video": null,
+    "chart_names": [
+      "HD",
+      "LordRaika's NM",
+      "Mee's SC",
+      "ajee's EZ",
+      "justhow's MX"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "HYPER",
+      "EASY",
+      "HARD"
+    ],
+    "levels": [
+      12,
+      10,
+      18,
+      8,
+      15
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1629,
+        "bpm": 162,
+        "length": 213
+      },
+      {
+        "notes": 1121,
+        "bpm": 162,
+        "length": 213
+      },
+      {
+        "notes": 2639,
+        "bpm": 162,
+        "length": 213
+      },
+      {
+        "notes": 750,
+        "bpm": 162,
+        "length": 213
+      },
+      {
+        "notes": 2060,
+        "bpm": 162,
+        "length": 213
+      }
+    ],
+    "map_background": "background_1c3f17f678262bf3.jpg",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=8oBV3jPTW4s",
+      "source_title": "Neru - Lost One's Weeping feat. Kagamine Rin",
+      "source_artist": "Neru OFFICIAL"
+    }
+  },
+  {
+    "id": "1962727",
+    "title": "INTERNET YAMERO",
+    "artist": "Aiobahn feat. KOTOKO",
+    "charts": [
+      "chart_a45a7d0efd18f5de.osu",
+      "chart_0e7ebfa5d5a893b4.osu",
+      "chart_40b2541dd112e64b.osu",
+      "chart_667a3eae84be1d1d.osu",
+      "chart_f000559268d3ba45.osu",
+      "chart_a074385978521b6e.osu",
+      "chart_4109b2552d3bb4d7.osu",
+      "chart_694414e77ec95795.osu",
+      "chart_de9f7632d7cbe4df.osu"
+    ],
+    "audio": [
+      "audio_91bfa666b385aa2e.ogg",
+      "audio_91bfa666b385aa2e.ogg",
+      "audio_91bfa666b385aa2e.ogg",
+      "audio_91bfa666b385aa2e.ogg",
+      "audio_91bfa666b385aa2e.ogg",
+      "audio_91bfa666b385aa2e.ogg",
+      "audio_91bfa666b385aa2e.ogg",
+      "audio_91bfa666b385aa2e.ogg",
+      "audio_91bfa666b385aa2e.ogg"
+    ],
+    "background": "background_0e33bc8ed69464cb.jpg",
+    "video": null,
+    "chart_names": [
+      "Carpihat's Easy",
+      "ExNeko's Expert",
+      "Hidden's Normal",
+      "Hyper",
+      "Intermediate",
+      "Nicknem's Insane",
+      "SZH's Hard",
+      "YAMERO",
+      "hyahya's Extra"
+    ],
+    "labels": [
+      "EASY",
+      "HYPER",
+      "NORMAL",
+      "HARD",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "HYPER",
+      "HYPER"
+    ],
+    "levels": [
+      7,
+      18,
+      11,
+      15,
+      9,
+      17,
+      14,
+      20,
+      19
+    ],
+    "difficulty_info": [
+      {
+        "notes": 703,
+        "bpm": 185,
+        "length": 233
+      },
+      {
+        "notes": 2789,
+        "bpm": 185,
+        "length": 233
+      },
+      {
+        "notes": 1365,
+        "bpm": 185,
+        "length": 233
+      },
+      {
+        "notes": 2371,
+        "bpm": 185,
+        "length": 233
+      },
+      {
+        "notes": 1009,
+        "bpm": 185,
+        "length": 233
+      },
+      {
+        "notes": 2774,
+        "bpm": 185,
+        "length": 233
+      },
+      {
+        "notes": 1999,
+        "bpm": 185,
+        "length": 233
+      },
+      {
+        "notes": 3397,
+        "bpm": 185,
+        "length": 233
+      },
+      {
+        "notes": 3110,
+        "bpm": 185,
+        "length": 233
+      }
+    ]
+  },
+  {
+    "id": "132824",
+    "title": "Bad Apple!! (REDALiCE Remix)",
+    "artist": "Masayoshi Minoshima",
+    "charts": [
+      "chart_bde4cae3de06f6b9.osu",
+      "chart_5e4830201aff00df.osu",
+      "chart_b39541cd0c574663.osu",
+      "chart_c0bcfbbbaa62ddd6.osu",
+      "chart_d2e209f052ed68ee.osu",
+      "chart_d4b8cd34f0ca6c47.osu"
+    ],
+    "audio": [
+      "audio_08624f055b0c0c14.mp3",
+      "audio_08624f055b0c0c14.mp3",
+      "audio_08624f055b0c0c14.mp3",
+      "audio_08624f055b0c0c14.mp3",
+      "audio_08624f055b0c0c14.mp3",
+      "audio_08624f055b0c0c14.mp3"
+    ],
+    "background": "background_63683d6285b2e391.jpg",
+    "video": null,
+    "chart_names": [
+      "KK's 4K Lv.4",
+      "Lv.14 4K",
+      "Lv.18 4K",
+      "Lv.23 4K",
+      "Lv.27 4K",
+      "Lv.8 4K"
+    ],
+    "labels": [
+      "EASY",
+      "NORMAL",
+      "NORMAL",
+      "HARD",
+      "HARD",
+      "NORMAL"
+    ],
+    "levels": [
+      7,
+      11,
+      12,
+      15,
+      16,
+      9
+    ],
+    "difficulty_info": [
+      {
+        "notes": 722,
+        "bpm": 170,
+        "length": 259
+      },
+      {
+        "notes": 1659,
+        "bpm": 170,
+        "length": 259
+      },
+      {
+        "notes": 1948,
+        "bpm": 170,
+        "length": 259
+      },
+      {
+        "notes": 2501,
+        "bpm": 170,
+        "length": 259
+      },
+      {
+        "notes": 2744,
+        "bpm": 170,
+        "length": 259
+      },
+      {
+        "notes": 1233,
+        "bpm": 170,
+        "length": 259
+      }
+    ]
+  },
+  {
+    "id": "315435",
+    "title": "The Empress scream off ver",
+    "artist": "UNDEAD CORPORATION",
+    "charts": [
+      "chart_455dde6eb4f2c503.osu",
+      "chart_691ab02a9849049f.osu",
+      "chart_94a30027e39b8de1.osu",
+      "chart_0fbc70e9d7e27890.osu",
+      "chart_f20458c252963ee2.osu",
+      "chart_31ec464a55c0f1d9.osu",
+      "chart_64dadbb6bd7574f8.osu"
+    ],
+    "audio": [
+      "audio_c885aed80f7708ac.mp3",
+      "audio_c885aed80f7708ac.mp3",
+      "audio_c885aed80f7708ac.mp3",
+      "audio_c885aed80f7708ac.mp3",
+      "audio_c885aed80f7708ac.mp3",
+      "audio_c885aed80f7708ac.mp3",
+      "audio_c885aed80f7708ac.mp3"
+    ],
+    "background": "background_70c32f3b1e4c9b6e.jpg",
+    "video": null,
+    "chart_names": [
+      "HD",
+      "Jepetski's EZ",
+      "Jepetski's Empress",
+      "MX",
+      "NM",
+      "SC",
+      "Zenx's SHD"
+    ],
+    "labels": [
+      "HARD",
+      "EASY",
+      "EXTREME",
+      "HARD",
+      "NORMAL",
+      "HYPER",
+      "EXTREME"
+    ],
+    "levels": [
+      14,
+      7,
+      26,
+      17,
+      9,
+      21,
+      24
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1071,
+        "bpm": 270,
+        "length": 133
+      },
+      {
+        "notes": 329,
+        "bpm": 270,
+        "length": 133
+      },
+      {
+        "notes": 2505,
+        "bpm": 270,
+        "length": 133
+      },
+      {
+        "notes": 1428,
+        "bpm": 270,
+        "length": 133
+      },
+      {
+        "notes": 599,
+        "bpm": 270,
+        "length": 133
+      },
+      {
+        "notes": 1886,
+        "bpm": 270,
+        "length": 133
+      },
+      {
+        "notes": 2294,
+        "bpm": 270,
+        "length": 133
+      }
+    ]
+  },
+  {
+    "id": "511480",
+    "title": "Oshama Scramble!",
+    "artist": "t+pazolite",
+    "charts": [
+      "chart_439f528113313c17.osu",
+      "chart_634eb4f382963124.osu",
+      "chart_5cfeb16ac1d96cc9.osu",
+      "chart_f95deca97a64658d.osu",
+      "chart_0b40693abd5d867a.osu"
+    ],
+    "audio": [
+      "audio_dcd07af7a8b95522.mp3",
+      "audio_dcd07af7a8b95522.mp3",
+      "audio_dcd07af7a8b95522.mp3",
+      "audio_dcd07af7a8b95522.mp3",
+      "audio_dcd07af7a8b95522.mp3"
+    ],
+    "background": "511480_selected_cover.png",
+    "video": null,
+    "chart_names": [
+      "Draftnell's ADVANCED",
+      "EXPERT",
+      "KK's BASIC",
+      "MASTER",
+      "Ria's NORMAL"
+    ],
+    "labels": [
+      "HARD",
+      "HARD",
+      "EASY",
+      "HYPER",
+      "NORMAL"
+    ],
+    "levels": [
+      14,
+      17,
+      7,
+      19,
+      10
+    ],
+    "difficulty_info": [
+      {
+        "notes": 995,
+        "bpm": 190,
+        "length": 115
+      },
+      {
+        "notes": 1332,
+        "bpm": 190,
+        "length": 115
+      },
+      {
+        "notes": 359,
+        "bpm": 190,
+        "length": 120
+      },
+      {
+        "notes": 1579,
+        "bpm": 190,
+        "length": 115
+      },
+      {
+        "notes": 652,
+        "bpm": 190,
+        "length": 115
+      }
+    ],
+    "map_background": "background_ce6e6c1909ed57e6.png",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=yHgIYfNF8kY",
+      "source_title": "t+pazolite - Oshama Scramble! (Uncut Edition)",
+      "source_artist": "t+pazolite"
+    }
+  },
+  {
+    "id": "206887",
+    "title": "unravel (TV edit)",
+    "artist": "TK from Ling tosite sigure",
+    "charts": [
+      "chart_2f0dfce656773a79.osu",
+      "chart_29a6e2118e32f0db.osu",
+      "chart_aab16af3baac4406.osu"
+    ],
+    "audio": [
+      "audio_b84040f1dd1f883d.mp3",
+      "audio_b84040f1dd1f883d.mp3",
+      "audio_b84040f1dd1f883d.mp3"
+    ],
+    "background": "background_98a5fe57af0de6f8.jpg",
+    "video": null,
+    "chart_names": [
+      "Marirose's Hard",
+      "Marirose's Insane",
+      "Marirose's Normal"
+    ],
+    "labels": [
+      "NORMAL",
+      "NORMAL",
+      "EASY"
+    ],
+    "levels": [
+      11,
+      13,
+      8
+    ],
+    "difficulty_info": [
+      {
+        "notes": 611,
+        "bpm": 135,
+        "length": 87
+      },
+      {
+        "notes": 773,
+        "bpm": 135,
+        "length": 87
+      },
+      {
+        "notes": 340,
+        "bpm": 135,
+        "length": 87
+      }
+    ]
+  },
+  {
+    "id": "310793",
+    "title": "Silhouette",
+    "artist": "KANA-BOON",
+    "charts": [
+      "chart_1f3e9aef86d524e8.osu",
+      "chart_44b0c41356c8d2bb.osu",
+      "chart_dc0361d8d611d42d.osu",
+      "chart_34d76c63b89d1b1b.osu"
+    ],
+    "audio": [
+      "audio_b95b75674c574bb2.mp3",
+      "audio_b95b75674c574bb2.mp3",
+      "audio_b95b75674c574bb2.mp3",
+      "audio_b95b75674c574bb2.mp3"
+    ],
+    "background": "310793_selected_cover.png",
+    "video": null,
+    "chart_names": [
+      "HD",
+      "Kyou's EZ",
+      "NM",
+      "Shin's MX"
+    ],
+    "labels": [
+      "NORMAL",
+      "EASY",
+      "NORMAL",
+      "HARD"
+    ],
+    "levels": [
+      13,
+      7,
+      10,
+      16
+    ],
+    "difficulty_info": [
+      {
+        "notes": 708,
+        "bpm": 183,
+        "length": 87
+      },
+      {
+        "notes": 304,
+        "bpm": 183,
+        "length": 87
+      },
+      {
+        "notes": 509,
+        "bpm": 183,
+        "length": 87
+      },
+      {
+        "notes": 962,
+        "bpm": 183,
+        "length": 87
+      }
+    ],
+    "map_background": "background_7e51868fb7bf8ec3.png",
+    "official_art": {
+      "source": "사용자가 선택한 YouTube 영상",
+      "url": "https://www.youtube.com/watch?v=10rdA5tlFPY",
+      "source_title": "KANA-BOON -「Silhouette」 (Naruto Shippuuden Opening Theme #16 - Full Ver.) [KAN/ROM/ENG Lyrics]",
+      "source_artist": "Pop Vibes ♪"
+    }
+  },
+  {
+    "id": "2659546",
+    "title": "Make A Move (Sped Up & Cut Ver.)",
+    "artist": "Icon For Hire",
+    "charts": [
+      "chart_98dead24877382f7.osu",
+      "chart_b1b1a9150818db46.osu",
+      "chart_8e833e3ef8345cce.osu",
+      "chart_f8c5a16d7160bcae.osu",
+      "chart_6c1566aa07550a52.osu"
+    ],
+    "audio": [
+      "audio_fe49c6543feca5ca.mp3",
+      "audio_fe49c6543feca5ca.mp3",
+      "audio_fe49c6543feca5ca.mp3",
+      "audio_fe49c6543feca5ca.mp3",
+      "audio_fe49c6543feca5ca.mp3"
+    ],
+    "background": "background_97c59cc795c6d785.jpg",
+    "video": null,
+    "chart_names": [
+      "Easy",
+      "Hard",
+      "Insane",
+      "Lily, make a move?",
+      "Normal"
+    ],
+    "labels": [
+      "EASY",
+      "HARD",
+      "HARD",
+      "HYPER",
+      "NORMAL"
+    ],
+    "levels": [
+      8,
+      14,
+      16,
+      19,
+      10
+    ],
+    "difficulty_info": [
+      {
+        "notes": 193,
+        "bpm": 203,
+        "length": 49
+      },
+      {
+        "notes": 448,
+        "bpm": 203,
+        "length": 49
+      },
+      {
+        "notes": 526,
+        "bpm": 203,
+        "length": 49
+      },
+      {
+        "notes": 659,
+        "bpm": 203,
+        "length": 49
+      },
+      {
+        "notes": 288,
+        "bpm": 203,
+        "length": 49
+      }
+    ]
   }
 ]

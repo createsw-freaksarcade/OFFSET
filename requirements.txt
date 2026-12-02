@@ -2,3 +2,6 @@ pygame==2.6.1
 opencv-python==4.10.0.84
 moderngl==5.12.0
 mutagen==1.48.1
+Pillow>=10
+requests>=2
+yt-dlp

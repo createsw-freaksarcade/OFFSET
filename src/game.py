@@ -55,6 +55,7 @@ class ScoreState:
     judgement: str = ""
     judgement_time: int = 0
     judgement_delta: int = 0
+    combo_broken: bool = False
     counts: dict[str, int] = field(default_factory=lambda: {name: 0 for name in ("X PERFECT", "+ PERFECT", "- PERFECT", "GREAT", "GOOD", "BAD", "MISS")})
 
     @property
@@ -175,6 +176,7 @@ class RhythmGame:
         self.resume_started = 0
         self.pause_selection = 0
         self.failed = False
+        self.immediate_fail_requested = False
         self.death_frame: pygame.Surface | None = None
         self.death_result: pygame.Surface | None = None
         self.death_started = 0
@@ -753,6 +755,7 @@ class RhythmGame:
                 max_units += 1 + (note.end_time_ms - note.time_ms - 1) // 125
         self.score_state = ScoreState(max_units=max(1, max_units))
         self.failed = False
+        self.immediate_fail_requested = False
         self.countdown_title_image = self.fonts["title"].render(self.current_song[0], True, WHITE)
         self.countdown_start = pygame.time.get_ticks()
         self.mode = "countdown"
@@ -835,9 +838,16 @@ class RhythmGame:
         state.judgement_delta = delta_ms
         state.counts[label] += 1
         is_perfect = label.endswith("PERFECT")
-        if (self.play_modes.perfect_only and not is_perfect) or (self.play_modes.no_miss and label == "MISS"):
+        forced_mode_fail = (self.play_modes.perfect_only and not is_perfect) or (self.play_modes.no_miss and label == "MISS")
+        # A MISS must never leave a visible combo behind. In particular, hold
+        # ticks must not silently recreate it on the very next frame.
+        if label == "MISS" or forced_mode_fail:
+            state.combo = 0
+            state.combo_broken = True
+        if forced_mode_fail:
             state.health = 0
             state.depleted = True
+            self.immediate_fail_requested = True
             return
         # Once health reaches zero, the chart continues to its natural end.
         # Hits still receive scores and judgments, but health cannot recover.
@@ -852,8 +862,10 @@ class RhythmGame:
         if value:
             state.combo += 1
             state.best_combo = max(state.best_combo, state.combo)
+            state.combo_broken = False
         else:
             state.combo = 0
+            state.combo_broken = True
 
     def handle_lane_press(self, lane: int) -> None:
         now = self.song_time() + self.settings.judgement_offset
@@ -898,8 +910,9 @@ class RhythmGame:
             if note.end_time_ms is None:
                 continue
             while note.next_tick_ms is not None and note.next_tick_ms < note.end_time_ms and now >= note.next_tick_ms:
-                self.score_state.combo += 1
-                self.score_state.best_combo = max(self.score_state.best_combo, self.score_state.combo)
+                if not self.score_state.combo_broken:
+                    self.score_state.combo += 1
+                    self.score_state.best_combo = max(self.score_state.best_combo, self.score_state.combo)
                 self.score_state.earned_units += 1
                 self.score_state.score = min(100_000, round(100_000 * self.score_state.earned_units / self.score_state.max_units))
                 note.next_tick_ms += 125
@@ -1630,9 +1643,13 @@ class RhythmGame:
             elif self.mode == "playing":
                 if self.play_modes.auto: self.update_auto()
                 else: self.update_misses(); self.update_holds()
-                self.draw_game()
-                if self.song_time() > self.chart_end and all(note.judged for note in self.notes):
-                    self.finish_song(failed=self.score_state.depleted)
+                if self.immediate_fail_requested:
+                    self.immediate_fail_requested = False
+                    self.finish_song(failed=True)
+                else:
+                    self.draw_game()
+                    if self.song_time() > self.chart_end and all(note.judged for note in self.notes):
+                        self.finish_song(failed=self.score_state.depleted)
             elif self.mode == "pause":
                 draw_pause(self.screen, self.pause_frame, self.pause_selection, pygame.time.get_ticks() - self.pause_started)
             elif self.mode == "resume_countdown":

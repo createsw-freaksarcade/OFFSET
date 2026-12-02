@@ -533,12 +533,7 @@ def _draw_song_select_editorial(surface, record, speed, difficulty_index, songs,
     pygame.draw.line(surface, rule, (339, 280), (635, 280), 1)
     pygame.draw.line(surface, rule, (339, 342), (635, 342), 1)
     pygame.draw.line(surface, LINE, (473, 294), (473, 322), 1)
-    rates = selected[10] if len(selected) > 10 else ()
-    rate = rates[difficulty_index] if difficulty_index < len(rates) else 1.0
     text(surface, f"노트 속도  {speed:.1f}", ui_font(13), 340, 356, MUTED)
-    text(surface, f"곡 배속  {rate:.2f}x", ui_font(13), 510, 356, MUTED)
-    chart_name = selected[8][difficulty_index] if difficulty_index < len(selected[8]) else ""
-    fitted(surface, f"채보  {chart_name}", ui_font(12), 340, 390, 290, ink)
     pygame.draw.line(surface, LINE, (37, 447), (635, 447), 1)
     text(surface, "난이도  /  4 KEY", ui_font(13), 39, 455, MUTED)
     difficulty_clip = surface.get_clip()
@@ -548,9 +543,7 @@ def _draw_song_select_editorial(surface, record, speed, difficulty_index, songs,
         if x < -100 or x > 589: continue
         active = index == difficulty_index
         draw_box(surface, pygame.Rect(x, 483, 128, 68), BLUE if active else PANEL, 2, None if active else LINE)
-        rate = selected[10][index] if len(selected) > 10 and index < len(selected[10]) else 1.0
-        fitted_centered(surface, label, editorial_font(13), x + 64, 496, 116, BLACK if active else ink)
-        fitted_centered(surface, f"{rate:.2f}x", ui_font(10, True), x + 64, 514, 112, BLACK if active else MUTED)
+        fitted_centered(surface, label, editorial_font(13), x + 64, 500, 116, BLACK if active else ink)
         level = selected[9][index] if len(selected) > 9 else 0
         fitted_centered(surface, str(level) if level else "4K", editorial_font(25), x + 64, 536, 112, BLACK if active else ink)
     surface.set_clip(difficulty_clip)
@@ -724,12 +717,7 @@ def _draw_song_select_v2(surface, fonts, record: SongRecord, speed: float, diffi
         text(surface, label, ui_font(13), x, 384, WHITE)
         fitted(surface, value, ui_font(31, True), x, 409, width, color)
     pygame.draw.line(surface, LINE, (805, 470), (1248, 470), 1)
-    rate_values = selected_song[10] if len(selected_song) > 10 else ()
-    selected_rate = rate_values[difficulty_index] if difficulty_index < len(rate_values) else 1.0
     text(surface, f"NOTE SPEED  {speed:.1f}", ui_font(13, True), 813, 474, MUTED)
-    draw_box(surface, pygame.Rect(1040, 474, 174, 28), PANEL_DIM, 2, (84, 181, 250) if abs(selected_rate - 1.0) > .001 else LINE)
-    text(surface, "곡 배속", ui_font(11, True), 1050, 482, MUTED)
-    fitted(surface, f"{selected_rate:.2f}x", ui_font(15, True), 1137, 479, 65, (84, 181, 250) if abs(selected_rate - 1.0) > .001 else WHITE)
     previous_clip = surface.get_clip()
     surface.set_clip(pygame.Rect(804, 499, 376, 72))
     for index, label in enumerate(selected_song[7]):
@@ -739,8 +727,6 @@ def _draw_song_select_v2(surface, fonts, record: SongRecord, speed: float, diffi
         rect = pygame.Rect(x, 500, 86, 70)
         draw_box(surface, rect, BLUE if index == difficulty_index else PANEL, 2, BLUE if index == difficulty_index else LINE)
         fitted_centered(surface, label, ui_font(12, True), rect.centerx, rect.y + 16, 82, BLACK if index == difficulty_index else WHITE)
-        rate = rate_values[index] if index < len(rate_values) else 1.0
-        fitted_centered(surface, f"{rate:.2f}x", ui_font(9, True), rect.centerx, rect.y + 33, 78, BLACK if index == difficulty_index else MUTED)
         level = selected_song[9][index] if len(selected_song) > 9 else 0
         fitted_centered(surface, f"LV. {level}" if level else "4K", ui_font(16, True), rect.centerx, rect.y + 51, 78, BLACK if index == difficulty_index else WHITE)
     surface.set_clip(previous_clip)

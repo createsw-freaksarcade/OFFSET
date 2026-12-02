@@ -71,6 +71,18 @@ def load_song_catalog():
         artists = tuple(entry.get("artists_by_difficulty", [entry["artist"]] * len(charts)))
         if len(artists) != len(charts):
             artists = (entry["artist"],) * len(charts)
+        # Keep each chart together with its audio and metadata while ordering
+        # by the displayed estimated level. Unknown levels follow known ones.
+        count = len(charts)
+        labels = tuple(labels[i] if i < len(labels) else "HARD" for i in range(count))
+        levels = tuple(levels[i] if i < len(levels) else 0 for i in range(count))
+        chart_names = tuple(chart_names[i] if i < len(chart_names) else "" for i in range(count))
+        audio_by_difficulty = tuple(audio_by_difficulty[i] if i < len(audio_by_difficulty) else None for i in range(count))
+        order = sorted(range(count), key=lambda i: (not isinstance(levels[i], (int, float)) or levels[i] <= 0, levels[i] if isinstance(levels[i], (int, float)) and levels[i] > 0 else 0, i))
+        charts, audio_by_difficulty, labels, chart_names, levels, audio_rates, artists = (
+            tuple(values[i] for i in order)
+            for values in (charts, audio_by_difficulty, labels, chart_names, levels, audio_rates, artists)
+        )
         songs.append((entry["title"], entry["artist"], preview_audio, charts, path(entry["video"]), path(entry["background"]), audio_by_difficulty, labels, chart_names, levels, audio_rates, artists))
     return tuple(songs)
 

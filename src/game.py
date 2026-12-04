@@ -235,7 +235,7 @@ class RhythmGame:
             return None
         x, y = self.screen_point(event.pos)
         if self.mode == "title":
-            for index in range(4):
+            for index in range(5):
                 rect = self.title_button_rect(index)
                 if rect.collidepoint(x, y): return rect
         if self.mode == "title":
@@ -644,6 +644,10 @@ class RhythmGame:
             self.menu_origin = "title"
             self.mode = "settings"
         elif self.title_selection == 2:
+            from .editor import ChartEditor
+            self.editor = ChartEditor(self)
+            self.mode = "editor"
+        elif self.title_selection == 3:
             self.menu_origin = "title"
             self.mode = "updates"
         else:
@@ -1248,8 +1252,12 @@ class RhythmGame:
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.QUIT:
+            if self.mode == "editor": self.editor.stop()
             self.settings.save()
             self.running = False
+            return
+        if self.mode == "editor":
+            self.editor.handle(event)
             return
         if event.type == pygame.VIDEORESIZE:
             return
@@ -1307,7 +1315,7 @@ class RhythmGame:
                 elif 844 <= x <= 868: self.change_title_song(1)
                 return
             if self.mode == "title":
-                for index in range(4):
+                for index in range(5):
                     if self.title_button_rect(index).collidepoint(x, y):
                         self.title_selection = index
                         self.activate_title_selection()
@@ -1476,8 +1484,8 @@ class RhythmGame:
                 self.mode = "songs"
             return
         if self.mode == "title":
-            if event.key == pygame.K_UP: self.title_selection = (self.title_selection - 1) % 4
-            elif event.key == pygame.K_DOWN: self.title_selection = (self.title_selection + 1) % 4
+            if event.key == pygame.K_UP: self.title_selection = (self.title_selection - 1) % 5
+            elif event.key == pygame.K_DOWN: self.title_selection = (self.title_selection + 1) % 5
             elif event.key == pygame.K_RETURN: self.activate_title_selection()
             return
         if self.mode == "songs":
@@ -1574,7 +1582,7 @@ class RhythmGame:
                 # Keep the expanded row while the pointer is in its moving
                 # bounds. Otherwise the pushed row can steal hover each frame.
                 held = self.title_hovered
-                hovered_title = held if held is not None and self.title_button_rect(held).collidepoint(mx, my) else next((i for i in range(4) if self.title_button_rect(i).collidepoint(mx, my)), None)
+                hovered_title = held if held is not None and self.title_button_rect(held).collidepoint(mx, my) else next((i for i in range(5) if self.title_button_rect(i).collidepoint(mx, my)), None)
                 if hovered_title is not None:
                     if hovered_title != self.title_hovered:
                         self.title_hovered = hovered_title
@@ -1584,6 +1592,8 @@ class RhythmGame:
                     self.title_hovered = None
                     self.hover_strength = 0.0
                 draw_title(self.screen, SONGS, self.title_song_index, self.title_selection, position=self.title_position, duration=audio_duration(SONGS[self.title_song_index][2]), paused=self.title_paused, hovered=hovered_title, hover_progress=self.hover_strength)
+            elif self.mode == "editor":
+                self.editor.draw(self.screen)
             elif self.mode == "songs":
                 self.update_song_preview()
                 delta = self.song_target_index - self.visual_song_index

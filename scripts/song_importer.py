@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import threading
 import zipfile
 from pathlib import Path
@@ -18,12 +19,14 @@ CATALOG = SONGS / "catalog.json"
 sys.path.insert(0, str(ROOT))
 from import_osz_batch import background, extract_charts, field
 from src.difficulty import analyse_chart, label_for_level
+from bms_convert import convert_bms
 
 
 def import_archive(source: Path) -> str:
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     with zipfile.ZipFile(source) as archive:
         charts = extract_charts(archive)
+        charts = [chart for chart in charts if float(field(chart[2], 'CircleSize') or 0) == 4]
         if not charts:
             return f"건너뜀 · 4키 채보 없음 · {source.name}"
         first = charts[0][2]
@@ -90,6 +93,33 @@ def import_archive(source: Path) -> str:
         return f"{'추가' if created else '난이도 합침'} · {title} — {artist} · 4키 {added}개"
 
 
+def import_chart(source: Path, bms_audio: Path | None = None) -> str:
+    """Package a standalone chart and referenced media through the same importer."""
+    if source.suffix.lower() in {'.bms', '.bme', '.bml'}:
+        if bms_audio is None:
+            raise ValueError('BMS에 사용할 완성 음원 파일을 선택해야 합니다')
+        chart_bytes = convert_bms(source, bms_audio.name)
+        audio = bms_audio
+    else:
+        chart_bytes = source.read_bytes()
+        chart_text = chart_bytes.decode('utf-8-sig', 'replace')
+        reference = field(chart_text, 'AudioFilename').replace('\\', '/')
+        audio = (source.parent / reference).resolve()
+        if not audio.is_relative_to(source.parent.resolve()) or not audio.is_file():
+            raise ValueError('채보와 같은 폴더에서 지정된 음원 파일을 찾을 수 없습니다')
+    with tempfile.TemporaryDirectory(prefix='offset_import_') as temporary:
+        archive_path = Path(temporary) / (hashlib.sha256(source.read_bytes()).hexdigest()[:16] + '.osz')
+        with zipfile.ZipFile(archive_path, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr(source.stem + '.osu', chart_bytes)
+            archive.write(audio, audio.name)
+            if source.suffix.lower() == '.osu':
+                image_name = background(chart_bytes.decode('utf-8-sig', 'replace'))
+                image = (source.parent / image_name.replace('\\', '/')).resolve() if image_name else None
+                if image and image.is_relative_to(source.parent.resolve()) and image.is_file():
+                    archive.write(image, image.name)
+        return import_archive(archive_path)
+
+
 class SongImporter:
     def __init__(self, root):
         self.root = root
@@ -105,7 +135,7 @@ class SongImporter:
         frame = ttk.Frame(root, padding=24)
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, text="OFFSET  /  곡 추가", font=("맑은 고딕", 18, "bold")).pack(anchor="w")
-        ttk.Label(frame, text="osu!mania .osz 또는 .zip 파일에서 4키 채보를 추가합니다.").pack(anchor="w", pady=(8, 20))
+        ttk.Label(frame, text="4키 .osu / .osz / .zip / .bms / .bme / .bml 채보를 추가합니다.").pack(anchor="w", pady=(8, 20))
         self.button = ttk.Button(frame, text="곡 파일 선택", command=self.choose)
         self.button.pack(anchor="w")
         self.status = ttk.Label(frame, text="여러 파일을 한 번에 선택할 수 있습니다.")
@@ -114,14 +144,26 @@ class SongImporter:
         self.log.pack(fill="both", expand=True)
 
     def choose(self):
-        paths = filedialog.askopenfilenames(filetypes=[("osu! 비트맵", "*.osz *.zip")])
+        paths = filedialog.askopenfilenames(filetypes=[("채보 파일", "*.osu *.osz *.zip *.bms *.bme *.bml")])
         if not paths:
             return
+        audio_paths = {}
+        for path in paths:
+            if Path(path).suffix.lower() in {'.bms', '.bme', '.bml'}:
+                audio = filedialog.askopenfilename(title=f"{Path(path).name}의 완성 음원 선택", initialdir=str(Path(path).parent), filetypes=[("음원", "*.mp3 *.ogg *.wav *.flac")])
+                if audio:
+                    audio_paths[path] = Path(audio)
         self.button.configure(state="disabled")
         def run():
             for path in paths:
                 try:
-                    result = import_archive(Path(path))
+                    source = Path(path)
+                    if source.suffix.lower() in {'.osz', '.zip'}:
+                        result = import_archive(source)
+                    elif source.suffix.lower() in {'.bms', '.bme', '.bml'} and path not in audio_paths:
+                        result = f"건너뜀 · 음원 선택 취소 · {source.name}"
+                    else:
+                        result = import_chart(source, audio_paths.get(path))
                 except (OSError, ValueError, zipfile.BadZipFile, KeyError) as error:
                     result = f"오류 · {Path(path).name} · {error}"
                 self.root.after(0, lambda text=result: self.log.insert("end", text + "\n"))

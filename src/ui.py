@@ -100,7 +100,7 @@ def rank_for_accuracy(accuracy: float, has_record: bool = True) -> str:
 def title_menu_rect(index: int, expanded: int | None = None, progress: float = 0.0) -> pygame.Rect:
     # The title layout keeps every menu edge perfectly stable; only the fill
     # and ink change on hover, so the premium editorial grid never jitters.
-    return pygame.Rect(900, 145 + index * 87, 330, 72)
+    return pygame.Rect(900, 154 + index * 104, 330, 82)
 
 
 def draw_title(surface, songs, song_index: int, selected: int, transition: float = 1.0, position: float = 0, duration: float = 0, paused: bool = False, hovered: int | None = None, hover_progress: float = 0.0) -> None:
@@ -164,7 +164,7 @@ def draw_title_menu(surface, hovered: int | None, progress: float) -> None:
     """Premium title actions: stable geometry with a crisp fill response."""
     progress = max(0.0, min(1.0, progress))
     eased = 1 - (1 - progress) ** 4
-    for index, label in enumerate(("PLAY", "SETTINGS", "CHART EDITOR", "UPDATE LOG", "EXIT")):
+    for index, label in enumerate(("PLAY", "SETTINGS", "UPDATE LOG", "EXIT")):
         rect = title_menu_rect(index, hovered, eased)
         active = hovered == index and eased > 0
         if active:

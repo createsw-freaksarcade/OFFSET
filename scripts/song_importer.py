@@ -17,13 +17,14 @@ ROOT = Path(sys.executable).resolve().parent.parent if getattr(sys, "frozen", Fa
 SONGS = ROOT / "assets" / "songs"
 CATALOG = SONGS / "catalog.json"
 sys.path.insert(0, str(ROOT))
-from import_osz_batch import background, extract_charts, field
+from scripts.import_osz_batch import background, extract_charts, field
 from src.difficulty import analyse_chart, label_for_level
-from bms_convert import convert_bms
+from scripts.bms_convert import convert_bms
 
 
-def import_archive(source: Path) -> str:
-    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+def import_archive(source: Path, song_root: Path = SONGS) -> str:
+    manifest = song_root / "catalog.json"
+    catalog = json.loads(manifest.read_text(encoding="utf-8"))
     with zipfile.ZipFile(source) as archive:
         charts = extract_charts(archive)
         charts = [chart for chart in charts if float(field(chart[2], 'CircleSize') or 0) == 4]
@@ -39,10 +40,10 @@ def import_archive(source: Path) -> str:
         archive_id = re.match(r"\d+", source.stem)
         safe_id = archive_id.group() if archive_id else hashlib.sha256(str(source).encode()).hexdigest()[:16]
         if created:
-            if (SONGS / safe_id).exists() or any(str(s['id']) == safe_id for s in catalog):
+            if (song_root / safe_id).exists() or any(str(s['id']) == safe_id for s in catalog):
                 safe_id = f"{safe_id}_{hashlib.sha256(str(source).encode()).hexdigest()[:8]}"
             song = {"id": safe_id, "title": title, "artist": artist, "charts": [], "audio": [], "background": None, "video": None, "chart_names": [], "labels": [], "levels": [], "difficulty_info": []}
-        folder = SONGS / str(song['id'])
+        folder = song_root / str(song['id'])
         folder.mkdir(parents=True, exist_ok=True)
         members = {Path(name.replace('\\', '/')).name.casefold(): name for name in archive.namelist() if not name.endswith('/')}
         def resolve(name):
@@ -87,13 +88,13 @@ def import_archive(source: Path) -> str:
                 song['background'] = copy(image, 'background')
         if created:
             catalog.append(song)
-        temp = CATALOG.with_suffix('.json.tmp')
+        temp = manifest.with_suffix('.json.tmp')
         temp.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        os.replace(temp, CATALOG)
+        os.replace(temp, manifest)
         return f"{'추가' if created else '난이도 합침'} · {title} — {artist} · 4키 {added}개"
 
 
-def import_chart(source: Path, bms_audio: Path | None = None) -> str:
+def import_chart(source: Path, bms_audio: Path | None = None, song_root: Path = SONGS) -> str:
     """Package a standalone chart and referenced media through the same importer."""
     if source.suffix.lower() in {'.bms', '.bme', '.bml'}:
         if bms_audio is None:
@@ -117,7 +118,44 @@ def import_chart(source: Path, bms_audio: Path | None = None) -> str:
                 image = (source.parent / image_name.replace('\\', '/')).resolve() if image_name else None
                 if image and image.is_relative_to(source.parent.resolve()) and image.is_file():
                     archive.write(image, image.name)
-        return import_archive(archive_path)
+        return import_archive(archive_path, song_root)
+
+
+def choose_for_game(song_root: Path) -> bool:
+    """Choose charts and report each result in the native Windows dialog."""
+    from tkinter import messagebox
+    root = tk.Tk()
+    root.withdraw()
+    root.attributes("-topmost", True)
+    try:
+        paths = filedialog.askopenfilenames(parent=root, title="4키 곡 추가",
+                    filetypes=[("osu!mania · BMS 채보", "*.osu *.osz *.zip *.bms *.bme *.bml")])
+        if not paths:
+            return False
+        results = []
+        for name in paths:
+            path = Path(name)
+            try:
+                if path.suffix.lower() in {".osz", ".zip"}:
+                    result = import_archive(path, song_root)
+                else:
+                    audio = None
+                    if path.suffix.lower() in {".bms", ".bme", ".bml"}:
+                        selected = filedialog.askopenfilename(parent=root,
+                            title=f"{path.name} · 완성 음원 선택", initialdir=str(path.parent),
+                            filetypes=[("음원", "*.mp3 *.ogg *.wav *.flac")])
+                        if not selected:
+                            results.append(f"건너뜀 · 음원 선택 취소 · {path.name}")
+                            continue
+                        audio = Path(selected)
+                    result = import_chart(path, audio, song_root)
+                results.append(result)
+            except (OSError, ValueError, KeyError, RuntimeError, zipfile.BadZipFile) as error:
+                results.append(f"오류 · {path.name} · {error}")
+        messagebox.showinfo("곡 추가 결과", "\n".join(results), parent=root)
+        return True
+    finally:
+        root.destroy()
 
 
 class SongImporter:

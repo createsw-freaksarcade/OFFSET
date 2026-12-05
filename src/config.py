@@ -84,7 +84,7 @@ def load_song_catalog():
             for values in (charts, audio_by_difficulty, labels, chart_names, levels, audio_rates, artists)
         )
         songs.append((entry["title"], entry["artist"], preview_audio, charts, path(entry["video"]), path(entry["background"]), audio_by_difficulty, labels, chart_names, levels, audio_rates, artists))
-    return tuple(songs)
+    return songs
 
 
 SONGS = load_song_catalog()

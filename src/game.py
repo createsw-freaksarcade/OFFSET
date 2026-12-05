@@ -13,15 +13,19 @@ from .rendering import pygame, raw, SCALE
 from .chart import load_osu_chart, count_chart_features
 from .audio_info import audio_duration
 from .play_modes import PlayModes, arrange_chart
-from .config import BLACK, DIFFICULTY_COLORS, GAME_TITLE, SONGS, EDGE, FPS, KEYS, LANE_WIDTH, PLAYFIELD_RIGHT, PLAYFIELD_X, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
+from .config import BLACK, DIFFICULTY_COLORS, GAME_TITLE, SONGS, EDGE, FPS, KEYS, SONG_ROOT, load_song_catalog, LANE_WIDTH, PLAYFIELD_RIGHT, PLAYFIELD_X, SCREEN_HEIGHT, SCREEN_WIDTH, WHITE
 from .gpu_renderer import GPUCanvas
 from .note import FallingNote, _target_sprite, draw_judgement_targets
 from .records import SongRecord, load_all_records, load_favorites, load_record, save_record, toggle_favorite
 from .settings import GameSettings, is_allowed_binding
 from .song_intro import INTRO_DURATION_MS, SongIntro
-from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_help, draw_pause, draw_play_preview, draw_records, draw_result, draw_resume_countdown, draw_settings, draw_song_select_v2, draw_title, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, preload_song_art, rank_for_accuracy, settings_rows, song_list_rows, title_menu_rect
+from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_pause, draw_play_preview, draw_records, draw_resume_countdown, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, rank_for_accuracy
 from .update_log import load_update_log
 from .video_background import VideoBackground
+
+
+from . import gallery
+from .gallery import result as draw_result
 
 
 class SafeMusic:
@@ -81,7 +85,11 @@ class RhythmGame:
         pygame.display.set_caption(GAME_TITLE)
         self.clock = pygame.time.Clock()
         self.fonts = {name: SmoothFont(size, bold=name in {"title", "song_title", "score"}) for name, size in {"title": 38, "song_title": 31, "score": 32, "menu": 22, "judge": 25, "combo": 22, "small": 17, "tiny": 14, "nav": 18, "nav_title": 20}.items()}
-        preload_song_art(SONGS)
+        self.gallery_search = None
+        self.gallery_empty = False
+        self.gallery_row = 0.0
+        self.gallery_scroll_time = time.perf_counter()
+        self.gallery_tiles = gallery.GalleryTiles()
         self.score_header_cache = None
         self.combo_outline_cache: dict[int, pygame.Surface] = {}
         self.fps_label = None
@@ -98,7 +106,6 @@ class RhythmGame:
         self.difficulty_window_target = 0
         self.song_index = 0
         self.song_filter = "ALL"
-        self.reverse_song_sort = False
         self.filter_tab_position = 0.0
         self.filter_tab_target = 0
         self.reorder_from_indices: tuple[int, ...] | None = None
@@ -199,6 +206,7 @@ class RhythmGame:
     def mode(self, value: str) -> None:
         old = getattr(self, "_mode", None)
         if old is not None and old != value and value in {"title", "songs", "settings", "records", "updates", "help"}:
+            self.transition_origin = old
             self.transition_frame = self.screen.copy()
             self.transition_started = pygame.time.get_ticks()
         self._mode = value
@@ -212,22 +220,31 @@ class RhythmGame:
             return
         progress = max(0.0, min(1.0, elapsed / 380))
         eased = 1 - (1 - progress) ** 3
-        current = self.screen.copy()
-        self.screen.fill((12, 17, 23))
-        self.screen.blit(current, (round(76 * (1 - eased)), 0))
+        if self.mode == "songs" and not self.gallery_empty and getattr(self, "transition_origin", "") == "title":
+            rect = next((r for pos, _, r in gallery.cells(self) if pos == self.song_target_index), None)
+            if rect is None: return
+            target = pygame.Rect(round(rect.x*eased), round(rect.y*eased),
+                                 round(1280+(rect.w-1280)*eased), round(574+(rect.h-574)*eased))
+            self.screen.blit(pygame.transform.smoothscale(self.transition_frame.subsurface((0,0,1280,574)),target.size),target)
+            return
         self.transition_frame.set_alpha(round(255 * (1 - eased)))
-        self.screen.blit(self.transition_frame, (-round(76 * eased), 0))
+        self.screen.blit(self.transition_frame, (0, 0))
 
     def title_button_rect(self, index: int) -> pygame.Rect:
-        return title_menu_rect(index, self.title_hovered, self.hover_strength)
+        return gallery.title_rect(index)
 
     def button_rect(self, event: pygame.event.Event) -> pygame.Rect | None:
+        if self.mode == "songs" and self.gallery_search is not None:
+            return None
+        if self.binding_lane is not None:
+            return None
         if event.type == pygame.KEYDOWN:
-            if event.key not in (pygame.K_RETURN, pygame.K_SPACE):
+            if event.key != pygame.K_RETURN:
                 return None
             if self.mode == "title": return self.title_button_rect(self.title_selection)
-            if self.mode == "songs": return pygame.Rect(37, 645, 600, 54)
-            if self.mode == "play_preview": return pygame.Rect(42, 615, 794, 45)
+            if self.mode == "songs" and not self.gallery_empty: return gallery.R(1122, 577, 114, 65)
+            if self.mode == "play_preview":
+                return gallery.preview_row(self.play_preview_selection) if self.play_preview_page == 2 else pygame.Rect(42, 615, 794, 45)
             if self.mode == "pause": return pygame.Rect(453, 290 + self.pause_selection * 76, 374, 58)
             if self.mode == "result": return pygame.Rect(503, 632, 347, 58)
             return None
@@ -239,80 +256,26 @@ class RhythmGame:
                 rect = self.title_button_rect(index)
                 if rect.collidepoint(x, y): return rect
         if self.mode == "title":
-            if 884 <= x <= 1183 and 652 <= y <= 668: return pygame.Rect(884, 652, 299, 16)
-            for cx in (802, 829, 856):
-                if cx - 12 <= x <= cx + 12 and 665 <= y <= 696:
-                    return pygame.Rect(cx - 12, 665, 24, 31)
+            return next((r for r in [gallery.SEEK, *gallery.TRANSPORT] if r.collidepoint(x, y)), None)
         if self.mode == "play_preview":
-            if 42 <= x <= 456 and 205 <= y <= 233:
-                return pygame.Rect(42 + ((x - 42) // 138) * 138, 205, 126, 28)
-            if 42 <= x <= 836 and 252 <= y < 582:
-                top = 252 + ((y - 252) // 55) * 55
-                if y < top + 49: return pygame.Rect(42, top, 794, 49)
-            if 42 <= x <= 836 and 615 <= y <= 660:
-                return pygame.Rect(42, 615, 794, 45)
+            controls = [gallery.preview_tab(i) for i in range(3)]
+            controls.extend(gallery.preview_row(i) for i in range(self.play_preview_row_count()))
+            controls.append(pygame.Rect(42,615,794,45))
+            return next((r for r in controls if r.collidepoint(x,y)), None)
         if self.mode == "songs":
-            if 16 <= x < 447 and 91 <= y <= 126:
-                for index in range(5):
-                    relative = index - self.filter_tab_position
-                    while relative < -1: relative += 5
-                    while relative > 3: relative -= 5
-                    left = round(88 + relative * 142)
-                    if left <= x <= left + 135:
-                        return pygame.Rect(left, 91, 135, 35)
-            if 1116 <= x <= 1193 and 97 <= y <= 132:
-                return pygame.Rect(1116, 97, 77, 35)
-            if 1198 <= x <= 1244 and 93 <= y <= 138:
-                return pygame.Rect(1198, 93, 46, 45)
-            if 37 <= x <= 637 and 645 <= y <= 699:
-                return pygame.Rect(37, 645, 600, 54)
-            if 680 <= x <= 1234 and 150 <= y <= 698:
-                for relative, item in self.visible_song_rows():
-                    top = round(384 + relative * 74)
-                    if top <= y < top + 68:
-                        return pygame.Rect(680, top, 554, 68).clip(pygame.Rect(675, 150, 573, 548))
-            if 40 <= x < 588 and 483 <= y <= 551:
-                for index in range(len(self.current_song[3])):
-                    left = round(40 + (index - self.difficulty_window) * 137)
-                    if left <= x < left + 128:
-                        return pygame.Rect(left, 483, 128, 68).clip(pygame.Rect(37, 482, 550, 72))
-            if self.difficulty_window_target > 0 and 17 <= x <= 39 and 483 <= y <= 551:
-                return pygame.Rect(17, 483, 22, 68)
-            if len(self.current_song[3]) > 4 and 591 <= x <= 637 and 495 <= y <= 535:
-                return pygame.Rect(591, 495, 46, 40)
-            if 18 <= y <= 51:
-                for start in (740, 900, 1060):
-                    if start <= x < start + 125:
-                        return pygame.Rect(start, 18, 125, 34)
-            return None
-        if self.mode == "result" and 632 <= y <= 690:
-            t = (y - 632) / 58
-            if 525 - 22 * t <= x <= 850 - 22 * t: return pygame.Rect(503, 632, 347, 58)
-            if 875 - 22 * t <= x <= 1218 - 22 * t: return pygame.Rect(853, 632, 365, 58)
+            return next((r for _, r in gallery.gallery_controls(self) if r.collidepoint(x,y)), None)
+        if self.mode == "result":
+            return next((r for r in (pygame.Rect(503,632,347,58), pygame.Rect(853,632,365,58)) if r.collidepoint(x,y)), None)
         if self.mode == "pause" and 453 <= x <= 827 and 290 <= y <= 500:
             index = (y - 290) // 76
             if index < 3 and y <= 290 + index * 76 + 58:
                 return pygame.Rect(453, 290 + index * 76, 374, 58)
         if self.mode == "settings":
-            if 39 <= x <= 226 and 178 <= y <= 583:
-                top = 178 + (y - 178) // 85 * 85
-                if y < top + 65: return pygame.Rect(39, top, 187, 65)
-            if 270 <= x <= 836:
-                for group_index, index, key, top in settings_rows():
-                    if top <= y < top + 27:
-                        return pygame.Rect(270, top, 566, 27)
-        if self.mode in self.nav_modes and self.mode != "songs" and 17 <= y <= 52:
-            for index, mode in enumerate(self.nav_modes):
-                left = 345 + index * 145
-                if left <= x < left + 110:
-                    return pygame.Rect(left, 17, 110, 35)
+            for _, _, rect in gallery.setting_controls(self.setting_category):
+                if rect.collidepoint(x,y): return rect
+        if self.mode in self.nav_modes and self.mode != "songs":
+            return next((r for _,_,r in gallery.nav_controls() if r.collidepoint(x,y)), None)
         return None
-
-    def visible_song_rows(self):
-        songs = tuple(SONGS[index] for index in self.visible_song_indices)
-        old = tuple(SONGS[index] for index in self.reorder_from_indices) if self.reorder_from_indices else None
-        progress = min(1.0, max(0.0, (pygame.time.get_ticks() - self.reorder_started) / 240)) if old else 1.0
-        return song_list_rows(songs, self.visual_song_index, old, progress, self.reorder_old_center)
 
     def draw_button_press(self) -> None:
         if self.press_rect is None:
@@ -320,26 +283,17 @@ class RhythmGame:
         rect = self.press_rect.clip(pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT))
         if rect.width <= 0 or rect.height <= 0:
             return
-        mask = self.button_mask(rect)
-        image = self.screen.subsurface(rect).copy().convert_alpha()
-        image.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
-        shadow = mask.copy()
-        shadow.fill((9, 14, 23, 255), special_flags=pygame.BLEND_RGBA_MULT)
-        self.screen.blit(shadow, rect.topleft)
-        shifted = rect.move(0, 3)
-        old_clip = self.screen.get_clip()
-        self.screen.set_clip(rect)
-        self.screen.blit(image, shifted)
-        veil = mask.copy()
-        veil.fill((0, 0, 0, 40), special_flags=pygame.BLEND_RGBA_MULT)
-        self.screen.blit(veil, shifted)
-        self.screen.set_clip(old_clip)
-
-    def button_mask(self, rect: pygame.Rect) -> pygame.Surface:
-        mask = pygame.Surface(rect.size, pygame.SRCALPHA)
-        w, h = rect.size
-        pygame.draw.rect(mask, (255, 255, 255, 255), mask.get_rect(), border_radius=2)
-        return mask
+        # Transport icons already change state. A stationary accent avoids
+        # copying the jacket and displacing a rectangular patch of artwork.
+        if self.mode == "title" and (rect in gallery.TRANSPORT or rect == gallery.SEEK):
+            return
+        if self.mode == "songs" and (rect.colliderect(gallery.GRID) or self.gallery_search is not None):
+            return
+        width = min(36, rect.w - 4)
+        if width > 0:
+            y = rect.bottom - 3
+            pygame.draw.line(self.screen, gallery.ACCENT, (rect.centerx-width//2,y),
+                             (rect.centerx+width//2,y),2)
 
     def draw_button_hover(self) -> None:
         if self.mode == "title":
@@ -403,7 +357,7 @@ class RhythmGame:
         ordered: list[int] = []
         for group in range(3):
             matching = [index for index in indices if self.title_order(index)[0] == group]
-            ordered.extend(sorted(matching, key=lambda index: self.title_order(index)[1], reverse=self.reverse_song_sort))
+            ordered.extend(sorted(matching, key=lambda index: self.title_order(index)[1]))
         return ordered
 
     def set_song_filter(self, name: str, jump_to_first: bool = False, animate_tabs: bool = False, tab_target: int | None = None, animate_order: bool = False) -> None:
@@ -430,6 +384,7 @@ class RhythmGame:
         if name in {"ALL", "FAVORITE"}:
             candidates = self.alphabetize(candidates)
         # Empty favorite/recent lists remain usable and avoid a dead song select.
+        self.gallery_empty = not candidates
         if not candidates:
             candidates = list(range(len(SONGS)))
             candidates = self.alphabetize(candidates)
@@ -448,6 +403,7 @@ class RhythmGame:
                 self.difficulty_index = min(self.difficulty_index, len(self.current_song[3]) - 1)
                 self.select_difficulty(self.difficulty_index)
         self.song_target_index = position
+        self.gallery_row = position // gallery.COLUMNS
         self.visual_song_index = float(position)
         self.visual_song_velocity = 0.0
 
@@ -483,6 +439,7 @@ class RhythmGame:
         path = self.current_chart_path
         if path not in self.chart_cache:
             self.chart_cache[path] = load_osu_chart(path)
+            self.chart_feature_cache[path] = count_chart_features(self.chart_cache[path])
         return self.chart_cache[path]
 
     @property
@@ -557,6 +514,48 @@ class RhythmGame:
             self.preview_started = -1
             self.preview_pause_until = pygame.time.get_ticks() + 120
 
+    def gallery_match(self):
+        query = (self.gallery_search or "").casefold().strip()
+        return next((pos for pos, idx in enumerate(self.visible_song_indices)
+                     if query in " ".join(SONGS[idx][:2]).casefold()), None)
+
+    def activate_gallery(self, action, value):
+        if action == "song":
+            target = self.song_target_index
+            if len(self.visible_song_indices) <= gallery.COLUMNS:
+                target %= len(self.visible_song_indices)
+            if target != value:
+                self.select_song(value - target)
+        elif action == "play": self.begin_play_preview()
+        elif action == "filter": self.set_song_filter(value)
+        elif action in ("previous", "next"):
+            self.scroll_songs(1 if action == "next" else -1)
+        elif action == "import":
+            from scripts.song_importer import choose_for_game
+            if choose_for_game(SONG_ROOT):
+                refreshed = load_song_catalog()
+                changed = [i for i,song in enumerate(refreshed) if i >= len(SONGS) or song != SONGS[i]]
+                if changed:
+                    SONGS[:] = refreshed
+                    self.song_index = changed[-1]
+                    self.set_song_filter("ALL")
+                    self.select_song(0)
+        elif action == "favorite":
+            self.favorites = toggle_favorite(self.song_key())
+            if self.song_filter == "FAVORITE": self.set_song_filter("FAVORITE")
+        elif action in ("diff_prev", "diff_next"):
+            self.select_difficulty(self.difficulty_index + (1 if action == "diff_next" else -1))
+        elif action == "search":
+            self.gallery_search = ""
+            pygame.key.start_text_input()
+        elif action in ("settings", "help", "updates"):
+            self.menu_origin = "songs"
+            self.mode = action
+
+    def scroll_songs(self, rows):
+        columns = gallery.COLUMNS if len(self.visible_song_indices) > gallery.COLUMNS else 1
+        self.select_song(rows * columns)
+
     def select_song(self, direction: int) -> None:
         self.song_target_index += direction
         self.song_index = self.visible_song_indices[self.song_target_index % len(self.visible_song_indices)]
@@ -572,6 +571,11 @@ class RhythmGame:
 
     def update_song_preview(self) -> None:
         if self.mode != "songs" and not (self.mode == "settings" and self.menu_origin == "songs" and self.setting_category == 3):
+            return
+        if self.gallery_empty:
+            if self.preview_started >= 0:
+                self.music.stop()
+                self.preview_started = -1
             return
         now = pygame.time.get_ticks()
         elapsed = now - self.preview_started if self.preview_started >= 0 else 0
@@ -637,6 +641,10 @@ class RhythmGame:
         self.title_preview_started = -1
         self.title_paused = False
         if self.title_selection == 0:
+            self.set_song_filter("ALL")
+            if self.title_song_index in self.visible_song_indices:
+                self.select_song(self.visible_song_indices.index(self.title_song_index) - self.song_target_index)
+            self.gallery_row = self.song_target_index // gallery.COLUMNS
             self.mode = "songs"
             self.preview_started = -1
             self.preview_pause_until = pygame.time.get_ticks() + 250
@@ -645,7 +653,7 @@ class RhythmGame:
             self.mode = "settings"
         elif self.title_selection == 2:
             self.menu_origin = "title"
-            self.mode = "updates"
+            self.mode = "help"
         else:
             self.running = False
 
@@ -663,7 +671,6 @@ class RhythmGame:
         self.scaled_target = (0, 0)
 
     def begin_song_intro(self) -> None:
-        self.song_intro._art(self.current_song[5])
         self.intro_previous = self.screen.copy()
         self.intro_music_active = self.music.get_busy()
         self.preview_started = -1
@@ -1066,7 +1073,7 @@ class RhythmGame:
                 self.fps_value = value
                 self.fps_label = self.fonts["tiny"].render(f"FPS  {value}", True, (202, 214, 230))
         if self.fps_label is not None:
-            self.screen.blit(self.fps_label, (18, SCREEN_HEIGHT - 29))
+            self.screen.blit(self.fps_label, (18, SCREEN_HEIGHT - (18 if self.mode == "songs" else 29)))
 
     def draw_health_and_progress(self, now: int = 0) -> None:
         # The health strip touches the right edge of the lane and fills upward.
@@ -1253,58 +1260,76 @@ class RhythmGame:
             return
         if event.type == pygame.VIDEORESIZE:
             return
+        if self.mode == "songs" and self.gallery_search is not None:
+            if event.type == pygame.TEXTINPUT:
+                self.gallery_search = (self.gallery_search + event.text)[:80]
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_BACKSPACE:
+                    self.gallery_search = self.gallery_search[:-1]
+                elif event.key in (pygame.K_ESCAPE, pygame.K_RETURN):
+                    match = self.gallery_match()
+                    if event.key == pygame.K_RETURN and match is not None:
+                        self.activate_gallery("song", match)
+                    self.gallery_search = None
+                    pygame.key.stop_text_input()
+            elif event.type == pygame.MOUSEBUTTONDOWN and not gallery.SEARCH_BOX.collidepoint(self.screen_point(event.pos)):
+                self.gallery_search = None
+                pygame.key.stop_text_input()
+            return
         if event.type == pygame.MOUSEWHEEL:
             x, y = self.screen_point(pygame.mouse.get_pos())
             direction = -event.y
             if not direction:
                 return
             if self.mode == "songs":
-                if 680 <= x <= 1234 and 150 <= y <= 698:
-                    self.select_song(direction)
-                elif 17 <= x <= 637 and 447 <= y <= 560:
+                if self.gallery_empty: return
+                if 40 <= x <= 1240 and 90 <= y <= 545:
+                    self.scroll_songs(direction)
+                elif 870 <= x <= 1110 and 558 <= y <= 650:
                     self.select_difficulty(self.difficulty_index + direction)
                 return
-            if self.mode == "play_preview" and 42 <= x <= 836 and 252 <= y < 582:
-                self.play_preview_selection = (y - 252) // 55
-                self.adjust_play_preview(direction)
+            if self.mode == "play_preview":
+                for i in range(self.play_preview_row_count()):
+                    if gallery.preview_row(i).collidepoint(x,y):
+                        self.play_preview_selection = i
+                        if self.play_preview_page != 2: self.adjust_play_preview(direction)
+                        break
                 return
-            if self.mode == "settings" and 270 <= x <= 836:
-                for group_index, index, key, top in settings_rows():
-                    if top <= y < top + 27:
-                        self.setting_category = group_index
+            if self.mode == "settings":
+                for action, index, rect in gallery.setting_controls(self.setting_category):
+                    if action == "row" and rect.collidepoint(x,y):
                         self.setting_index = index
-                        if key != "key_bindings":
-                            self.adjust_setting(direction)
+                        if self.setting_key != "key_bindings": self.adjust_setting(direction)
                         return
             if self.mode == "updates":
-                pages = max(1, (len(load_update_log()) + 1) // 2)
+                pages = max(1, len(load_update_log()))
                 self.update_page = max(0, min(pages - 1, self.update_page + direction))
             return
         if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
             if self.title_dragging and self.mode == "title":
                 self.title_dragging = False
                 x, _ = self.screen_point(event.pos)
-                self.play_title_song(audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - 884) / 299)))
+                self.play_title_song(audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - gallery.SEEK.x) / gallery.SEEK.w)))
             return
         if event.type == pygame.MOUSEMOTION and self.title_dragging and self.mode == "title":
             x, _ = self.screen_point(event.pos)
-            self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - 884) / 299))
+            self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - gallery.SEEK.x) / gallery.SEEK.w))
             return
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             x, y = self.screen_point(event.pos)
             if self.mode in {"title", "songs", "play_preview", "settings", "records", "updates", "help", "pause", "result"} and self.button_rect(event) is None:
                 return
-            if self.mode == "title" and 884 <= x <= 1183 and 652 <= y <= 668:
+            if self.mode == "title" and gallery.SEEK.collidepoint(x,y):
                 self.title_dragging = True
-                self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - 884) / 299))
+                self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - gallery.SEEK.x) / gallery.SEEK.w))
                 return
-            if self.mode == "title" and 665 <= y <= 696:
-                if 790 <= x <= 814: self.change_title_song(-1)
-                elif 817 <= x <= 841:
+            if self.mode == "title" and any(r.collidepoint(x,y) for r in gallery.TRANSPORT):
+                if gallery.TRANSPORT[0].collidepoint(x,y): self.change_title_song(-1)
+                elif gallery.TRANSPORT[1].collidepoint(x,y):
                     self.title_paused = not self.title_paused
                     if self.title_paused: self.music.pause()
                     else: self.music.unpause()
-                elif 844 <= x <= 868: self.change_title_song(1)
+                elif gallery.TRANSPORT[2].collidepoint(x,y): self.change_title_song(1)
                 return
             if self.mode == "title":
                 for index in range(4):
@@ -1338,87 +1363,29 @@ class RhythmGame:
                 elif 42 <= x <= 836 and 615 <= y <= 660:
                     self.begin_song_intro()
                 return
-            if y <= 65 and self.mode in self.nav_modes:
-                if self.mode == "songs":
-                    for start, target in ((740, "settings"), (900, "updates"), (1060, "help")):
-                        if start <= x < start + 125:
-                            self.menu_origin = "songs"
-                            self.mode = target
-                            return
-                for index, mode in enumerate(self.nav_modes):
-                    if 345 + index * 145 <= x < 455 + index * 145:
-                        self.menu_origin = "songs"
+            if self.mode == "songs":
+                for (action,value), rect in gallery.gallery_controls(self):
+                    if rect.collidepoint(x,y):
+                        self.activate_gallery(action,value)
+                        return
+            if self.mode in self.nav_modes and self.mode != "songs":
+                for mode, _, rect in gallery.nav_controls():
+                    if rect.collidepoint(x,y):
                         self.mode = mode
                         return
-            if self.mode == "songs":
-                if 16 <= x < 447 and 91 <= y <= 126:
-                    filters = ("ALL", "FAVORITE", "RECENT", "DIFFICULTY", "RANK")
-                    for index, name in enumerate(filters):
-                        relative = index - self.filter_tab_position
-                        while relative < -1: relative += 5
-                        while relative > 3: relative -= 5
-                        left = round(88 + relative * 142)
-                        if left <= x <= left + 135:
-                            self.set_song_filter(name)
-                            return
-                if 1116 <= x <= 1193 and 97 <= y <= 132:
-                    self.reorder_from_indices = tuple(self.visible_song_indices)
-                    self.reorder_old_center = self.visual_song_index
-                    self.reorder_started = pygame.time.get_ticks()
-                    self.reverse_song_sort = not self.reverse_song_sort
-                    self.set_song_filter(self.song_filter, jump_to_first=True)
-                    return
-                if 1198 <= x <= 1244 and 93 <= y <= 138:
-                    self.favorites = toggle_favorite(self.song_key())
-                    if self.song_filter == "FAVORITE": self.set_song_filter("FAVORITE")
-                    return
-                if 37 <= x <= 637 and 645 <= y <= 699:
-                    self.begin_play_preview()
-                    return
-                if 17 <= x <= 39 and 483 <= y <= 551 and self.difficulty_window_target > 0:
-                    self.select_difficulty(self.difficulty_window_target - 1)
-                    return
-                if 591 <= x <= 637 and 495 <= y <= 535:
-                    if len(self.current_song[3]) > 4:
-                        self.select_difficulty(min(len(self.current_song[3]) - 1, self.difficulty_window_target + 4))
-                    return
-                if 40 <= x < 588 and 483 <= y <= 551:
-                    for index in range(len(self.current_song[3])):
-                        left = round(40 + (index - self.difficulty_window) * 137)
-                        if left <= x < left + 128:
-                            self.select_difficulty(index)
-                            break
-                    return
-                if 680 <= x <= 1234 and 150 <= y <= 698:
-                    for relative, item in self.visible_song_rows():
-                        top = round(384 + relative * 74)
-                        if top <= y < top + 68:
-                            matching = next((index for index in self.visible_song_indices if SONGS[index] is item), None)
-                            if matching is not None:
-                                position = self.visible_song_indices.index(matching)
-                                length = len(self.visible_song_indices)
-                                logical = position + round((self.visual_song_index - position) / length) * length
-                                direction = logical - self.song_target_index
-                                if direction: self.select_song(direction)
-                            break
-                    return
             if self.mode == "settings":
-                if 39 <= x <= 226 and 178 <= y < 583:
-                    self.setting_category = int((y - 178) // 85)
-                    self.setting_index = 0
-                    return
-                if 270 <= x <= 836:
-                    for group_index, index, key, top in settings_rows():
-                        if top <= y < top + 27:
-                            self.setting_category = group_index
+                for action,index,rect in gallery.setting_controls(self.setting_category):
+                    if rect.collidepoint(x,y):
+                        if action == "category":
+                            self.setting_category, self.setting_index = index, 0
+                        else:
                             self.setting_index = index
-                            if key == "key_bindings":
+                            if self.setting_key == "key_bindings":
                                 self.binding_lane = 0
                                 self.binding_error = ""
-                            elif x >= 790: self.adjust_setting(1)
-                            elif 610 <= x < 665: self.adjust_setting(-1)
-                            break
-                    return
+                            elif x >= 409:
+                                self.adjust_setting(-1 if x <= 459 else 1)
+                        return
         if event.type == pygame.KEYUP and self.mode in ("playing", "countdown", "lead_in", "preroll"):
             for lane, name in enumerate(self.settings.key_bindings):
                 if event.key == pygame.key.key_code(name):
@@ -1446,6 +1413,16 @@ class RhythmGame:
             self.binding_lane = None if self.binding_lane == 3 else self.binding_lane + 1
             self.settings.save()
             return
+        if self.mode in self.nav_modes:
+            action = next((name for name,key in gallery.MENU_KEYS.items() if event.key == key), None)
+            if action:
+                if not getattr(event,"repeat",False):
+                    if self.mode == "songs":
+                        if action != "songs" and (action != "search" or not self.gallery_empty):
+                            self.activate_gallery(action,None)
+                    elif action in self.nav_modes:
+                        self.mode = action
+                return
         if event.key == pygame.K_ESCAPE:
             if self.mode in ("playing", "countdown", "lead_in", "preroll"):
                 self.pause_game()
@@ -1476,11 +1453,13 @@ class RhythmGame:
                 self.mode = "songs"
             return
         if self.mode == "title":
-            if event.key == pygame.K_UP: self.title_selection = (self.title_selection - 1) % 4
-            elif event.key == pygame.K_DOWN: self.title_selection = (self.title_selection + 1) % 4
+            if event.key in (pygame.K_UP, pygame.K_LEFT): self.title_selection = (self.title_selection - 1) % 4
+            elif event.key in (pygame.K_DOWN, pygame.K_RIGHT): self.title_selection = (self.title_selection + 1) % 4
             elif event.key == pygame.K_RETURN: self.activate_title_selection()
             return
         if self.mode == "songs":
+            if self.gallery_empty and event.key not in (pygame.K_LSHIFT, pygame.K_RSHIFT, pygame.K_TAB):
+                return
             if event.key == pygame.K_RETURN: self.begin_play_preview()
             elif event.key == pygame.K_LSHIFT:
                 self.shift_song_filter(-1)
@@ -1499,12 +1478,15 @@ class RhythmGame:
                 self.settings.note_speed = max(.5, round(self.settings.note_speed - .1, 1)); self.settings.save()
             elif event.key == pygame.K_2:
                 self.settings.note_speed = min(40., round(self.settings.note_speed + .1, 1)); self.settings.save()
-            elif event.key == pygame.K_UP:
-                self.select_song(-1)
-            elif event.key == pygame.K_DOWN:
-                self.select_song(1)
-            elif event.key == pygame.K_RIGHT: self.select_difficulty(self.difficulty_index + 1)
-            elif event.key == pygame.K_LEFT: self.select_difficulty(self.difficulty_index - 1)
+            elif event.key in (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_UP, pygame.K_DOWN):
+                if event.key in (pygame.K_UP, pygame.K_DOWN):
+                    self.scroll_songs(1 if event.key == pygame.K_DOWN else -1)
+                else:
+                    self.select_song(1 if event.key == pygame.K_RIGHT else -1)
+            elif event.key in (pygame.K_LEFTBRACKET, pygame.K_RIGHTBRACKET):
+                self.select_difficulty(self.difficulty_index + (1 if event.key == pygame.K_RIGHTBRACKET else -1))
+            elif event.key == pygame.K_SLASH:
+                self.activate_gallery("search", None)
         elif self.mode == "play_preview":
             if event.key == pygame.K_RETURN and self.play_preview_page != 2: self.begin_song_intro()
             elif event.key == pygame.K_TAB: self.set_play_preview_page(self.play_preview_page + 1)
@@ -1531,7 +1513,7 @@ class RhythmGame:
                 self.binding_lane = 0
                 self.binding_error = ""
         elif self.mode == "updates":
-            pages = max(1, (len(load_update_log()) + 1) // 2)
+            pages = max(1, len(load_update_log()))
             if event.key == pygame.K_UP: self.update_page = max(0, self.update_page - 1)
             elif event.key == pygame.K_DOWN: self.update_page = min(pages - 1, self.update_page + 1)
             elif event.key == pygame.K_RIGHT: self.switch_nav(1)
@@ -1583,48 +1565,24 @@ class RhythmGame:
                 else:
                     self.title_hovered = None
                     self.hover_strength = 0.0
-                draw_title(self.screen, SONGS, self.title_song_index, self.title_selection, position=self.title_position, duration=audio_duration(SONGS[self.title_song_index][2]), paused=self.title_paused, hovered=hovered_title, hover_progress=self.hover_strength)
+                gallery.title(self, SONGS, hovered_title)
             elif self.mode == "songs":
                 self.update_song_preview()
-                delta = self.song_target_index - self.visual_song_index
-                dt = min(.04, self.clock.get_time() / 1000)
-                omega = 19.0
-                factor = 1 + 2 * dt * omega
-                denominator = factor + dt * dt * omega * omega
-                self.visual_song_index = (factor * self.visual_song_index + dt * self.visual_song_velocity + dt * dt * omega * omega * self.song_target_index) / denominator
-                self.visual_song_velocity = (self.visual_song_velocity + dt * omega * omega * delta) / denominator
-                if abs(self.song_target_index - self.visual_song_index) < .0005 and abs(self.visual_song_velocity) < .01:
-                    self.visual_song_index = float(self.song_target_index)
-                    self.visual_song_velocity = 0.0
-                self.difficulty_window += (self.difficulty_window_target - self.difficulty_window) * min(1.0, dt * 12)
-                if abs(self.difficulty_window_target - self.difficulty_window) < .002:
-                    self.difficulty_window = float(self.difficulty_window_target)
-                self.filter_tab_position += (self.filter_tab_target - self.filter_tab_position) * min(1.0, dt * 14)
-                if abs(self.filter_tab_target - self.filter_tab_position) < .002:
-                    self.filter_tab_position = float(self.filter_tab_target)
-                reorder_progress = 1.0
-                reorder_songs = None
-                if self.reorder_from_indices is not None:
-                    reorder_progress = min(1.0, (pygame.time.get_ticks() - self.reorder_started) / 240)
-                    reorder_songs = tuple(SONGS[index] for index in self.reorder_from_indices)
-                    if reorder_progress >= 1.0:
-                        self.reorder_from_indices = None
-                display_songs = tuple(SONGS[index] for index in self.visible_song_indices)
-                display_index = self.song_target_index % len(display_songs)
-                draw_song_select_v2(self.screen, self.fonts, self.record, self.settings.note_speed, self.difficulty_index, display_songs, display_index, self.visual_song_index, len(self.chart), self.difficulty_window, self.song_filter, self.favorites, self.reverse_song_sort, self.filter_tab_position, reorder_songs, reorder_progress, self.reorder_old_center, self.chart_feature_cache.get(self.current_chart_path, (0, 0)))
+                gallery.update_scroll(self)
+                gallery.songs(self, SONGS)
             elif self.mode == "settings":
                 if self.setting_category == 3:
                     if self.menu_origin == "songs": self.update_song_preview()
                     else: self.update_title_preview()
                 if self.binding_error and pygame.time.get_ticks() >= self.binding_error_until:
                     self.binding_error = ""
-                draw_settings(self.screen, self.fonts, self.settings, self.setting_category, self.setting_index, pygame.time.get_ticks(), self.binding_lane, self.binding_error)
+                gallery.settings(self)
             elif self.mode == "play_preview":
                 error = self.binding_error if pygame.time.get_ticks() < self.binding_error_until else ""
                 draw_play_preview(self.screen, self.fonts, self.settings, self.current_display_song, self.difficulty_name, self.play_preview_selection, pygame.time.get_ticks(), self.play_modes, self.play_preview_page, self.binding_lane, error)
             elif self.mode == "records": draw_records(self.screen, self.fonts, self.record, self.current_song[0], self.difficulty_name, len(self.chart))
             elif self.mode == "updates": draw_updates(self.screen, self.fonts, self.update_page)
-            elif self.mode == "help": draw_help(self.screen, self.fonts)
+            elif self.mode == "help": gallery.help_screen(self.screen, self.fonts)
             elif self.mode == "intro":
                 self.draw_song_intro()
                 if pygame.time.get_ticks() - self.intro_start >= INTRO_DURATION_MS:
@@ -1671,9 +1629,9 @@ class RhythmGame:
                 draw_result(self.screen, self.fonts, self.score_state, self.current_song[0], self.current_artist, self.difficulty_name, self.current_song[5], self.failed)
                 if self.failed:
                     fitted_centered(self.screen, "FAILED", self.fonts["small"], SCREEN_WIDTH // 2, 184, 200, (215, 105, 115))
-            self.draw_menu_transition()
             self.draw_button_hover()
             self.draw_button_press()
+            self.draw_menu_transition()
             self.draw_fps()
             self.present()
             # Input is consumed on every update.  Do not impose a 120 Hz game
@@ -1682,5 +1640,6 @@ class RhythmGame:
             # A paced 240 Hz presentation is smoother than an uncapped loop:
             # it prevents uneven frame bursts while retaining low input latency.
             self.clock.tick(240 if self.mode in ("playing", "preroll", "countdown", "lead_in") else 120 if self.mode in ("title", "songs", "settings", "records", "updates", "help") else 60)
+        self.gallery_tiles.close()
         pygame.mouse.set_visible(True)
         self.video.close(); pygame.quit()

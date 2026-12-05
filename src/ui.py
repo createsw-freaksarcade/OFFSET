@@ -850,19 +850,17 @@ def draw_play_preview(surface, fonts, settings: GameSettings, song, difficulty: 
 
 
 def draw_modes_preview(surface, fonts, settings, song, difficulty, selected, preview_time, modes, page=0, binding_lane=None, binding_error="", artist=None):
-    draw_background(surface)
-    text(surface, GAME_TITLE, editorial_font(34, True), 39, 20, (244, 239, 227))
-    pygame.draw.line(surface, LINE, (214, 48), (836, 48), 1)
-    draw_art(surface, pygame.Rect(42, 85, 142, 142), image_path=song[5])
-    fitted(surface, song[0], editorial_font(30), 206, 93, 605)
-    fitted(surface, artist or song[1], editorial_font(17), 208, 145, 600, MUTED)
-    text(surface, f"{difficulty}  ·  4 KEY", editorial_font(15), 208, 183, BLUE)
-    tabs = ("설정", "모드", "키 설정")
-    for i, name in enumerate(tabs):
-        rect = pygame.Rect(42 + i * 138, 205, 126, 28)
-        draw_box(surface, rect, BLUE if i == page else PANEL, 2, BLUE if i == page else LINE)
-        fitted_centered(surface, name, ui_font(13, True), rect.centerx, rect.centery, 112, BLACK if i == page else WHITE)
-    pygame.draw.line(surface, LINE, (42, 242), (836, 242), 1)
+    from . import gallery
+    surface.fill(gallery.BG)
+    surface.blit(gallery.jacket(song[5], 146, 146), (42, 36))
+    gallery.label(surface, "시작 준비", 214, 34, 580, 14, gallery.ACCENT)
+    gallery.label(surface, song[0], 212, 61, 618, 36, bold=True)
+    gallery.label(surface, artist or song[1], 214, 122, 600, 18)
+    gallery.label(surface, difficulty, 214, 155, 600, 15, gallery.QUIET)
+    for i,name in enumerate(("설정","모드","키 설정")):
+        rect = gallery.preview_tab(i)
+        gallery.middle(surface,name,rect,16,gallery.ACCENT if page == i else gallery.QUIET)
+        if i == page: pygame.draw.line(surface,gallery.ACCENT,rect.bottomleft,rect.bottomright,2)
     pages = (
         (("노트 속도", f"{settings.note_speed:.1f}", "0.1 단위 · 1 / 2"),
          ("일반 노트", "원형" if settings.tap_note_style == "circle" else "바", "원형 / 바"),
@@ -877,9 +875,10 @@ def draw_modes_preview(surface, fonts, settings, song, difficulty, selected, pre
     )
     rows = pages[page]
     for index, (label, value, hint) in enumerate(rows):
-        y = 252 + index * 55
+        y = gallery.preview_row(index).y
         active = index == selected
-        draw_box(surface, pygame.Rect(42, y, 794, 49), PANEL_DIM if active else PANEL, 2, BLUE if active else LINE)
+        pygame.draw.line(surface, gallery.RULE, (42,y+49),(836,y+49))
+        if active: pygame.draw.rect(surface, gallery.ACCENT, (42,y+8,3,32))
         text(surface, label, ui_font(15), 58, y + 4)
         fitted(surface, hint, ui_font(11), 59, y + 27, 395, MUTED)
         if page == 2:
@@ -892,7 +891,7 @@ def draw_modes_preview(surface, fonts, settings, song, difficulty, selected, pre
         fitted(surface, binding_error, ui_font(11, True), 46, 591, 760, (226, 135, 135))
     else:
         text(surface, "모드 변경 시 일반 기록에 저장되지 않습니다", ui_font(12), 46, 591, MUTED)
-    draw_box(surface, pygame.Rect(42, 615, 794, 45), BLUE, 2)
+    draw_box(surface, pygame.Rect(42, 615, 794, 45), gallery.PAPER, 2)
     centered(surface, "게임 시작", ui_font(22), 439, 637, BLACK)
     text(surface, "ENTER 시작   ·   ↑ ↓ 선택   ·   ← → 변경   ·   ESC 뒤로", ui_font(13), 43, 683, MUTED)
     draw_live_preview(surface, fonts, settings, preview_time)
@@ -973,13 +972,14 @@ def draw_help(surface, fonts):
 
 
 def draw_updates(surface, fonts, page: int = 0):
-    draw_background(surface)
-    draw_top_nav(surface, fonts, "updates")
+    from . import gallery
+    surface.fill(gallery.BG)
+    gallery.nav(surface,"updates")
     entries = load_update_log()
     text(surface, "업데이트 로그", fonts["title"], 52, 92, (244, 239, 227))
     text(surface, "추가 · 삭제 · 기능 변경 · 조정 내역", fonts["small"], 54, 133, MUTED)
     pygame.draw.line(surface, LINE, (52, 164), (1225, 164), 1)
-    visible = entries[max(0, page) * 2:max(0, page) * 2 + 2]
+    visible = entries[max(0, page):max(0, page) + 1]
     if not visible:
         text(surface, "표시할 업데이트가 없습니다.", fonts["menu"], 82, 220, MUTED)
         return
@@ -992,13 +992,13 @@ def draw_updates(surface, fonts, page: int = 0):
         for category, items in entry["groups"]:
             text(surface, category, fonts["small"], 100, y, colors.get(category, (213, 215, 208)))
             y += 27
-            for item in items[:4]:
+            for item in items:
                 fitted(surface, f"· {item}", fonts["small"], 128, y, 1010, (222, 220, 214))
                 y += 25
         pygame.draw.line(surface, LINE, (80, y + 12), (1192, y + 12), 1)
         y += 44
-    total_pages = max(1, (len(entries) + 1) // 2)
-    fitted(surface, f"← →  버전 이동     {page + 1} / {total_pages}", fonts["small"], 80, 678, 500, MUTED)
+    total_pages = max(1, len(entries))
+    fitted(surface, f"↑ ↓  버전 이동     {page + 1} / {total_pages}", fonts["small"], 80, 678, 500, MUTED)
 
 
 def draw_result(surface, fonts, state, title: str = "", artist: str = "", difficulty: str = "", art_path=None, failed: bool = False):
@@ -1074,7 +1074,7 @@ def draw_pause(surface, frozen_frame, selected: int, elapsed_ms: int = 260) -> N
         text(layer, label, ui_font(22, True), 531, y + 15, BLACK if selected == index else WHITE)
     centered(layer, "↑ ↓ 선택     ENTER 확인     ESC 계속하기", ui_font(14), 640, 541, MUTED)
     layer.set_alpha(round(255 * progress))
-    surface.blit(layer, (round(52 * (1 - progress)), 0))
+    surface.blit(layer, (0, 0))
 
 
 def draw_resume_countdown(surface, frozen_frame, elapsed_ms: int) -> None:

@@ -1,3 +1,3 @@
-"""팬게임 버전."""
+"""Single source of truth for the game's release version."""
 
-VERSION = "0.0.0"
+VERSION = "0.1.0"

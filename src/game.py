@@ -40,6 +40,7 @@ class SafeMusic:
         try: return getattr(self.music, name)(*args, **kwargs)
         except pygame.error: return default
     def stop(self): return self._call("stop")
+    def unload(self): return self._call("unload")
     def pause(self): return self._call("pause")
     def unpause(self): return self._call("unpause")
     def load(self, path): return self._call("load", path)
@@ -91,7 +92,7 @@ class RhythmGame:
         self.clock = pygame.time.Clock()
         self.fonts = {name: SmoothFont(size, bold=name in {"title", "song_title", "score"}) for name, size in {"title": 38, "song_title": 31, "score": 32, "menu": 22, "judge": 25, "combo": 22, "small": 17, "tiny": 14, "nav": 18, "nav_title": 20}.items()}
         self.gallery_search = None
-        self.gallery_empty = False
+        self.gallery_empty = not SONGS
         self.gallery_row = 0.0
         self.gallery_scroll_time = time.perf_counter()
         self.gallery_tiles = gallery.GalleryTiles()
@@ -120,7 +121,7 @@ class RhythmGame:
         self.favorites = load_favorites()
         self.visible_song_indices = list(range(len(SONGS)))
         self.visible_song_indices = self.alphabetize(self.visible_song_indices)
-        self.song_index = self.visible_song_indices[0]
+        self.song_index = self.visible_song_indices[0] if self.visible_song_indices else 0
         self.difficulty_index = self.default_difficulty_index()
         self.visual_song_index = 0.0
         self.visual_song_velocity = 0.0
@@ -141,6 +142,7 @@ class RhythmGame:
         self.transition_frame.fill(BLACK)
         self.transition_started = pygame.time.get_ticks()
         self.mode = "title"
+        self.creator = None
         self.nickname_open = False
         self.nickname_change = False
         self.experience_result = None
@@ -175,7 +177,7 @@ class RhythmGame:
         self.binding_error_until = 0
         self.play_modes = PlayModes()
         self.auto_note_index = 0
-        self.title_song_index = random.randrange(len(SONGS))
+        self.title_song_index = random.randrange(len(SONGS)) if SONGS else 0
         self.title_song_changed = pygame.time.get_ticks()
         self.title_preview_started = -1
         self.title_preview_pause_until = 0
@@ -266,6 +268,11 @@ class RhythmGame:
         return gallery.title_rect(index)
 
     def button_rect(self, event: pygame.event.Event) -> pygame.Rect | None:
+        if self.mode == "creator" and self.creator:
+            if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
+                point = self.screen_point(event.pos)
+                return next((rect for rect in self.creator.button_rects if rect.collidepoint(point)), None)
+            return None
         if self.nickname_open:
             if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
                 point = self.screen_point(event.pos)
@@ -371,7 +378,8 @@ class RhythmGame:
         return self.current_song[7][self.difficulty_index]
 
     @property
-    def current_song(self): return SONGS[self.song_index]
+    def current_song(self):
+        return SONGS[self.song_index] if SONGS else ("곡 없음", "곡 추가에서 채보를 선택해 주세요", None, (None,), None, None, (None,), ("",), ("",), (0,), (1.0,), ("",))
 
     @property
     def current_artist(self):
@@ -434,6 +442,10 @@ class RhythmGame:
             candidates = list(range(len(SONGS)))
             candidates = self.alphabetize(candidates)
         self.visible_song_indices = candidates
+        if not candidates:
+            self.song_target_index = 0
+            self.gallery_row = 0
+            return
         if jump_to_first:
             position = 0
             self.song_index = self.visible_song_indices[0]
@@ -482,6 +494,8 @@ class RhythmGame:
 
     def load_selected_chart(self):
         path = self.current_chart_path
+        if path is None:
+            return []
         if path not in self.chart_cache:
             self.chart_cache[path] = load_osu_chart(path)
             self.chart_feature_cache[path] = count_chart_features(self.chart_cache[path])
@@ -629,6 +643,12 @@ class RhythmGame:
         elif action == "filter": self.set_song_filter(value)
         elif action in ("previous", "next"):
             self.scroll_songs(1 if action == "next" else -1)
+        elif action == "creator":
+            from .chart_creator import ChartCreator
+            self.music.stop()
+            self.preview_started = -1
+            self.creator = ChartCreator(self)
+            self.mode = "creator"
         elif action == "import":
             from scripts.song_importer import choose_for_game
             if choose_for_game(SONG_ROOT):
@@ -702,6 +722,8 @@ class RhythmGame:
             self.preview_started = now
 
     def update_title_preview(self) -> None:
+        if not SONGS:
+            return
         if self.title_paused:
             return
         if self.title_preview_started < 0:
@@ -714,7 +736,9 @@ class RhythmGame:
             self.change_title_song(1)
 
     def play_title_song(self, position: float = 0.0) -> None:
-        duration = audio_duration(SONGS[self.title_song_index][2])
+        if not SONGS:
+            return
+        duration = audio_duration(SONGS[self.title_song_index][2] if SONGS else None)
         position = max(0.0, min(position, max(0.0, duration - .05))) if duration else 0.0
         self.music.load(str(SONGS[self.title_song_index][2]))
         self.music.set_volume(self.settings.preview_volume / 100)
@@ -725,6 +749,8 @@ class RhythmGame:
             self.music.pause()
 
     def change_title_song(self, direction: int) -> None:
+        if not SONGS:
+            return
         if direction < 0 and self.title_history_index > 0:
             self.title_history_index -= 1
         elif direction > 0 and self.title_history_index + 1 < len(self.title_history):
@@ -754,7 +780,7 @@ class RhythmGame:
         self.title_paused = False
         if self.title_selection == 0:
             self.set_song_filter("ALL")
-            if self.title_song_index in self.visible_song_indices:
+            if SONGS and self.title_song_index in self.visible_song_indices:
                 self.select_song(self.visible_song_indices.index(self.title_song_index) - self.song_target_index)
             self.gallery_row = self.song_target_index // gallery.COLUMNS
             self.mode = "songs"
@@ -1391,6 +1417,9 @@ class RhythmGame:
             return
         if event.type == pygame.VIDEORESIZE:
             return
+        if self.mode == "creator" and self.creator:
+            self.creator.event(event)
+            return
         if self.nickname_open:
             if event.type == pygame.TEXTEDITING and not self.nickname_future:
                 self.nickname_composition = event.text
@@ -1536,11 +1565,11 @@ class RhythmGame:
             if self.title_dragging and self.mode == "title":
                 self.title_dragging = False
                 x, _ = self.screen_point(event.pos)
-                self.play_title_song(audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - gallery.SEEK.x) / gallery.SEEK.w)))
+                self.play_title_song(audio_duration(SONGS[self.title_song_index][2] if SONGS else None) * max(0.0, min(1.0, (x - gallery.SEEK.x) / gallery.SEEK.w)))
             return
         if event.type == pygame.MOUSEMOTION and self.title_dragging and self.mode == "title":
             x, _ = self.screen_point(event.pos)
-            self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - gallery.SEEK.x) / gallery.SEEK.w))
+            self.title_position = audio_duration(SONGS[self.title_song_index][2] if SONGS else None) * max(0.0, min(1.0, (x - gallery.SEEK.x) / gallery.SEEK.w))
             return
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             x, y = self.screen_point(event.pos)
@@ -1548,7 +1577,7 @@ class RhythmGame:
                 return
             if self.mode == "title" and gallery.SEEK.collidepoint(x,y):
                 self.title_dragging = True
-                self.title_position = audio_duration(SONGS[self.title_song_index][2]) * max(0.0, min(1.0, (x - gallery.SEEK.x) / gallery.SEEK.w))
+                self.title_position = audio_duration(SONGS[self.title_song_index][2] if SONGS else None) * max(0.0, min(1.0, (x - gallery.SEEK.x) / gallery.SEEK.w))
                 return
             if self.mode == "title" and any(r.collidepoint(x,y) for r in gallery.TRANSPORT):
                 if gallery.TRANSPORT[0].collidepoint(x,y): self.change_title_song(-1)
@@ -1840,6 +1869,18 @@ class RhythmGame:
                                 self.refresh_ranking()
                         if self.nickname_open:
                             gallery.nickname_dialog(self)
+            elif self.mode == "creator":
+                self.creator.draw(self.screen)
+                if self.creator.finished:
+                    refreshed = load_song_catalog()
+                    changed = [i for i, song in enumerate(refreshed) if i >= len(SONGS) or song != SONGS[i]]
+                    if changed:
+                        SONGS[:] = refreshed
+                        self.gallery_tiles.warm(song[5] for song in SONGS)
+                        self.song_index = changed[-1]
+                        self.set_song_filter("ALL")
+                        self.select_song(0)
+                    self.creator.close()
             elif self.mode == "settings":
                 if self.setting_category == 3:
                     if self.menu_origin == "songs": self.update_song_preview()

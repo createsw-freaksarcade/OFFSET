@@ -120,7 +120,7 @@ def arrange(rhythm, difficulty, chords=True, trills=True):
     return notes
 
 
-def generate(audio, title, artist, difficulty, output, chords=True, trills=True):
+def generate(audio, title, artist, difficulty, output, chords=True, trills=True, cover=None):
     audio = Path(audio)
     output = Path(output)
     if output.resolve() == audio.resolve():
@@ -133,6 +133,10 @@ def generate(audio, title, artist, difficulty, output, chords=True, trills=True)
              "", "[TimingPoints]"]
     for (time, period), meter in zip(rhythm.timing, rhythm.meters):
         lines.append(f"{round(time*1000)},{period*1000:.6f},{meter},2,1,70,1,0")
+    if cover:
+        image = Path(cover)
+        cover_name = "cover" + image.suffix.lower()
+        lines.extend(["", "[Events]", f'0,0,"{cover_name}",0,0'])
     lines.extend(["", "[HitObjects]"])
     for t, lane, duration in notes:
         x, start = 64 + lane * 128, round(t * 1000)
@@ -145,6 +149,8 @@ def generate(audio, title, artist, difficulty, output, chords=True, trills=True)
     try:
         with zipfile.ZipFile(pending, "w", zipfile.ZIP_DEFLATED) as archive:
             archive.write(audio, audio.name)
+            if cover:
+                archive.write(image, cover_name)
             archive.writestr(f"{difficulty}.osu", "\n".join(lines) + "\n")
         pending.replace(output)
     finally:

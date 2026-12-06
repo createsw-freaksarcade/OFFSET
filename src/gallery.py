@@ -37,7 +37,7 @@ TRANSPORT = [R(1010 + i * 63, 488, 58, 64) for i in range(3)]
 
 
 # One binding supplies both the keyboard action and its on-screen legend.
-MENU_KEYS = {"songs": pygame.K_F7, "search": pygame.K_F8, "import": pygame.K_F9,
+MENU_KEYS = {"creator": pygame.K_F6, "songs": pygame.K_F7, "search": pygame.K_F8, "import": pygame.K_F9,
              "settings": pygame.K_F10, "updates": pygame.K_F11, "help": pygame.K_F12}
 NAV = (("songs","곡 선택"),("settings","설정"),("updates","업데이트"),("help","도움말"))
 SEARCH_BOX = R(714, 76, 513, 107)
@@ -137,7 +137,7 @@ def profile_summary(surface, profile, x, y, width):
 
 def title(g, songs, hover):
     s = g.screen
-    song = songs[g.title_song_index]
+    song = songs[g.title_song_index] if songs else ("곡이 없습니다", "곡 선택에서 곡을 추가해 주세요", None, (), None, None)
     s.fill(BG)
     s.blit(title_art(song[5]), (0, 0))
     label(s, "S T E L   N O T E   /", 48, 28, 250, 19, bold=True)
@@ -260,9 +260,9 @@ class GalleryTiles:
 def gallery_controls(g):
     for i, (key, _) in enumerate(FILTERS):
         yield ("filter", key), R(200 + i * 90, 21, 87, 42)
-    for i, name in enumerate(("search", "import", "settings", "updates", "help")):
+    for i, name in enumerate(("creator", "search", "import", "settings", "updates", "help")):
         if g.gallery_empty and name == "search": continue
-        yield (name, None), R(717 + i * 105, 9, 100, 54)
+        yield (name, None), R(717 + i * 87, 9, 84, 54)
     if g.gallery_empty: return
     yield ("leaderboard", None), RANK_BUTTON
     for pos, _, rect in cells(g):
@@ -282,7 +282,7 @@ def songs(g, library):
     s.fill(BG)
     label(s, "S T E L   N O T E   /", 48, 30, 150, 18, bold=True)
     captions = dict(FILTERS)
-    labels = {"import": "곡 추가", "search": "검색",
+    labels = {"creator": "채보 제작", "import": "곡 추가", "search": "검색",
               "settings": "설정", "updates": "업데이트", "help": "도움말",
               "previous": "↑", "next": "↓", "favorite": "★" if g.song_key() in g.favorites else "☆",
               "diff_prev": "‹", "diff_next": "›", "play": "시작  ›", "leaderboard": "랭킹  R"}
@@ -345,7 +345,7 @@ def songs(g, library):
             if active:
                 pygame.draw.line(s, ACCENT, (rect.x+16, rect.bottom), (rect.right-16, rect.bottom), 2)
     if g.gallery_empty:
-        caption = "즐겨찾기에 추가한 곡이 없습니다" if g.song_filter == "FAVORITE" else "최근 플레이한 곡이 없습니다"
+        caption = "곡 추가(F9)를 눌러 채보를 추가해 주세요" if not library else "즐겨찾기에 추가한 곡이 없습니다" if g.song_filter == "FAVORITE" else "최근 플레이한 곡이 없습니다"
         middle(s,caption,R(120,220,1040,200),26)
         return
     pygame.draw.line(s, RULE, (48,553), (1234,553))

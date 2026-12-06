@@ -22,7 +22,7 @@ from src.difficulty import analyse_chart, label_for_level
 from scripts.bms_convert import convert_bms
 
 
-def import_archive(source: Path, song_root: Path = SONGS) -> str:
+def import_archive(source: Path, song_root: Path = SONGS, difficulty_label: str | None = None) -> str:
     manifest = song_root / "catalog.json"
     catalog = json.loads(manifest.read_text(encoding="utf-8"))
     with zipfile.ZipFile(source) as archive:
@@ -72,7 +72,7 @@ def import_archive(source: Path, song_root: Path = SONGS) -> str:
             song['charts'].append(chart_name)
             song['audio'].append(audio_name)
             song['chart_names'].append(field(data, 'Version') or '4K')
-            song['labels'].append(label_for_level(info.level))
+            song['labels'].append(difficulty_label or label_for_level(info.level))
             song['levels'].append(info.level)
             song['difficulty_info'].append({"notes": info.notes, "bpm": info.bpm, "length": info.length_seconds})
             for key, default in (("audio_rates", 1.0), ("artists_by_difficulty", artist)):

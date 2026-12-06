@@ -78,6 +78,7 @@ class RhythmGame:
         except pygame.error:
             self.music = SafeMusic()
         self.settings = GameSettings.load()
+        self.player_profile = load_profile()
         self.screen = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
         self.gpu: GPUCanvas | None = None
         self.window = self.create_window()
@@ -1294,6 +1295,7 @@ class RhythmGame:
             if not self.play_modes.auto and self.play_modes.judgment == "NORMAL" and self.play_modes.arrangement == "NORMAL" and not self.play_modes.perfect_only and not self.play_modes.no_miss and not self.play_modes.pixel:
                 self.record = save_record(f"{self.song_index}:{self.difficulty_name}", SongRecord(self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, bool(self.notes) and self.score_state.counts["MISS"] == 0 and self.score_state.counts["BAD"] == 0))
             self.experience_result = award_experience(self.current_song[9][self.difficulty_index], self.play_modes)
+            self.player_profile = load_profile()
             upload_score(self.current_chart_path, self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, self.experience_result[3])
             self.clear_frame = self.screen.copy()
             self.clear_result = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -1803,6 +1805,7 @@ class RhythmGame:
                         self.nickname_future = None
                         if registered:
                             self.close_nickname()
+                            self.player_profile = load_profile()
                             if not self.nickname_change:
                                 self.activate_title_selection()
                     if self.nickname_open:
@@ -1828,6 +1831,7 @@ class RhythmGame:
                             if registered:
                                 self.close_nickname()
                                 self.ranking_profile = load_profile()
+                                self.player_profile = self.ranking_profile
                                 self.ranking_notice = "닉네임을 변경했습니다."
                                 self.refresh_ranking()
                         if self.nickname_open:

@@ -24,7 +24,7 @@ FILTERS = (("ALL", "전체"), ("FAVORITE", "즐겨찾기"), ("RECENT", "최근")
 NICKNAME_INPUT = R(374, 313, 532, 62)
 NICKNAME_CANCEL = R(405, 462, 220, 60)
 NICKNAME_CONFIRM = R(655, 462, 220, 60)
-RANK_BUTTON = R(300, 661, 110, 39)
+RANK_BUTTON = R(286, 661, 126, 39)
 RANK_CLOSE = R(1170, 20, 80, 38)
 RANK_RENAME = R(985, 20, 170, 38)
 RANK_SEARCH = R(38, 91, 330, 43)
@@ -120,12 +120,28 @@ def title_art(path):
     return art
 
 
+def profile_summary(surface, profile, x, y, width):
+    from .online_ranking import player_level
+    experience = max(0, int(profile.get("experience", 0)))
+    level = player_level(experience)
+    tickets = max(0, int(profile.get("nickname_tickets", 0)))
+    panel = R(x, y, width, 43)
+    pygame.draw.rect(surface, (20, 35, 49), panel, border_radius=3)
+    pygame.draw.rect(surface, RULE, panel, 1, border_radius=3)
+    label(surface, f"Lv.{level}", x+10, y+5, 65, 16, PAPER, True)
+    label(surface, f"변경권 {tickets}장", x+80, y+6, 94, 13, ACCENT)
+    label(surface, f"{experience % 1000:,} / 1,000 XP", x+width-105, y+7, 95, 11, QUIET)
+    pygame.draw.rect(surface, (54, 71, 86), (x+10, y+30, width-20, 4))
+    pygame.draw.rect(surface, ACCENT, (x+10, y+30, round((width-20)*(experience % 1000)/1000), 4))
+
+
 def title(g, songs, hover):
     s = g.screen
     song = songs[g.title_song_index]
     s.fill(BG)
     s.blit(title_art(song[5]), (0, 0))
     label(s, "O F F S E T   /", 48, 28, 250, 19, bold=True)
+    profile_summary(s, g.player_profile, 943, 25, 287)
     label(s, song[0], 48, 431, 880, 40, bold=True)
     label(s, song[1], 50, 495, 620, 18)
     duration = audio_duration(song[2])
@@ -313,6 +329,10 @@ def songs(g, library):
             middle(s,g.current_song[7][value],R(rect.x+3,rect.y+2,rect.w-6,24),13,PAPER,selected)
             level = g.current_song[9][value]
             middle(s,str(level) if level else "—",R(rect.x,rect.y+25,rect.w,30),22,PAPER,True)
+        elif action == "leaderboard":
+            pygame.draw.rect(s, (38, 60, 81), rect, border_radius=3)
+            pygame.draw.rect(s, ACCENT, rect, 1, border_radius=3)
+            middle(s, labels[action], rect, 16, PAPER, True)
         elif action in MENU_KEYS:
             shortcut_label(s,action,labels[action],rect, SEA_GLASS if action == "import" else PAPER)
         elif action != "song":
@@ -341,7 +361,8 @@ def songs(g, library):
     label(s, f"{pos+1} / {count}곡", 175, 671, 100, 15, QUIET)
     holds, _ = g.chart_feature_cache.get(g.current_chart_path, (0,0))
     meta = f"{format_duration(audio_duration(g.current_audio))}    ·    일반 {len(g.chart)-holds:,}    홀드 {holds:,}    ·    속도 {g.settings.note_speed:.1f}"
-    label(s, meta, 430, 672, 590, 15, QUIET)
+    label(s, meta, 430, 672, 450, 15, QUIET)
+    profile_summary(s, g.player_profile, 892, 660, 338)
     if g.gallery_search is not None:
         box = SEARCH_BOX
         pygame.draw.rect(s, BG, box)

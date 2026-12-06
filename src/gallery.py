@@ -121,7 +121,7 @@ def title_art(path):
 
 
 def profile_summary(surface, profile, x, y, width):
-    from .online_ranking import player_level
+    from .local_ranking import player_level
     experience = max(0, int(profile.get("experience", 0)))
     level = player_level(experience)
     tickets = max(0, int(profile.get("nickname_tickets", 0)))
@@ -518,10 +518,10 @@ def ranking_chart_controls(g):
 def leaderboard(g):
     s = g.screen
     s.fill(BG)
-    label(s, "OFFSET  /  곡별 랭킹", 38, 24, 800, 27, PAPER, True)
+    label(s, "OFFSET  /  로컬 랭킹", 38, 24, 800, 27, PAPER, True)
     middle(s, "닫기  ESC", RANK_CLOSE, 15, QUIET)
     profile = g.ranking_profile
-    from .online_ranking import player_level
+    from .local_ranking import player_level
     level = player_level(profile.get('experience', 0))
     label(s, f"{profile.get('nickname', '플레이어')}  ·  Lv.{level}", 650, 27, 315, 15, QUIET)
     middle(s, f"이름 변경  {profile.get('nickname_tickets', 0)}장", RANK_RENAME, 13, ACCENT)
@@ -573,7 +573,7 @@ def leaderboard(g):
             g.ranking_error = ""
         except Exception:
             g.ranking_rows = []
-            g.ranking_error = "랭킹을 불러오지 못했습니다. R을 눌러 다시 시도하세요."
+            g.ranking_error = "로컬 기록을 불러오지 못했습니다. R을 눌러 다시 시도하세요."
         g.ranking_future = None
     if g.ranking_future:
         middle(s, "랭킹을 불러오는 중입니다.", R(398, 420, 842, 100), 17, QUIET)

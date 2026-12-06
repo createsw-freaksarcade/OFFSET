@@ -6,7 +6,6 @@ import time
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field
 from concurrent.futures import ThreadPoolExecutor
-import threading
 
 import pygame as native_pygame
 
@@ -20,8 +19,7 @@ from .gpu_renderer import GPUCanvas
 from .note import FallingNote, _target_sprite, draw_judgement_targets
 from .records import SongRecord, load_all_records, load_favorites, load_record, save_record, toggle_favorite
 from .settings import GameSettings, is_allowed_binding
-from .online_ranking import upload_score, fetch_ranking, load_profile, register_nickname, award_experience
-from .catalog_sync import sync_catalog
+from .local_ranking import save_local_score, fetch_ranking, load_profile, register_nickname, award_experience
 from .song_intro import INTRO_DURATION_MS, SongIntro
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_pause, draw_play_preview, draw_records, draw_resume_countdown, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, rank_for_accuracy
 from .update_log import load_update_log
@@ -165,8 +163,6 @@ class RhythmGame:
         self.ranking_offset = 0
         self.ranking_future = None
         self.ranking_pool = ThreadPoolExecutor(max_workers=2)
-        self.catalog_sync_stop = threading.Event()
-        threading.Thread(target=sync_catalog, args=(SONG_ROOT, self.catalog_sync_stop), daemon=True).start()
         self.menu_origin = "title"
         self.title_selection = 0
         self.play_preview_selection = 0
@@ -737,18 +733,6 @@ class RhythmGame:
         self.play_title_song()
 
     def activate_title_selection(self) -> None:
-        if self.title_selection == 0:
-            profile = load_profile()
-            if not (profile.get("nickname") and profile.get("nickname_registered")):
-                self.nickname_change = False
-                self.nickname_profile = profile
-                self.nickname_text = profile.get("nickname", "")[:20]
-                self.nickname_composition = ""
-                self.nickname_message = ""
-                self.nickname_future = None
-                self.nickname_open = True
-                pygame.key.start_text_input()
-                return
         self.music.stop()
         self.title_preview_started = -1
         self.title_paused = False
@@ -1300,7 +1284,7 @@ class RhythmGame:
                 self.record = save_record(f"{self.song_index}:{self.difficulty_name}", SongRecord(self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, bool(self.notes) and self.score_state.counts["MISS"] == 0 and self.score_state.counts["BAD"] == 0))
             self.experience_result = award_experience(self.current_song[9][self.difficulty_index], self.play_modes)
             self.player_profile = load_profile()
-            upload_score(self.current_chart_path, self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, self.experience_result[3])
+            save_local_score(self.current_chart_path, self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, self.experience_result[3])
             self.clear_frame = self.screen.copy()
             self.clear_result = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
             draw_result(self.clear_result, self.fonts, self.score_state, self.current_song[0], self.current_artist, self.difficulty_name, self.current_song[5], experience=self.experience_result)
@@ -1910,7 +1894,6 @@ class RhythmGame:
             # A paced 240 Hz presentation is smoother than an uncapped loop:
             # it prevents uneven frame bursts while retaining low input latency.
             self.clock.tick(240 if self.mode in ("playing", "preroll", "countdown", "lead_in") else 120 if self.mode in ("title", "songs", "settings", "records", "updates", "help") else 60)
-        self.catalog_sync_stop.set()
         self.ranking_pool.shutdown(wait=False, cancel_futures=True)
         self.gallery_tiles.close()
         pygame.mouse.set_visible(True)

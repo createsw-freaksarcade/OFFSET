@@ -1,12 +1,20 @@
 from __future__ import annotations
 
 import json
+import shutil
 import time
 from dataclasses import asdict, dataclass
 
 from .user_data import user_file
 
-RECORD_PATH = user_file("records.json")
+RECORD_PATH = user_file("local_records.json")
+PREVIOUS_RECORD_PATH = user_file("records.json")
+if not RECORD_PATH.exists() and PREVIOUS_RECORD_PATH.exists():
+    try:
+        with PREVIOUS_RECORD_PATH.open("rb") as source, RECORD_PATH.open("xb") as destination:
+            shutil.copyfileobj(source, destination)
+    except FileExistsError:
+        pass
 FAVORITES_PATH = user_file("favorites.json")
 
 

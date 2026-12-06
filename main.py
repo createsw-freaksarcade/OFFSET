@@ -11,7 +11,9 @@ if sys.platform == "win32":
             pass
 
 from src.game import RhythmGame
+from src.online_ranking import choose_nickname
 
 
 if __name__ == "__main__":
+    choose_nickname()
     RhythmGame().run()

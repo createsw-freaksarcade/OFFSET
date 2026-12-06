@@ -3,9 +3,9 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass, field
 
-from .config import ROOT
+from .user_data import user_file
 
-SETTINGS_PATH = ROOT / "settings.json"
+SETTINGS_PATH = user_file("settings.json")
 
 # These keys either belong to Windows or are reserved for navigation and
 # emergency controls in OFFSET.  Keeping them out of lane bindings prevents a

@@ -4,10 +4,10 @@ import json
 import time
 from dataclasses import asdict, dataclass
 
-from .config import ROOT
+from .user_data import user_file
 
-RECORD_PATH = ROOT / "records.json"
-FAVORITES_PATH = ROOT / "favorites.json"
+RECORD_PATH = user_file("records.json")
+FAVORITES_PATH = user_file("favorites.json")
 
 
 @dataclass

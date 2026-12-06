@@ -1,0 +1,91 @@
+"""Upload eligible best scores without blocking gameplay."""
+from __future__ import annotations
+
+import json
+import threading
+from pathlib import Path
+
+import requests
+from .user_data import user_file
+
+URL = 'https://noukuqrrnlafywugdesz.supabase.co'
+KEY = 'sb_publishable_MhsmDFU2pbx_toUSfVUmBA_EButB8q2'
+PROFILE = user_file('profile.json')
+_lock = threading.Lock()
+
+
+def load_profile():
+    try:
+        data = json.loads(PROFILE.read_text(encoding='utf-8'))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_profile(data):
+    tmp = PROFILE.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    tmp.replace(PROFILE)
+
+
+def choose_nickname():
+    profile = load_profile()
+    if profile.get('nickname'):
+        return
+    import tkinter as tk
+    from tkinter import simpledialog
+    root = tk.Tk()
+    root.withdraw()
+    try:
+        while True:
+            name = simpledialog.askstring('OFFSET 닉네임', '랭킹에 표시할 닉네임을 입력해 주세요. (1~20자)', parent=root)
+            if name is None:
+                return
+            name = name.strip()
+            if 1 <= len(name) <= 20:
+                profile['nickname'] = name
+                save_profile(profile)
+                return
+    finally:
+        root.destroy()
+
+
+def upload_score(chart: Path, score: int, accuracy: float, combo: int):
+    def worker():
+        with _lock:
+            try:
+                profile = load_profile()
+                nickname = profile.get('nickname')
+                if not nickname:
+                    return
+                headers = {'apikey': KEY, 'Content-Type': 'application/json'}
+                refresh = profile.get('refresh_token')
+                if refresh:
+                    response = requests.post(URL + '/auth/v1/token?grant_type=refresh_token', headers=headers,
+                                             json={'refresh_token': refresh}, timeout=10)
+                else:
+                    response = requests.post(URL + '/auth/v1/signup', headers=headers, json={}, timeout=10)
+                response.raise_for_status()
+                token = response.json()
+                profile.update(refresh_token=token['refresh_token'], user_id=token['user']['id'])
+                save_profile(profile)
+                headers['Authorization'] = 'Bearer ' + token['access_token']
+                headers['Prefer'] = 'resolution=merge-duplicates,return=minimal'
+                response = requests.post(URL + '/rest/v1/offset_profiles?on_conflict=user_id', headers=headers,
+                                         json={'user_id': profile['user_id'], 'nickname': nickname}, timeout=10)
+                response.raise_for_status()
+                params = {'user_id': 'eq.' + profile['user_id'], 'song_id': 'eq.' + chart.parent.name,
+                          'chart_id': 'eq.' + chart.name, 'select': 'score,accuracy'}
+                old = requests.get(URL + '/rest/v1/offset_scores', headers=headers, params=params, timeout=10)
+                old.raise_for_status()
+                rows = old.json()
+                if rows and (rows[0]['score'], float(rows[0]['accuracy'])) >= (score, accuracy):
+                    return
+                payload = {'user_id': profile['user_id'], 'song_id': chart.parent.name, 'chart_id': chart.name,
+                           'score': score, 'accuracy': round(accuracy, 3), 'max_combo': combo}
+                response = requests.post(URL + '/rest/v1/offset_scores?on_conflict=user_id,song_id,chart_id',
+                                         headers=headers, json=payload, timeout=10)
+                response.raise_for_status()
+            except (requests.RequestException, ValueError, KeyError, OSError):
+                return
+    threading.Thread(target=worker, daemon=True).start()

@@ -19,7 +19,7 @@ from .gpu_renderer import GPUCanvas
 from .note import FallingNote, _target_sprite, draw_judgement_targets
 from .records import SongRecord, load_all_records, load_favorites, load_record, save_record, toggle_favorite
 from .settings import GameSettings, is_allowed_binding
-from .online_ranking import upload_score, fetch_ranking
+from .online_ranking import upload_score, fetch_ranking, choose_nickname
 from .song_intro import INTRO_DURATION_MS, SongIntro
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_pause, draw_play_preview, draw_records, draw_resume_countdown, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, rank_for_accuracy
 from .update_log import load_update_log
@@ -662,6 +662,8 @@ class RhythmGame:
         self.play_title_song()
 
     def activate_title_selection(self) -> None:
+        if self.title_selection == 0 and not choose_nickname():
+            return
         self.music.stop()
         self.title_preview_started = -1
         self.title_paused = False

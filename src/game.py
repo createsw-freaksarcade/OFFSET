@@ -19,7 +19,7 @@ from .gpu_renderer import GPUCanvas
 from .note import FallingNote, _target_sprite, draw_judgement_targets
 from .records import SongRecord, load_all_records, load_favorites, load_record, save_record, toggle_favorite
 from .settings import GameSettings, is_allowed_binding
-from .online_ranking import upload_score, fetch_ranking, load_profile, register_nickname
+from .online_ranking import upload_score, fetch_ranking, load_profile, register_nickname, award_experience
 from .song_intro import INTRO_DURATION_MS, SongIntro
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_pause, draw_play_preview, draw_records, draw_resume_countdown, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, rank_for_accuracy
 from .update_log import load_update_log
@@ -139,6 +139,8 @@ class RhythmGame:
         self.transition_started = pygame.time.get_ticks()
         self.mode = "title"
         self.nickname_open = False
+        self.nickname_change = False
+        self.experience_result = None
         self.nickname_text = ""
         self.nickname_composition = ""
         self.nickname_message = ""
@@ -149,6 +151,8 @@ class RhythmGame:
         self.ranking_composition = ""
         self.ranking_search_focus = False
         self.ranking_library = SONGS
+        self.ranking_profile = {}
+        self.ranking_notice = ""
         self.ranking_filtered = []
         self.ranking_list_offset = 0
         self.ranking_song_index = 0
@@ -257,7 +261,7 @@ class RhythmGame:
         return gallery.title_rect(index)
 
     def button_rect(self, event: pygame.event.Event) -> pygame.Rect | None:
-        if self.mode == "title" and self.nickname_open:
+        if self.nickname_open:
             if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
                 point = self.screen_point(event.pos)
                 return next((rect for rect in (gallery.NICKNAME_INPUT, gallery.NICKNAME_CANCEL, gallery.NICKNAME_CONFIRM) if rect.collidepoint(point)), None)
@@ -265,7 +269,7 @@ class RhythmGame:
         if self.mode == "songs" and self.ranking_open:
             if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
                 point = self.screen_point(event.pos)
-                controls = [gallery.RANK_CLOSE, gallery.RANK_SEARCH, gallery.RANK_PREV, gallery.RANK_NEXT]
+                controls = [gallery.RANK_CLOSE, gallery.RANK_SEARCH, gallery.RANK_PREV, gallery.RANK_NEXT, gallery.RANK_RENAME]
                 controls += [rect for _, rect in gallery.ranking_chart_controls(self)]
                 controls += [pygame.Rect(38, 167+i*58, 330, 54) for i in range(min(8, len(self.ranking_filtered)-self.ranking_list_offset))]
                 return next((rect for rect in controls if rect.collidepoint(point)), None)
@@ -561,6 +565,8 @@ class RhythmGame:
 
     def open_ranking(self):
         self.ranking_library = SONGS
+        self.ranking_profile = load_profile()
+        self.ranking_notice = ""
         self.ranking_filtered = sorted(range(len(SONGS)), key=lambda i: SONGS[i][0].casefold())
         self.ranking_song_index = self.song_index
         self.ranking_chart_index = self.difficulty_index
@@ -729,6 +735,7 @@ class RhythmGame:
         if self.title_selection == 0:
             profile = load_profile()
             if not (profile.get("nickname") and profile.get("nickname_registered")):
+                self.nickname_change = False
                 self.nickname_profile = profile
                 self.nickname_text = profile.get("nickname", "")[:20]
                 self.nickname_composition = ""
@@ -1286,14 +1293,16 @@ class RhythmGame:
         if not failed:
             if not self.play_modes.auto and self.play_modes.judgment == "NORMAL" and self.play_modes.arrangement == "NORMAL" and not self.play_modes.perfect_only and not self.play_modes.no_miss and not self.play_modes.pixel:
                 self.record = save_record(f"{self.song_index}:{self.difficulty_name}", SongRecord(self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, bool(self.notes) and self.score_state.counts["MISS"] == 0 and self.score_state.counts["BAD"] == 0))
-                upload_score(self.current_chart_path, self.score_state.score, self.score_state.accuracy, self.score_state.best_combo)
+            self.experience_result = award_experience(self.current_song[9][self.difficulty_index], self.play_modes)
+            upload_score(self.current_chart_path, self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, self.experience_result[3])
             self.clear_frame = self.screen.copy()
             self.clear_result = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
-            draw_result(self.clear_result, self.fonts, self.score_state, self.current_song[0], self.current_artist, self.difficulty_name, self.current_song[5])
+            draw_result(self.clear_result, self.fonts, self.score_state, self.current_song[0], self.current_artist, self.difficulty_name, self.current_song[5], experience=self.experience_result)
             fitted_centered(self.clear_result, "CLEAR", self.fonts["small"], SCREEN_WIDTH // 2, 184, 200, (112, 191, 245))
             self.clear_started = pygame.time.get_ticks()
             self.mode = "clear"
         else:
+            self.experience_result = None
             self.death_frame = self.screen.copy()
             self.death_result = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
             draw_result(self.death_result, self.fonts, self.score_state, self.current_song[0], self.current_artist, self.difficulty_name, self.current_song[5], True)
@@ -1362,7 +1371,7 @@ class RhythmGame:
             self.nickname_message = "닉네임을 1~20자로 입력해 주세요."
             return
         self.nickname_message = ""
-        self.nickname_future = self.ranking_pool.submit(register_nickname, nickname, self.nickname_profile)
+        self.nickname_future = self.ranking_pool.submit(register_nickname, nickname, self.nickname_profile, self.nickname_change)
 
     def close_nickname(self):
         self.nickname_open = False
@@ -1376,7 +1385,7 @@ class RhythmGame:
             return
         if event.type == pygame.VIDEORESIZE:
             return
-        if self.mode == "title" and self.nickname_open:
+        if self.nickname_open:
             if event.type == pygame.TEXTEDITING and not self.nickname_future:
                 self.nickname_composition = event.text
             elif event.type == pygame.TEXTINPUT and not self.nickname_future:
@@ -1439,6 +1448,19 @@ class RhythmGame:
                 point = self.screen_point(event.pos)
                 if gallery.RANK_CLOSE.collidepoint(point):
                     self.close_ranking()
+                elif gallery.RANK_RENAME.collidepoint(point):
+                    profile = load_profile()
+                    if int(profile.get("nickname_tickets", 0)) < 1:
+                        self.ranking_notice = "닉네임 변경권이 없습니다. 10레벨마다 1장 지급됩니다."
+                    else:
+                        self.nickname_profile = profile
+                        self.nickname_text = profile.get("nickname", "")[:20]
+                        self.nickname_composition = ""
+                        self.nickname_message = ""
+                        self.nickname_future = None
+                        self.nickname_change = True
+                        self.nickname_open = True
+                        pygame.key.start_text_input()
                 elif gallery.RANK_SEARCH.collidepoint(point):
                     self.ranking_search_focus = True
                     pygame.key.start_text_input()
@@ -1772,13 +1794,17 @@ class RhythmGame:
                         try:
                             registered = self.nickname_future.result()
                             self.nickname_message = "" if registered else "이미 사용 중인 닉네임입니다."
+                        except ValueError as error:
+                            registered = False
+                            self.nickname_message = str(error)
                         except Exception:
                             registered = False
                             self.nickname_message = "등록하지 못했습니다. 인터넷 연결을 확인해 주세요."
                         self.nickname_future = None
                         if registered:
                             self.close_nickname()
-                            self.activate_title_selection()
+                            if not self.nickname_change:
+                                self.activate_title_selection()
                     if self.nickname_open:
                         gallery.nickname_dialog(self)
             elif self.mode == "songs":
@@ -1787,6 +1813,25 @@ class RhythmGame:
                 gallery.songs(self, SONGS)
                 if self.ranking_open:
                     gallery.leaderboard(self)
+                    if self.nickname_open:
+                        if self.nickname_future and self.nickname_future.done():
+                            try:
+                                registered = self.nickname_future.result()
+                                self.nickname_message = "" if registered else "이미 사용 중인 닉네임입니다."
+                            except ValueError as error:
+                                registered = False
+                                self.nickname_message = str(error)
+                            except Exception:
+                                registered = False
+                                self.nickname_message = "등록하지 못했습니다. 인터넷 연결을 확인해 주세요."
+                            self.nickname_future = None
+                            if registered:
+                                self.close_nickname()
+                                self.ranking_profile = load_profile()
+                                self.ranking_notice = "닉네임을 변경했습니다."
+                                self.refresh_ranking()
+                        if self.nickname_open:
+                            gallery.nickname_dialog(self)
             elif self.mode == "settings":
                 if self.setting_category == 3:
                     if self.menu_origin == "songs": self.update_song_preview()
@@ -1843,7 +1888,7 @@ class RhythmGame:
             elif self.mode == "clear":
                 self.draw_clear()
             else:
-                draw_result(self.screen, self.fonts, self.score_state, self.current_song[0], self.current_artist, self.difficulty_name, self.current_song[5], self.failed)
+                draw_result(self.screen, self.fonts, self.score_state, self.current_song[0], self.current_artist, self.difficulty_name, self.current_song[5], self.failed, self.experience_result)
                 if self.failed:
                     fitted_centered(self.screen, "FAILED", self.fonts["small"], SCREEN_WIDTH // 2, 184, 200, (215, 105, 115))
             self.draw_button_hover()

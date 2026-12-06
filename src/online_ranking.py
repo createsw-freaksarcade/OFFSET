@@ -44,21 +44,75 @@ def _authenticate(profile):
     return headers
 
 
-def register_nickname(name, profile):
-    headers = _authenticate(profile)
-    headers['Prefer'] = 'resolution=merge-duplicates,return=minimal'
-    response = requests.post(URL + '/rest/v1/offset_profiles?on_conflict=user_id', headers=headers,
-                             json={'user_id': profile['user_id'], 'nickname': name}, timeout=10)
-    if response.status_code == 409:
-        return False
-    response.raise_for_status()
-    profile['nickname'] = name
-    profile['nickname_registered'] = True
-    save_profile(profile)
-    return True
+def player_level(experience):
+    return max(1, int(experience) // 1000 + 1)
 
 
-def upload_score(chart: Path, score: int, accuracy: float, combo: int):
+def mode_details(modes):
+    labels = []
+    multiplier = 1.0
+    if modes.auto:
+        labels.append('AUTO')
+        multiplier *= .25
+    if modes.perfect_only:
+        labels.append('PERFECT ONLY')
+        multiplier *= 1.15
+    if modes.no_miss:
+        labels.append('NO MISS')
+        multiplier *= 1.10
+    if modes.pixel:
+        labels.append('PIXEL')
+        multiplier *= 1.15
+    if modes.judgment != 'NORMAL':
+        labels.append(modes.judgment)
+        multiplier *= 1.20 if modes.judgment == 'HARD' else .70
+    if modes.arrangement != 'NORMAL':
+        labels.append(modes.arrangement)
+        multiplier *= 1.10 if modes.arrangement == 'MAX RANDOM' else 1.05
+    return ', '.join(labels), multiplier
+
+
+def award_experience(chart_level, modes):
+    labels, multiplier = mode_details(modes)
+    level = max(1, int(chart_level or 1))
+    gained = max(1, round(level * 10 * multiplier))
+    with _lock:
+        profile = load_profile()
+        previous = max(0, int(profile.get('experience', 0)))
+        current = previous + gained
+        # Level 10, 20, 30, ... each award one ticket, including multi-level jumps.
+        tickets = player_level(current) // 10 - player_level(previous) // 10
+        profile['experience'] = current
+        profile['nickname_tickets'] = max(0, int(profile.get('nickname_tickets', 0))) + tickets
+        save_profile(profile)
+    return gained, player_level(current), tickets, labels
+
+
+def register_nickname(name, profile, change=False):
+    with _lock:
+        current = load_profile()
+        current.update({key: profile[key] for key in ('refresh_token', 'user_id') if key in profile and key not in current})
+        if change:
+            if int(current.get('nickname_tickets', 0)) < 1:
+                raise ValueError('변경권이 없습니다.')
+            if name.strip().casefold() == current.get('nickname', '').strip().casefold():
+                raise ValueError('현재 닉네임과 같습니다.')
+        headers = _authenticate(current)
+        headers['Prefer'] = 'resolution=merge-duplicates,return=minimal'
+        response = requests.post(URL + '/rest/v1/offset_profiles?on_conflict=user_id', headers=headers,
+                                 json={'user_id': current['user_id'], 'nickname': name}, timeout=10)
+        if response.status_code == 409:
+            return False
+        response.raise_for_status()
+        current['nickname'] = name
+        current['nickname_registered'] = True
+        if change:
+            current['nickname_tickets'] = int(current['nickname_tickets']) - 1
+        save_profile(current)
+        return True
+
+
+def upload_score(chart: Path, score: int, accuracy: float, combo: int, modes: str = ""):
     def worker():
         with _lock:
             try:
@@ -79,7 +133,7 @@ def upload_score(chart: Path, score: int, accuracy: float, combo: int):
                 if rows and (rows[0]['score'], float(rows[0]['accuracy'])) >= (score, accuracy):
                     return
                 payload = {'user_id': profile['user_id'], 'song_id': chart.parent.name, 'chart_id': chart.name,
-                           'score': score, 'accuracy': round(accuracy, 3), 'max_combo': combo}
+                           'score': score, 'accuracy': round(accuracy, 3), 'max_combo': combo, 'modes': modes}
                 response = requests.post(URL + '/rest/v1/offset_scores?on_conflict=user_id,song_id,chart_id',
                                          headers=headers, json=payload, timeout=10)
                 response.raise_for_status()
@@ -92,7 +146,7 @@ def fetch_ranking(chart: Path):
     """Return the top scores for the selected original chart."""
     headers = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY}
     params = {'song_id': 'eq.' + chart.parent.name, 'chart_id': 'eq.' + chart.name,
-              'select': 'score,accuracy,max_combo,offset_profiles(nickname)',
+              'select': 'score,accuracy,max_combo,modes,offset_profiles(nickname)',
               'order': 'score.desc,accuracy.desc,played_at.asc', 'limit': 100}
     response = requests.get(URL + '/rest/v1/offset_scores', headers=headers, params=params, timeout=8)
     response.raise_for_status()

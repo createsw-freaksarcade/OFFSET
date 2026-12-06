@@ -26,6 +26,7 @@ NICKNAME_CANCEL = R(405, 462, 220, 60)
 NICKNAME_CONFIRM = R(655, 462, 220, 60)
 RANK_BUTTON = R(300, 661, 110, 39)
 RANK_CLOSE = R(1170, 20, 80, 38)
+RANK_RENAME = R(985, 20, 170, 38)
 RANK_SEARCH = R(38, 91, 330, 43)
 RANK_LIST = R(38, 164, 330, 474)
 RANK_TABLE = R(398, 381, 842, 250)
@@ -364,7 +365,7 @@ def grade_art(path, grade):
     return canvas
 
 
-def result(s, fonts, state, title="", artist="", difficulty="", art_path=None, failed=False):
+def result(s, fonts, state, title="", artist="", difficulty="", art_path=None, failed=False, experience=None):
     s.fill(BG)
     pygame.draw.rect(s, (20,33,47), (0,0,1280,75))
     label(s, "O F F S E T   /   게임 결과", 48, 20, 500, 22, bold=True)
@@ -393,6 +394,10 @@ def result(s, fonts, state, title="", artist="", difficulty="", art_path=None, f
         label(s,name,914,y,205,17,color,True)
         fitted_centered(s,f"{value:,}",ui_font(20,True),1183,y+12,90,PAPER)
         pygame.draw.line(s,RULE,(914,y+37),(1228,y+37))
+    if experience and not failed:
+        gained, level, tickets, _ = experience
+        reward = f"경험치 +{gained}    Lv.{level}" + (f"    닉네임 변경권 +{tickets}" if tickets else "")
+        label(s, reward, 48, 463, 800, 16, ACCENT, True)
     label(s,"판정 분포",48,510,150,15,QUIET)
     total = sum(state.counts.values())
     pygame.draw.rect(s,(45,53,55),(176,513,1050,12))
@@ -494,6 +499,11 @@ def leaderboard(g):
     s.fill(BG)
     label(s, "OFFSET  /  곡별 랭킹", 38, 24, 800, 27, PAPER, True)
     middle(s, "닫기  ESC", RANK_CLOSE, 15, QUIET)
+    profile = g.ranking_profile
+    from .online_ranking import player_level
+    level = player_level(profile.get('experience', 0))
+    label(s, f"{profile.get('nickname', '플레이어')}  ·  Lv.{level}", 650, 27, 315, 15, QUIET)
+    middle(s, f"이름 변경  {profile.get('nickname_tickets', 0)}장", RANK_RENAME, 13, ACCENT)
     pygame.draw.line(s, RULE, (38, 72), (1240, 72))
     pygame.draw.rect(s, (14, 26, 39), R(26, 83, 354, 566))
     pygame.draw.rect(s, RULE, R(26, 83, 354, 566), 1)
@@ -555,12 +565,15 @@ def leaderboard(g):
             y = 418 + (i-g.ranking_offset)*40
             pygame.draw.line(s, RULE, (398, y+37), (1240, y+37))
             profile = row.get("offset_profiles") or {}
+            mode_text = row.get("modes") or ""
+            if mode_text:
+                label(s, mode_text, 485, y+24, 270, 10, QUIET)
             for value, x, width in ((str(i+1), 415, 55), (profile.get("nickname") or "플레이어", 485, 270),
                                     (f"{int(row['score']):,}", 780, 135),
                                     (f"{float(row['accuracy']):.2f}%", 930, 130),
                                     (f"{int(row['max_combo']):,}", 1080, 150)):
                 label(s, value, x, y+9, width, 15, PAPER)
-    label(s, "↑ ↓ 곡 선택     ← → 난이도     마우스 휠 스크롤     R 새로고침", 40, 670, 1150, 14, QUIET)
+    label(s, g.ranking_notice or "↑ ↓ 곡 선택     ← → 난이도     마우스 휠 스크롤     R 새로고침", 40, 670, 1150, 14, ACCENT if g.ranking_notice else QUIET)
 
 
 def nickname_dialog(g):
@@ -573,7 +586,7 @@ def nickname_dialog(g):
     pygame.draw.rect(s, (137, 155, 174), panel, 1)
     pygame.draw.line(s, RULE, (365, 209), (516, 209), 1)
     pygame.draw.line(s, RULE, (764, 209), (915, 209), 1)
-    middle(s, "닉네임 설정", R(515, 184, 250, 50), 29, PAPER, True)
+    middle(s, "닉네임 변경" if g.nickname_change else "닉네임 설정", R(515, 184, 250, 50), 29, PAPER, True)
     middle(s, "랭킹에 표시할 이름을 입력해 주세요", R(355, 253, 570, 35), 18, QUIET)
     pygame.draw.rect(s, (13, 22, 33), NICKNAME_INPUT, border_radius=4)
     pygame.draw.rect(s, ACCENT, NICKNAME_INPUT, 2, border_radius=4)

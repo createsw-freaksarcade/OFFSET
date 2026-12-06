@@ -21,13 +21,13 @@ async function loadRanking() {
  const id=++rankingRequest, status=el('ranking-status');
  el('ranking-body').innerHTML=''; status.hidden=false; status.textContent='랭킹을 불러오는 중입니다.';
  const key='sb_publishable_MhsmDFU2pbx_toUSfVUmBA_EButB8q2';
- const params=new URLSearchParams({select:'score,accuracy,max_combo,offset_profiles(nickname)',song_id:`eq.${selected.id}`,chart_id:`eq.${selected.charts[chartIndex].id}`,order:'score.desc,accuracy.desc,played_at.asc',limit:'100'});
+ const params=new URLSearchParams({select:'score,accuracy,max_combo,modes,offset_profiles(nickname)',song_id:`eq.${selected.id}`,chart_id:`eq.${selected.charts[chartIndex].id}`,order:'score.desc,accuracy.desc,played_at.asc',limit:'100'});
  try {
   const response=await fetch(`https://noukuqrrnlafywugdesz.supabase.co/rest/v1/offset_scores?${params}`,{headers:{apikey:key,Authorization:`Bearer ${key}`}});
   if(!response.ok)throw Error('ranking');
   const rows=await response.json(); if(id!==rankingRequest)return;
   if(!rows.length){status.textContent='아직 등록된 기록이 없습니다.';return;}
-  el('ranking-body').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeText(r.offset_profiles?.nickname||'플레이어')}</td><td>${Number(r.score).toLocaleString()}</td><td>${Number(r.accuracy).toFixed(2)}%</td><td>${Number(r.max_combo).toLocaleString()}</td></tr>`).join('');
+  el('ranking-body').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeText(r.offset_profiles?.nickname||'플레이어')}${r.modes ? `<small class="play-modes">${escapeText(r.modes)}</small>` : ''}</td><td>${Number(r.score).toLocaleString()}</td><td>${Number(r.accuracy).toFixed(2)}%</td><td>${Number(r.max_combo).toLocaleString()}</td></tr>`).join('');
   status.hidden=true;
  } catch(error){if(id===rankingRequest)status.textContent='랭킹을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';}
 }

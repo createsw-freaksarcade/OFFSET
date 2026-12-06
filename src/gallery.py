@@ -100,7 +100,7 @@ def _jacket(path, w, h, backdrop=False):
             pass
     frame = pygame.Surface((w, h))
     frame.fill((44, 46, 50))
-    middle(frame, "OFFSET", R(0, 0, w, h), min(30, w // 5), QUIET)
+    middle(frame, "STEL NOTE", R(0, 0, w, h), min(30, w // 5), QUIET)
     return frame
 
 
@@ -140,7 +140,7 @@ def title(g, songs, hover):
     song = songs[g.title_song_index]
     s.fill(BG)
     s.blit(title_art(song[5]), (0, 0))
-    label(s, "O F F S E T   /", 48, 28, 250, 19, bold=True)
+    label(s, "S T E L   N O T E   /", 48, 28, 250, 19, bold=True)
     profile_summary(s, g.player_profile, 943, 25, 287)
     label(s, song[0], 48, 431, 880, 40, bold=True)
     label(s, song[1], 50, 495, 620, 18)
@@ -280,7 +280,7 @@ def gallery_controls(g):
 def songs(g, library):
     s = g.screen
     s.fill(BG)
-    label(s, "O F F S E T   /", 48, 30, 150, 18, bold=True)
+    label(s, "S T E L   N O T E   /", 48, 30, 150, 18, bold=True)
     captions = dict(FILTERS)
     labels = {"import": "곡 추가", "search": "검색",
               "settings": "설정", "updates": "업데이트", "help": "도움말",
@@ -389,7 +389,7 @@ def grade_art(path, grade):
 def result(s, fonts, state, title="", artist="", difficulty="", art_path=None, failed=False, experience=None):
     s.fill(BG)
     pygame.draw.rect(s, (20,33,47), (0,0,1280,75))
-    label(s, "O F F S E T   /   게임 결과", 48, 20, 500, 22, bold=True)
+    label(s, "S T E L   N O T E   /   게임 결과", 48, 20, 500, 22, bold=True)
     pygame.draw.line(s, RULE, (48,75),(1232,75))
     s.blit(jacket(art_path, 265, 265), (48,128))
     grade = "F" if failed else rank_for_accuracy(state.accuracy, state.total_value > 0)
@@ -438,7 +438,7 @@ def result(s, fonts, state, title="", artist="", difficulty="", art_path=None, f
 
 
 def nav(s, active):
-    label(s, "O F F S E T   /", 46, 19, 218, 19, bold=True)
+    label(s, "S T E L   N O T E   /", 46, 19, 218, 19, bold=True)
     for mode,name,rect in nav_controls():
         shortcut_label(s,mode,name,rect,ACCENT if mode == active else PAPER)
     pygame.draw.line(s,RULE,(44,69),(838 if active=="settings" else 1236,69))
@@ -518,7 +518,7 @@ def ranking_chart_controls(g):
 def leaderboard(g):
     s = g.screen
     s.fill(BG)
-    label(s, "OFFSET  /  곡별 랭킹", 38, 24, 800, 27, PAPER, True)
+    label(s, "STEL NOTE  /  곡별 랭킹", 38, 24, 800, 27, PAPER, True)
     middle(s, "닫기  ESC", RANK_CLOSE, 15, QUIET)
     profile = g.ranking_profile
     from .online_ranking import player_level

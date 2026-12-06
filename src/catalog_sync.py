@@ -75,7 +75,7 @@ def sync_catalog(song_root, stop_event):
     import requests
     from .online_ranking import URL, _authenticate, _lock, load_profile
     from .user_data import user_file
-    marker = user_file('catalog_sync_owner.json')
+    marker = user_file('stel_note_catalog_sync_owner.json')
     if not marker.is_file():
         return
     try:

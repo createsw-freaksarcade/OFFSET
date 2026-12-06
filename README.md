@@ -1,6 +1,6 @@
-# OFFSET
+# STEL NOTE
 
-Python과 Pygame으로 만든 4키 리듬게임입니다.
+Python과 Pygame으로 만든 스텔라이브 팬게임 4키 리듬게임입니다.
 
 현재 버전과 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에서 확인할 수 있습니다.
 

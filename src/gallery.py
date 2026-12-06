@@ -12,12 +12,12 @@ from .ui import ui_font, fitted, fitted_centered, rank_for_accuracy
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SETTING_INFO, SETTING_HINTS, draw_live_preview
 from .audio_info import audio_duration, format_duration
 
-BG = (16, 20, 24)
+BG = (13, 23, 36)
 PAPER = (245, 242, 234)
-QUIET = (174, 176, 176)
-ACCENT = (255, 161, 83)
-RULE = (62, 76, 81)
-SEA_GLASS = (151, 209, 196)
+QUIET = (174, 185, 198)
+ACCENT = (164, 204, 230)
+RULE = (69, 87, 108)
+SEA_GLASS = (164, 204, 230)
 R = pygame.Rect
 FILTERS = (("ALL", "전체"), ("FAVORITE", "즐겨찾기"), ("RECENT", "최근"),
            ("DIFFICULTY", "난이도"), ("RANK", "랭크"))
@@ -189,14 +189,18 @@ def _decode_tile(path):
 class GalleryTiles:
     """Decode nearby jackets off-thread; create SDL surfaces on the display thread."""
     def __init__(self):
-        self.pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="album-art")
+        self.pool = ThreadPoolExecutor(max_workers=3, thread_name_prefix="album-art")
         self.pending = {}
         self.ready = OrderedDict()
+        self.background = []
+
+    def warm(self, paths):
+        self.background = list(dict.fromkeys(path for path in paths if path))
 
     def prepare(self, paths):
         wanted = dict.fromkeys(paths)
         for path, future in list(self.pending.items()):
-            if path not in wanted and future.cancel():
+            if path not in wanted and not future.done() and future.cancel():
                 del self.pending[path]
         deadline = perf_counter() + .002
         for path, future in list(self.pending.items()):
@@ -208,7 +212,7 @@ class GalleryTiles:
                     tile = Surface.wrap(pygame.image.frombuffer(data, size, "RGB").convert().pixels, SCALE)
                 self.ready[path] = tile
                 del self.pending[path]
-                if len(self.ready) > 64:
+                if len(self.ready) > 384:
                     self.ready.popitem(last=False)
                 if perf_counter() >= deadline:
                     break
@@ -216,6 +220,10 @@ class GalleryTiles:
             if path in self.ready:
                 self.ready.move_to_end(path)
             elif path not in self.pending:
+                self.pending[path] = self.pool.submit(_decode_tile, path)
+        while self.background and len(self.pending) < 9:
+            path = self.background.pop(0)
+            if path not in self.ready and path not in self.pending:
                 self.pending[path] = self.pool.submit(_decode_tile, path)
 
     def close(self):
@@ -231,9 +239,14 @@ def gallery_controls(g):
     if g.gallery_empty: return
     for pos, _, rect in cells(g):
         yield ("song", pos), rect.clip(GRID)
-    for i, name in enumerate(("previous", "next", "favorite", "diff_prev", "diff_next", "play")):
-        yield (name, None), (R(49, 663, 55, 37), R(108, 663, 55, 37), R(507, 575, 45, 50),
-                             R(878, 584, 46, 49), R(1060, 584, 46, 49), R(1122, 577, 114, 65))[i]
+    for action, rect in (("previous", R(49,663,45,37)), ("next", R(97,663,45,37)),
+                         ("favorite", R(382,576,40,55)), ("diff_prev", R(565,581,32,58)),
+                         ("diff_next", R(1069,581,40,58)), ("play", R(1112,577,124,65))):
+        yield (action, None), rect
+    start = max(0, min(g.difficulty_index - 3, len(g.current_song[3]) - 4))
+    for index in range(start, min(start + 4, len(g.current_song[3]))):
+        yield ("difficulty", index), R(600+(index-start)*115,581,109,58)
+
 
 
 def songs(g, library):
@@ -251,6 +264,7 @@ def songs(g, library):
         first = floor(g.gallery_row)
         for row in (first + 2, first - 1, first + 3):
             paths.extend(library[idx][5] for _, idx, _ in row_slots(g, row))
+        paths.extend(library[idx][5] for row in range(first + 4, first + 9) for _, idx, _ in row_slots(g, row))
         g.gallery_tiles.prepare(paths)
         previous_clip = s.get_clip()
         s.set_clip(GRID)
@@ -270,31 +284,46 @@ def songs(g, library):
                 pygame.draw.polygon(s, PAPER, ((x-24,y),(x,y),(x,y+24)))
                 pygame.draw.circle(s, BG, (x-7,y+7), 3)
         s.set_clip(previous_clip)
+    if not g.gallery_empty:
+        pygame.draw.rect(s, (22,35,49), (0,553,1280,99))
     for (action, value), rect in gallery_controls(g):
-        if action in MENU_KEYS:
+        if action == "diff_next" and len(g.current_song[3]) > 4:
+            start = max(0, min(g.difficulty_index - 3, len(g.current_song[3]) - 4))
+            remaining = len(g.current_song[3]) - (start + 4)
+            if remaining:
+                middle(s,f"+{remaining}",rect,15,ACCENT,True)
+            else:
+                middle(s,"›",rect,22,QUIET)
+        elif action == "difficulty":
+            selected = value == g.difficulty_index
+            pygame.draw.rect(s, (76,108,149) if selected else (24,38,53), rect, border_radius=3)
+            pygame.draw.rect(s, SEA_GLASS if selected else RULE, rect, 1, border_radius=3)
+            middle(s,g.current_song[7][value],R(rect.x+3,rect.y+2,rect.w-6,24),13,PAPER,selected)
+            level = g.current_song[9][value]
+            middle(s,str(level) if level else "—",R(rect.x,rect.y+25,rect.w,30),22,PAPER,True)
+        elif action in MENU_KEYS:
             shortcut_label(s,action,labels[action],rect, SEA_GLASS if action == "import" else PAPER)
         elif action != "song":
             active = action == "filter" and value == g.song_filter
             if action == "play":
-                pygame.draw.rect(s, PAPER, rect)
+                pygame.draw.rect(s, (76,108,149), rect)
             middle(s, captions[value] if action == "filter" else labels[action], rect,
                    22 if action in ("play","previous","next","diff_prev","diff_next","favorite") else 15,
-                   BG if action == "play" else ACCENT if active or action == "favorite" else PAPER)
+                   PAPER if action == "play" else ACCENT if active or action == "favorite" else PAPER)
             if active:
                 pygame.draw.line(s, ACCENT, (rect.x+16, rect.bottom), (rect.right-16, rect.bottom), 2)
     if g.gallery_empty:
         caption = "즐겨찾기에 추가한 곡이 없습니다" if g.song_filter == "FAVORITE" else "최근 플레이한 곡이 없습니다"
         middle(s,caption,R(120,220,1040,200),26)
         return
-    pygame.draw.line(s, RULE, (48, 553), (1234, 553))
+    pygame.draw.line(s, RULE, (48,553), (1234,553))
     song = g.current_song
-    label(s, song[0], 48, 566, 450, 30, bold=True)
-    label(s, g.current_artist, 49, 612, 475, 17, QUIET)
-    label(s, "최고 기록", 570, 573, 140, 13, QUIET)
-    label(s, f"{g.record.score:,}   {rank_for_accuracy(g.record.accuracy, g.record.score > 0)}", 570, 600, 225, 23)
-    label(s, f"{g.record.accuracy:.2f}%", 571, 635, 190, 14, QUIET)
-    label(s, "난이도", 926, 563, 118, 13, QUIET)
-    middle(s, f"{g.difficulty_name}  {song[9][g.difficulty_index]}", R(923,584,138,49), 19, ACCENT, True)
+    label(s, song[0], 48, 568, 320, 28, bold=True)
+    label(s, g.current_artist, 49, 610, 320, 16, QUIET)
+    pygame.draw.line(s, RULE, (430,570),(430,638))
+    label(s, "RANK", 450, 570, 110, 13, QUIET)
+    rank = rank_for_accuracy(g.record.accuracy, g.record.score > 0)
+    label(s, rank, 449, 586, 92, 42, (240,201,113), True)
     count = len(g.visible_song_indices)
     pos = g.song_target_index % count
     label(s, f"{pos+1} / {count}곡", 175, 671, 100, 15, QUIET)
@@ -326,23 +355,48 @@ def grade_art(path, grade):
 
 def result(s, fonts, state, title="", artist="", difficulty="", art_path=None, failed=False):
     s.fill(BG)
-    label(s, "O F F S E T   /   게임 결과", 48, 28, 420, 18)
+    pygame.draw.rect(s, (20,33,47), (0,0,1280,75))
+    label(s, "O F F S E T   /   게임 결과", 48, 20, 500, 22, bold=True)
+    pygame.draw.line(s, RULE, (48,75),(1232,75))
+    s.blit(jacket(art_path, 265, 265), (48,128))
     grade = "F" if failed else rank_for_accuracy(state.accuracy, state.total_value > 0)
-    art = grade_art(art_path, grade)
-    s.blit(art, art.get_rect(center=(270,350)))
-    label(s, title, 522, 101, 684, 33, bold=True)
-    label(s, f"{artist}   /   {difficulty}", 524, 156, 670, 17, QUIET)
-    label(s, f"{state.score:06,d}", 515, 188, 669, 89)
-    label(s, f"정확도   {state.accuracy:.2f}%       최대 콤보   {state.best_combo:,}", 524, 326, 675, 22)
-    pygame.draw.line(s, RULE, (522, 387), (1218,387))
-    for i,(name,value) in enumerate(state.counts.items()):
-        x = 524 + i % 4 * 174
-        y = 410 + i // 4 * 82
-        label(s,name,x,y,168,14,QUIET)
-        label(s,f"{value:,}",x,y+21,168,24,ACCENT if i==0 else PAPER)
+    pygame.draw.rect(s,(25,40,55),(330,128,130,265),border_radius=3)
+    label(s,"RANK",346,149,100,15,QUIET)
+    middle(s,grade,R(330,183,130,160),86,(240,201,113),True)
+    label(s,title,488,126,382,29,bold=True)
+    label(s,artist,489,170,380,17,QUIET)
+    label(s,difficulty,489,199,360,15,SEA_GLASS)
+    pygame.draw.line(s,RULE,(488,234),(870,234))
+    label(s,"SCORE",488,253,200,15,QUIET)
+    label(s,f"{state.score:06,d}",484,279,330,56,bold=True)
+    label(s,"/ 100,000",735,324,135,16,QUIET)
+    pygame.draw.line(s,RULE,(488,361),(870,361))
+    label(s,"정확도",488,377,140,15,QUIET)
+    label(s,f"{state.accuracy:.2f}%",488,406,175,30,bold=True)
+    label(s,"최대 콤보",691,377,165,15,QUIET)
+    label(s,f"{state.best_combo:,}",691,406,175,30,bold=True)
+    pygame.draw.line(s,RULE,(888,128),(888,474))
+    colors = ((240,201,113),(230,190,111),(220,166,111),(151,209,196),(133,186,213),(183,163,202),(169,176,180))
+    for i, ((name, value), color) in enumerate(zip(state.counts.items(),colors)):
+        y = 132+i*48
+        label(s,name,914,y,205,17,color,True)
+        fitted_centered(s,f"{value:,}",ui_font(20,True),1183,y+12,90,PAPER)
+        pygame.draw.line(s,RULE,(914,y+37),(1228,y+37))
+    label(s,"판정 분포",48,510,150,15,QUIET)
+    total = sum(state.counts.values())
+    pygame.draw.rect(s,(45,53,55),(176,513,1050,12))
+    if total:
+        offset = 0
+        for value,color in zip(state.counts.values(),colors):
+            end = offset + value
+            left = round(1050 * offset / total)
+            right = round(1050 * end / total)
+            if right > left:
+                pygame.draw.rect(s,color,(176+left,513,right-left,12))
+            offset = end
     for rect, name in ((R(503,632,347,58),"곡 선택"),(R(853,632,365,58),"다시 하기")):
-        pygame.draw.line(s, RULE, rect.topleft, rect.topright)
-        middle(s,name,rect,20)
+        pygame.draw.rect(s,(76,108,149) if name == "다시 하기" else (35,51,67),rect,border_radius=3)
+        middle(s,name,rect,20,PAPER,True)
 
 
 

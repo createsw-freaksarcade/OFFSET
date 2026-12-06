@@ -90,6 +90,7 @@ class RhythmGame:
         self.gallery_row = 0.0
         self.gallery_scroll_time = time.perf_counter()
         self.gallery_tiles = gallery.GalleryTiles()
+        self.gallery_tiles.warm(song[5] for song in SONGS)
         self.score_header_cache = None
         self.combo_outline_cache: dict[int, pygame.Surface] = {}
         self.fps_label = None
@@ -526,6 +527,7 @@ class RhythmGame:
                 target %= len(self.visible_song_indices)
             if target != value:
                 self.select_song(value - target)
+        elif action == "difficulty": self.select_difficulty(value)
         elif action == "play": self.begin_play_preview()
         elif action == "filter": self.set_song_filter(value)
         elif action in ("previous", "next"):
@@ -537,6 +539,7 @@ class RhythmGame:
                 changed = [i for i,song in enumerate(refreshed) if i >= len(SONGS) or song != SONGS[i]]
                 if changed:
                     SONGS[:] = refreshed
+                    self.gallery_tiles.warm(song[5] for song in SONGS)
                     self.song_index = changed[-1]
                     self.set_song_filter("ALL")
                     self.select_song(0)

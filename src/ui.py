@@ -891,8 +891,8 @@ def draw_modes_preview(surface, fonts, settings, song, difficulty, selected, pre
         fitted(surface, binding_error, ui_font(11, True), 46, 591, 760, (226, 135, 135))
     else:
         text(surface, "모드 변경 시 일반 기록에 저장되지 않습니다", ui_font(12), 46, 591, MUTED)
-    draw_box(surface, pygame.Rect(42, 615, 794, 45), gallery.PAPER, 2)
-    centered(surface, "게임 시작", ui_font(22), 439, 637, BLACK)
+    draw_box(surface, pygame.Rect(42, 615, 794, 45), (76,108,149), 2)
+    centered(surface, "게임 시작", ui_font(22), 439, 637, gallery.PAPER)
     text(surface, "ENTER 시작   ·   ↑ ↓ 선택   ·   ← → 변경   ·   ESC 뒤로", ui_font(13), 43, 683, MUTED)
     draw_live_preview(surface, fonts, settings, preview_time)
 

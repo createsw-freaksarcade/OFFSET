@@ -34,4 +34,42 @@ async function loadRanking() {
 el('search').addEventListener('input',renderList);
 el('song-list').addEventListener('click',e=>{const row=e.target.closest('[data-id]');if(!row)return;selected=songs.find(s=>String(s.id)===row.dataset.id);chartIndex=0;renderList();renderDetail();});
 el('difficulties').addEventListener('click',e=>{const button=e.target.closest('[data-chart]');if(!button)return;chartIndex=Number(button.dataset.chart);renderDetail();});
-fetch('songs.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).then(data=>{songs=data.sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true,sensitivity:'base'}));if(!songs.length)throw Error('empty');selected=songs[0];renderList();renderDetail();}).catch(()=>{el('song-detail').textContent='곡 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';el('ranking-status').textContent='곡 목록을 확인할 수 없습니다.';});
+const catalogKey = 'sb_publishable_MhsmDFU2pbx_toUSfVUmBA_EButB8q2';
+let lastCatalog = '';
+async function refreshCatalog() {
+ try {
+  const url = 'https://noukuqrrnlafywugdesz.supabase.co/rest/v1/offset_catalog?id=eq.1&select=songs';
+  const response = await fetch(url, {headers: {apikey: catalogKey, Authorization: `Bearer ${catalogKey}`}, cache: 'no-store'});
+  if (!response.ok) throw Error('catalog');
+  const rows = await response.json();
+  if (!rows.length || !Array.isArray(rows[0].songs)) {
+   el('song-detail').textContent='곡 목록이 아직 동기화되지 않았습니다.';
+   el('ranking-status').textContent='관리자의 게임 실행을 기다리고 있습니다.';
+   return;
+  }
+  const data = rows[0].songs;
+  const signature = JSON.stringify(data);
+  if (signature === lastCatalog) return;
+  lastCatalog = signature;
+  const oldId = selected?.id;
+  const oldChart = selected?.charts[chartIndex]?.id;
+  songs = data.sort((a,b) => a.title.localeCompare(b.title,undefined,{numeric:true,sensitivity:'base'}));
+  selected = songs.find(s => String(s.id) === String(oldId)) || songs[0] || null;
+  if (!selected) {
+   rankingRequest++; chartIndex=0; el('song-count').textContent='전체 곡 0'; el('song-list').innerHTML='';
+   el('song-detail').textContent='등록된 곡이 없습니다.'; el('difficulties').innerHTML='';
+   el('difficulty-name').textContent=''; el('ranking-body').innerHTML='';
+   el('ranking-status').hidden=false; el('ranking-status').textContent='게임에서 곡을 추가하면 이곳에 표시됩니다.';
+   return;
+  }
+  chartIndex=Math.max(0, selected.charts.findIndex(c => c.id === oldChart));
+  renderList(); renderDetail();
+ } catch(error) {
+  if(!songs.length) {
+   el('song-detail').textContent='곡 목록을 불러오지 못했습니다.';
+   el('ranking-status').textContent='잠시 후 다시 시도합니다.';
+  }
+ }
+}
+refreshCatalog();
+setInterval(refreshCatalog, 10000);

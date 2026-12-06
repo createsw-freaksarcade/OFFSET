@@ -25,9 +25,12 @@ NICKNAME_INPUT = R(374, 313, 532, 62)
 NICKNAME_CANCEL = R(405, 462, 220, 60)
 NICKNAME_CONFIRM = R(655, 462, 220, 60)
 RANK_BUTTON = R(300, 661, 110, 39)
-RANK_CLOSE = R(1020, 125, 85, 35)
-RANK_PREV = R(773, 183, 48, 40)
-RANK_NEXT = R(1009, 183, 48, 40)
+RANK_CLOSE = R(1170, 20, 80, 38)
+RANK_SEARCH = R(38, 91, 330, 43)
+RANK_LIST = R(38, 164, 330, 474)
+RANK_TABLE = R(398, 381, 842, 250)
+RANK_PREV = R(398, 297, 35, 50)
+RANK_NEXT = R(1205, 297, 35, 50)
 SEEK = R(48, 530, 790, 20)
 TRANSPORT = [R(1010 + i * 63, 488, 58, 64) for i in range(3)]
 
@@ -471,23 +474,68 @@ def help_screen(s, fonts):
     label(s,"Esc   돌아가기",48,659,240,15,QUIET)
 
 
+@lru_cache(maxsize=512)
+def ranking_bpm(path):
+    from .difficulty import _highest_bpm
+    return _highest_bpm(path)
+
+
+def ranking_chart_controls(g):
+    count = len(g.ranking_song[3])
+    start = max(0, min(g.ranking_chart_index - 3, count - 4))
+    count_visible = min(4, count - start)
+    width = 752 // max(1, count_visible)
+    for index in range(start, start + count_visible):
+        yield index, R(438 + (index-start)*width, 297, width-5, 50)
+
+
 def leaderboard(g):
     s = g.screen
-    shade = pygame.Surface((1280, 720), pygame.SRCALPHA)
-    shade.fill((0, 0, 0, 195))
-    s.blit(shade, (0, 0))
-    panel = R(150, 100, 980, 540)
-    pygame.draw.rect(s, (17, 29, 43), panel)
-    pygame.draw.rect(s, RULE, panel, 1)
-    label(s, "온라인 랭킹", 185, 125, 300, 25, PAPER, True)
+    s.fill(BG)
+    label(s, "OFFSET  /  곡별 랭킹", 38, 24, 800, 27, PAPER, True)
     middle(s, "닫기  ESC", RANK_CLOSE, 15, QUIET)
-    label(s, g.current_song[0], 185, 177, 560, 23, PAPER, True)
-    middle(s, "‹", RANK_PREV, 27, PAPER)
-    middle(s, g.difficulty_name, R(825, 183, 180, 40), 17, ACCENT, True)
-    middle(s, "›", RANK_NEXT, 27, PAPER)
-    pygame.draw.line(s, RULE, (185, 235), (1095, 235))
-    for value, x, width in (("순위", 194, 80), ("닉네임", 275, 380), ("점수", 664, 150), ("정확도", 830, 120), ("콤보", 970, 120)):
-        label(s, value, x, 248, width, 15, QUIET)
+    pygame.draw.line(s, RULE, (38, 72), (1240, 72))
+    pygame.draw.rect(s, (14, 26, 39), R(26, 83, 354, 566))
+    pygame.draw.rect(s, RULE, R(26, 83, 354, 566), 1)
+    pygame.draw.rect(s, (72, 110, 140) if g.ranking_search_focus else RULE, RANK_SEARCH, 1)
+    query = g.ranking_query + g.ranking_composition
+    label(s, query or "곡명 또는 아티스트로 검색", 48, 103, 310, 15, PAPER if query else QUIET)
+    label(s, f"전체 곡 {len(g.ranking_filtered)}", 39, 144, 180, 13, QUIET)
+    visible = g.ranking_filtered[g.ranking_list_offset:g.ranking_list_offset+8]
+    if not visible:
+        middle(s, "검색 결과가 없습니다.", R(38, 180, 330, 100), 15, QUIET)
+    for position, index in enumerate(visible):
+        song = g.ranking_library[index]
+        rect = R(38, 167+position*58, 330, 54)
+        if index == g.ranking_song_index:
+            pygame.draw.rect(s, (36, 58, 78), rect)
+            pygame.draw.rect(s, ACCENT, (rect.x, rect.y, 3, rect.h))
+        s.blit(jacket(song[5], 48, 48), (rect.x+7, rect.y+3))
+        label(s, song[0], rect.x+65, rect.y+6, 255, 15, PAPER, True)
+        label(s, song[1], rect.x+65, rect.y+30, 255, 12, QUIET)
+    song = g.ranking_song
+    pygame.draw.rect(s, (18, 34, 51), R(398, 91, 842, 190))
+    pygame.draw.rect(s, RULE, R(398, 91, 842, 190), 1)
+    s.blit(jacket(song[5], 154, 154), (414, 109))
+    label(s, song[0], 588, 117, 625, 30, PAPER, True)
+    label(s, song[1], 590, 165, 600, 17, QUIET)
+    chart = song[3][g.ranking_chart_index]
+    bpm = ranking_bpm(chart)
+    audio = song[6][g.ranking_chart_index] or song[2]
+    label(s, f"4 KEY     BPM {round(bpm) if bpm else '—'}     길이 {format_duration(audio_duration(audio))}", 590, 217, 590, 14, QUIET)
+    for index, rect in ranking_chart_controls(g):
+        active = index == g.ranking_chart_index
+        pygame.draw.rect(s, (47, 55, 65) if active else (18, 30, 43), rect)
+        pygame.draw.rect(s, (213, 177, 112) if active else RULE, rect, 1)
+        level = song[9][index]
+        middle(s, f"{song[7][index]}  {level if level else ''}", R(rect.x, rect.y+1, rect.w, 26), 14, ACCENT if active else PAPER)
+        middle(s, song[8][index], R(rect.x+2, rect.y+27, rect.w-4, 20), 11, QUIET)
+    middle(s, "‹", RANK_PREV, 24, QUIET)
+    middle(s, "›", RANK_NEXT, 24, QUIET)
+    label(s, f"/   랭킹  ({song[7][g.ranking_chart_index]})", 398, 357, 700, 18, PAPER)
+    pygame.draw.rect(s, (26, 42, 59), R(398, 381, 842, 35))
+    for value, x, width in (("순위", 410, 60), ("닉네임", 485, 270), ("점수", 780, 135), ("정확도", 930, 130), ("최대 콤보", 1080, 150)):
+        label(s, value, x, 389, width, 13, QUIET)
     if g.ranking_future and g.ranking_future.done():
         try:
             g.ranking_rows = g.ranking_future.result()
@@ -497,22 +545,22 @@ def leaderboard(g):
             g.ranking_error = "랭킹을 불러오지 못했습니다. R을 눌러 다시 시도하세요."
         g.ranking_future = None
     if g.ranking_future:
-        middle(s, "랭킹을 불러오는 중입니다.", R(185, 310, 900, 80), 19, QUIET)
+        middle(s, "랭킹을 불러오는 중입니다.", R(398, 420, 842, 100), 17, QUIET)
     elif g.ranking_error:
-        middle(s, g.ranking_error, R(185, 310, 900, 80), 18, QUIET)
+        middle(s, g.ranking_error, R(398, 420, 842, 100), 16, QUIET)
     elif not g.ranking_rows:
-        middle(s, "아직 등록된 기록이 없습니다.", R(185, 310, 900, 80), 19, QUIET)
+        middle(s, "아직 등록된 기록이 없습니다.", R(398, 420, 842, 100), 17, QUIET)
     else:
-        for i, row in enumerate(g.ranking_rows[g.ranking_offset:g.ranking_offset+7], g.ranking_offset):
-            y = 284 + (i-g.ranking_offset)*40
-            pygame.draw.line(s, RULE, (185,y+34), (1095,y+34))
+        for i, row in enumerate(g.ranking_rows[g.ranking_offset:g.ranking_offset+5], g.ranking_offset):
+            y = 418 + (i-g.ranking_offset)*40
+            pygame.draw.line(s, RULE, (398, y+37), (1240, y+37))
             profile = row.get("offset_profiles") or {}
-            for value, x, width in ((str(i+1), 200, 68), (profile.get("nickname") or "플레이어", 275, 375),
-                                    (f"{int(row['score']):,}", 664, 150),
-                                    (f"{float(row['accuracy']):.2f}%", 830, 120),
-                                    (f"{int(row['max_combo']):,}", 970, 120)):
-                label(s, value, x, y+5, width, 17, PAPER)
-    middle(s, "↑ ↓ 스크롤     ← → 난이도     R 새로고침", R(250, 590, 780, 30), 14, QUIET)
+            for value, x, width in ((str(i+1), 415, 55), (profile.get("nickname") or "플레이어", 485, 270),
+                                    (f"{int(row['score']):,}", 780, 135),
+                                    (f"{float(row['accuracy']):.2f}%", 930, 130),
+                                    (f"{int(row['max_combo']):,}", 1080, 150)):
+                label(s, value, x, y+9, width, 15, PAPER)
+    label(s, "↑ ↓ 곡 선택     ← → 난이도     마우스 휠 스크롤     R 새로고침", 40, 670, 1150, 14, QUIET)
 
 
 def nickname_dialog(g):

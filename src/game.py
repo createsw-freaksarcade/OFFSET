@@ -145,6 +145,14 @@ class RhythmGame:
         self.nickname_future = None
         self.nickname_profile = None
         self.ranking_open = False
+        self.ranking_query = ""
+        self.ranking_composition = ""
+        self.ranking_search_focus = False
+        self.ranking_library = SONGS
+        self.ranking_filtered = []
+        self.ranking_list_offset = 0
+        self.ranking_song_index = 0
+        self.ranking_chart_index = 0
         self.ranking_rows = []
         self.ranking_error = ""
         self.ranking_offset = 0
@@ -257,7 +265,10 @@ class RhythmGame:
         if self.mode == "songs" and self.ranking_open:
             if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
                 point = self.screen_point(event.pos)
-                return next((rect for rect in (gallery.RANK_CLOSE, gallery.RANK_PREV, gallery.RANK_NEXT) if rect.collidepoint(point)), None)
+                controls = [gallery.RANK_CLOSE, gallery.RANK_SEARCH, gallery.RANK_PREV, gallery.RANK_NEXT]
+                controls += [rect for _, rect in gallery.ranking_chart_controls(self)]
+                controls += [pygame.Rect(38, 167+i*58, 330, 54) for i in range(min(8, len(self.ranking_filtered)-self.ranking_list_offset))]
+                return next((rect for rect in controls if rect.collidepoint(point)), None)
             return None
         if self.mode == "songs" and self.gallery_search is not None:
             return None
@@ -544,11 +555,54 @@ class RhythmGame:
         return next((pos for pos, idx in enumerate(self.visible_song_indices)
                      if query in " ".join(SONGS[idx][:2]).casefold()), None)
 
+    @property
+    def ranking_song(self):
+        return self.ranking_library[self.ranking_song_index]
+
+    def open_ranking(self):
+        self.ranking_library = SONGS
+        self.ranking_filtered = sorted(range(len(SONGS)), key=lambda i: SONGS[i][0].casefold())
+        self.ranking_song_index = self.song_index
+        self.ranking_chart_index = self.difficulty_index
+        self.ranking_query = ""
+        self.ranking_composition = ""
+        self.ranking_search_focus = False
+        position = self.ranking_filtered.index(self.ranking_song_index)
+        self.ranking_list_offset = max(0, min(position-3, max(0, len(self.ranking_filtered)-8)))
+        self.ranking_open = True
+        self.refresh_ranking()
+
+    def filter_ranking_songs(self):
+        query = self.ranking_query.strip().casefold()
+        self.ranking_filtered = sorted((i for i, song in enumerate(self.ranking_library)
+                                        if query in (song[0] + " " + song[1]).casefold()),
+                                       key=lambda i: self.ranking_library[i][0].casefold())
+        self.ranking_list_offset = 0
+        if self.ranking_filtered and self.ranking_song_index not in self.ranking_filtered:
+            self.choose_ranking_song(self.ranking_filtered[0])
+
+    def choose_ranking_song(self, index):
+        if index == self.ranking_song_index:
+            return
+        self.ranking_song_index = index
+        self.ranking_chart_index = 0
+        self.refresh_ranking()
+
+    def change_ranking_chart(self, index):
+        self.ranking_chart_index = max(0, min(len(self.ranking_song[3])-1, index))
+        self.refresh_ranking()
+
     def refresh_ranking(self):
         self.ranking_rows = []
         self.ranking_error = ""
         self.ranking_offset = 0
-        self.ranking_future = self.ranking_pool.submit(fetch_ranking, self.current_chart_path)
+        self.ranking_future = self.ranking_pool.submit(fetch_ranking, self.ranking_song[3][self.ranking_chart_index])
+
+    def close_ranking(self):
+        if self.ranking_search_focus:
+            pygame.key.stop_text_input()
+        self.ranking_search_focus = False
+        self.ranking_open = False
 
     def activate_gallery(self, action, value):
         if action == "song":
@@ -560,8 +614,7 @@ class RhythmGame:
         elif action == "difficulty": self.select_difficulty(value)
         elif action == "play": self.begin_play_preview()
         elif action == "leaderboard":
-            self.ranking_open = True
-            self.refresh_ranking()
+            self.open_ranking()
         elif action == "filter": self.set_song_filter(value)
         elif action in ("previous", "next"):
             self.scroll_songs(1 if action == "next" else -1)
@@ -1346,25 +1399,65 @@ class RhythmGame:
                     self.submit_nickname()
             return
         if self.mode == "songs" and self.ranking_open:
-            if event.type == pygame.KEYDOWN:
+            if event.type == pygame.TEXTEDITING and self.ranking_search_focus:
+                self.ranking_composition = event.text
+            elif event.type == pygame.TEXTINPUT and self.ranking_search_focus:
+                self.ranking_query = (self.ranking_query + event.text)[:80]
+                self.ranking_composition = ""
+                self.filter_ranking_songs()
+            elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
-                    self.ranking_open = False
+                    if self.ranking_search_focus:
+                        self.ranking_search_focus = False
+                        self.ranking_composition = ""
+                        pygame.key.stop_text_input()
+                    else:
+                        self.close_ranking()
+                elif self.ranking_search_focus:
+                    if event.key == pygame.K_BACKSPACE and not self.ranking_composition:
+                        self.ranking_query = self.ranking_query[:-1]
+                        self.filter_ranking_songs()
+                    elif event.key == pygame.K_RETURN and not self.ranking_composition:
+                        self.ranking_search_focus = False
+                        pygame.key.stop_text_input()
                 elif event.key == pygame.K_r:
                     self.refresh_ranking()
                 elif event.key in (pygame.K_LEFT, pygame.K_RIGHT):
-                    self.select_difficulty(self.difficulty_index + (1 if event.key == pygame.K_RIGHT else -1))
-                    self.refresh_ranking()
-                elif event.key in (pygame.K_UP, pygame.K_DOWN):
-                    self.ranking_offset = max(0, min(max(0, len(self.ranking_rows)-7), self.ranking_offset + (1 if event.key == pygame.K_DOWN else -1)))
+                    self.change_ranking_chart(self.ranking_chart_index + (1 if event.key == pygame.K_RIGHT else -1))
+                elif event.key in (pygame.K_UP, pygame.K_DOWN) and self.ranking_filtered:
+                    pos = self.ranking_filtered.index(self.ranking_song_index) if self.ranking_song_index in self.ranking_filtered else 0
+                    pos = max(0, min(len(self.ranking_filtered)-1, pos + (1 if event.key == pygame.K_DOWN else -1)))
+                    self.choose_ranking_song(self.ranking_filtered[pos])
+                    self.ranking_list_offset = max(0, min(pos, max(pos-7, self.ranking_list_offset)))
             elif event.type == pygame.MOUSEWHEEL:
-                self.ranking_offset = max(0, min(max(0, len(self.ranking_rows)-7), self.ranking_offset-event.y))
+                point = self.screen_point(pygame.mouse.get_pos())
+                if gallery.RANK_LIST.collidepoint(point):
+                    self.ranking_list_offset = max(0, min(max(0, len(self.ranking_filtered)-8), self.ranking_list_offset-event.y))
+                elif gallery.RANK_TABLE.collidepoint(point):
+                    self.ranking_offset = max(0, min(max(0, len(self.ranking_rows)-5), self.ranking_offset-event.y))
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 point = self.screen_point(event.pos)
                 if gallery.RANK_CLOSE.collidepoint(point):
-                    self.ranking_open = False
-                elif gallery.RANK_PREV.collidepoint(point) or gallery.RANK_NEXT.collidepoint(point):
-                    self.select_difficulty(self.difficulty_index + (1 if gallery.RANK_NEXT.collidepoint(point) else -1))
-                    self.refresh_ranking()
+                    self.close_ranking()
+                elif gallery.RANK_SEARCH.collidepoint(point):
+                    self.ranking_search_focus = True
+                    pygame.key.start_text_input()
+                else:
+                    if self.ranking_search_focus:
+                        self.ranking_search_focus = False
+                        self.ranking_composition = ""
+                        pygame.key.stop_text_input()
+                    if gallery.RANK_PREV.collidepoint(point) or gallery.RANK_NEXT.collidepoint(point):
+                        self.change_ranking_chart(self.ranking_chart_index + (1 if gallery.RANK_NEXT.collidepoint(point) else -1))
+                    else:
+                        for index, rect in gallery.ranking_chart_controls(self):
+                            if rect.collidepoint(point):
+                                self.change_ranking_chart(index)
+                                break
+                        for pos, index in enumerate(self.ranking_filtered[self.ranking_list_offset:self.ranking_list_offset+8]):
+                            if pygame.Rect(38, 167+pos*58, 330, 54).collidepoint(point):
+                                self.choose_ranking_song(index)
+                                break
             return
         if self.mode == "songs" and self.gallery_search is not None:
             if event.type == pygame.TEXTINPUT:
@@ -1567,8 +1660,7 @@ class RhythmGame:
             if self.gallery_empty and event.key not in (pygame.K_LSHIFT, pygame.K_RSHIFT, pygame.K_TAB):
                 return
             if event.key == pygame.K_r:
-                self.ranking_open = True
-                self.refresh_ranking()
+                self.open_ranking()
             elif event.key == pygame.K_RETURN: self.begin_play_preview()
             elif event.key == pygame.K_LSHIFT:
                 self.shift_song_filter(-1)

@@ -1,3 +1,3 @@
 """Single source of truth for the game's release version."""
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"

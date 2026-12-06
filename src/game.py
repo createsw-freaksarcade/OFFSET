@@ -5,6 +5,7 @@ import random
 import time
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field
+from concurrent.futures import ThreadPoolExecutor
 
 import pygame as native_pygame
 
@@ -18,7 +19,7 @@ from .gpu_renderer import GPUCanvas
 from .note import FallingNote, _target_sprite, draw_judgement_targets
 from .records import SongRecord, load_all_records, load_favorites, load_record, save_record, toggle_favorite
 from .settings import GameSettings, is_allowed_binding
-from .online_ranking import upload_score
+from .online_ranking import upload_score, fetch_ranking
 from .song_intro import INTRO_DURATION_MS, SongIntro
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_pause, draw_play_preview, draw_records, draw_resume_countdown, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, rank_for_accuracy
 from .update_log import load_update_log
@@ -137,6 +138,12 @@ class RhythmGame:
         self.transition_frame.fill(BLACK)
         self.transition_started = pygame.time.get_ticks()
         self.mode = "title"
+        self.ranking_open = False
+        self.ranking_rows = []
+        self.ranking_error = ""
+        self.ranking_offset = 0
+        self.ranking_future = None
+        self.ranking_pool = ThreadPoolExecutor(max_workers=2)
         self.menu_origin = "title"
         self.title_selection = 0
         self.play_preview_selection = 0
@@ -236,6 +243,11 @@ class RhythmGame:
         return gallery.title_rect(index)
 
     def button_rect(self, event: pygame.event.Event) -> pygame.Rect | None:
+        if self.mode == "songs" and self.ranking_open:
+            if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
+                point = self.screen_point(event.pos)
+                return next((rect for rect in (gallery.RANK_CLOSE, gallery.RANK_PREV, gallery.RANK_NEXT) if rect.collidepoint(point)), None)
+            return None
         if self.mode == "songs" and self.gallery_search is not None:
             return None
         if self.binding_lane is not None:
@@ -521,6 +533,12 @@ class RhythmGame:
         return next((pos for pos, idx in enumerate(self.visible_song_indices)
                      if query in " ".join(SONGS[idx][:2]).casefold()), None)
 
+    def refresh_ranking(self):
+        self.ranking_rows = []
+        self.ranking_error = ""
+        self.ranking_offset = 0
+        self.ranking_future = self.ranking_pool.submit(fetch_ranking, self.current_chart_path)
+
     def activate_gallery(self, action, value):
         if action == "song":
             target = self.song_target_index
@@ -530,6 +548,9 @@ class RhythmGame:
                 self.select_song(value - target)
         elif action == "difficulty": self.select_difficulty(value)
         elif action == "play": self.begin_play_preview()
+        elif action == "leaderboard":
+            self.ranking_open = True
+            self.refresh_ranking()
         elif action == "filter": self.set_song_filter(value)
         elif action in ("previous", "next"):
             self.scroll_songs(1 if action == "next" else -1)
@@ -1265,6 +1286,27 @@ class RhythmGame:
             return
         if event.type == pygame.VIDEORESIZE:
             return
+        if self.mode == "songs" and self.ranking_open:
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    self.ranking_open = False
+                elif event.key == pygame.K_r:
+                    self.refresh_ranking()
+                elif event.key in (pygame.K_LEFT, pygame.K_RIGHT):
+                    self.select_difficulty(self.difficulty_index + (1 if event.key == pygame.K_RIGHT else -1))
+                    self.refresh_ranking()
+                elif event.key in (pygame.K_UP, pygame.K_DOWN):
+                    self.ranking_offset = max(0, min(max(0, len(self.ranking_rows)-7), self.ranking_offset + (1 if event.key == pygame.K_DOWN else -1)))
+            elif event.type == pygame.MOUSEWHEEL:
+                self.ranking_offset = max(0, min(max(0, len(self.ranking_rows)-7), self.ranking_offset-event.y))
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                point = self.screen_point(event.pos)
+                if gallery.RANK_CLOSE.collidepoint(point):
+                    self.ranking_open = False
+                elif gallery.RANK_PREV.collidepoint(point) or gallery.RANK_NEXT.collidepoint(point):
+                    self.select_difficulty(self.difficulty_index + (1 if gallery.RANK_NEXT.collidepoint(point) else -1))
+                    self.refresh_ranking()
+            return
         if self.mode == "songs" and self.gallery_search is not None:
             if event.type == pygame.TEXTINPUT:
                 self.gallery_search = (self.gallery_search + event.text)[:80]
@@ -1465,7 +1507,10 @@ class RhythmGame:
         if self.mode == "songs":
             if self.gallery_empty and event.key not in (pygame.K_LSHIFT, pygame.K_RSHIFT, pygame.K_TAB):
                 return
-            if event.key == pygame.K_RETURN: self.begin_play_preview()
+            if event.key == pygame.K_r:
+                self.ranking_open = True
+                self.refresh_ranking()
+            elif event.key == pygame.K_RETURN: self.begin_play_preview()
             elif event.key == pygame.K_LSHIFT:
                 self.shift_song_filter(-1)
             elif event.key == pygame.K_RSHIFT:
@@ -1575,6 +1620,8 @@ class RhythmGame:
                 self.update_song_preview()
                 gallery.update_scroll(self)
                 gallery.songs(self, SONGS)
+                if self.ranking_open:
+                    gallery.leaderboard(self)
             elif self.mode == "settings":
                 if self.setting_category == 3:
                     if self.menu_origin == "songs": self.update_song_preview()
@@ -1645,6 +1692,7 @@ class RhythmGame:
             # A paced 240 Hz presentation is smoother than an uncapped loop:
             # it prevents uneven frame bursts while retaining low input latency.
             self.clock.tick(240 if self.mode in ("playing", "preroll", "countdown", "lead_in") else 120 if self.mode in ("title", "songs", "settings", "records", "updates", "help") else 60)
+        self.ranking_pool.shutdown(wait=False, cancel_futures=True)
         self.gallery_tiles.close()
         pygame.mouse.set_visible(True)
         self.video.close(); pygame.quit()

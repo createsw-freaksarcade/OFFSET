@@ -21,6 +21,10 @@ SEA_GLASS = (164, 204, 230)
 R = pygame.Rect
 FILTERS = (("ALL", "전체"), ("FAVORITE", "즐겨찾기"), ("RECENT", "최근"),
            ("DIFFICULTY", "난이도"), ("RANK", "랭크"))
+RANK_BUTTON = R(300, 661, 110, 39)
+RANK_CLOSE = R(1020, 125, 85, 35)
+RANK_PREV = R(773, 183, 48, 40)
+RANK_NEXT = R(1009, 183, 48, 40)
 SEEK = R(48, 530, 790, 20)
 TRANSPORT = [R(1010 + i * 63, 488, 58, 64) for i in range(3)]
 
@@ -237,6 +241,7 @@ def gallery_controls(g):
         if g.gallery_empty and name == "search": continue
         yield (name, None), R(717 + i * 105, 9, 100, 54)
     if g.gallery_empty: return
+    yield ("leaderboard", None), RANK_BUTTON
     for pos, _, rect in cells(g):
         yield ("song", pos), rect.clip(GRID)
     for action, rect in (("previous", R(49,663,45,37)), ("next", R(97,663,45,37)),
@@ -257,7 +262,7 @@ def songs(g, library):
     labels = {"import": "곡 추가", "search": "검색",
               "settings": "설정", "updates": "업데이트", "help": "도움말",
               "previous": "↑", "next": "↓", "favorite": "★" if g.song_key() in g.favorites else "☆",
-              "diff_prev": "‹", "diff_next": "›", "play": "시작  ›"}
+              "diff_prev": "‹", "diff_next": "›", "play": "시작  ›", "leaderboard": "랭킹  R"}
     if not g.gallery_empty:
         visible = list(cells(g))
         paths = [library[idx][5] for _, idx, _ in visible]
@@ -461,3 +466,47 @@ def help_screen(s, fonts):
             label(s,description,x+170,y,210,16,QUIET)
             pygame.draw.line(s,RULE,(x,y+39),(x+372,y+39))
     label(s,"Esc   돌아가기",48,659,240,15,QUIET)
+
+
+def leaderboard(g):
+    s = g.screen
+    shade = pygame.Surface((1280, 720), pygame.SRCALPHA)
+    shade.fill((0, 0, 0, 195))
+    s.blit(shade, (0, 0))
+    panel = R(150, 100, 980, 540)
+    pygame.draw.rect(s, (17, 29, 43), panel)
+    pygame.draw.rect(s, RULE, panel, 1)
+    label(s, "온라인 랭킹", 185, 125, 300, 25, PAPER, True)
+    middle(s, "닫기  ESC", RANK_CLOSE, 15, QUIET)
+    label(s, g.current_song[0], 185, 177, 560, 23, PAPER, True)
+    middle(s, "‹", RANK_PREV, 27, PAPER)
+    middle(s, g.difficulty_name, R(825, 183, 180, 40), 17, ACCENT, True)
+    middle(s, "›", RANK_NEXT, 27, PAPER)
+    pygame.draw.line(s, RULE, (185, 235), (1095, 235))
+    for value, x, width in (("순위", 194, 80), ("닉네임", 275, 380), ("점수", 664, 150), ("정확도", 830, 120), ("콤보", 970, 120)):
+        label(s, value, x, 248, width, 15, QUIET)
+    if g.ranking_future and g.ranking_future.done():
+        try:
+            g.ranking_rows = g.ranking_future.result()
+            g.ranking_error = ""
+        except Exception:
+            g.ranking_rows = []
+            g.ranking_error = "랭킹을 불러오지 못했습니다. R을 눌러 다시 시도하세요."
+        g.ranking_future = None
+    if g.ranking_future:
+        middle(s, "랭킹을 불러오는 중입니다.", R(185, 310, 900, 80), 19, QUIET)
+    elif g.ranking_error:
+        middle(s, g.ranking_error, R(185, 310, 900, 80), 18, QUIET)
+    elif not g.ranking_rows:
+        middle(s, "아직 등록된 기록이 없습니다.", R(185, 310, 900, 80), 19, QUIET)
+    else:
+        for i, row in enumerate(g.ranking_rows[g.ranking_offset:g.ranking_offset+7], g.ranking_offset):
+            y = 284 + (i-g.ranking_offset)*40
+            pygame.draw.line(s, RULE, (185,y+34), (1095,y+34))
+            profile = row.get("offset_profiles") or {}
+            for value, x, width in ((str(i+1), 200, 68), (profile.get("nickname") or "플레이어", 275, 375),
+                                    (f"{int(row['score']):,}", 664, 150),
+                                    (f"{float(row['accuracy']):.2f}%", 830, 120),
+                                    (f"{int(row['max_combo']):,}", 970, 120)):
+                label(s, value, x, y+5, width, 17, PAPER)
+    middle(s, "↑ ↓ 스크롤     ← → 난이도     R 새로고침", R(250, 590, 780, 30), 14, QUIET)

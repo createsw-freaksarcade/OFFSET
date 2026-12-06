@@ -89,3 +89,14 @@ def upload_score(chart: Path, score: int, accuracy: float, combo: int):
             except (requests.RequestException, ValueError, KeyError, OSError):
                 return
     threading.Thread(target=worker, daemon=True).start()
+
+
+def fetch_ranking(chart: Path):
+    """Return the top scores for the selected original chart."""
+    headers = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY}
+    params = {'song_id': 'eq.' + chart.parent.name, 'chart_id': 'eq.' + chart.name,
+              'select': 'score,accuracy,max_combo,offset_profiles(nickname)',
+              'order': 'score.desc,accuracy.desc,played_at.asc', 'limit': 100}
+    response = requests.get(URL + '/rest/v1/offset_scores', headers=headers, params=params, timeout=8)
+    response.raise_for_status()
+    return response.json()

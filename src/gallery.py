@@ -21,6 +21,9 @@ SEA_GLASS = (164, 204, 230)
 R = pygame.Rect
 FILTERS = (("ALL", "전체"), ("FAVORITE", "즐겨찾기"), ("RECENT", "최근"),
            ("DIFFICULTY", "난이도"), ("RANK", "랭크"))
+NICKNAME_INPUT = R(374, 313, 532, 62)
+NICKNAME_CANCEL = R(405, 462, 220, 60)
+NICKNAME_CONFIRM = R(655, 462, 220, 60)
 RANK_BUTTON = R(300, 661, 110, 39)
 RANK_CLOSE = R(1020, 125, 85, 35)
 RANK_PREV = R(773, 183, 48, 40)
@@ -510,3 +513,34 @@ def leaderboard(g):
                                     (f"{int(row['max_combo']):,}", 970, 120)):
                 label(s, value, x, y+5, width, 17, PAPER)
     middle(s, "↑ ↓ 스크롤     ← → 난이도     R 새로고침", R(250, 590, 780, 30), 14, QUIET)
+
+
+def nickname_dialog(g):
+    s = g.screen
+    shade = pygame.Surface((1280, 720), pygame.SRCALPHA)
+    shade.fill((0, 0, 0, 184))
+    s.blit(shade, (0, 0))
+    panel = R(323, 151, 634, 412)
+    pygame.draw.rect(s, (19, 28, 40), panel)
+    pygame.draw.rect(s, (137, 155, 174), panel, 1)
+    pygame.draw.line(s, RULE, (365, 209), (516, 209), 1)
+    pygame.draw.line(s, RULE, (764, 209), (915, 209), 1)
+    middle(s, "닉네임 설정", R(515, 184, 250, 50), 29, PAPER, True)
+    middle(s, "랭킹에 표시할 이름을 입력해 주세요", R(355, 253, 570, 35), 18, QUIET)
+    pygame.draw.rect(s, (13, 22, 33), NICKNAME_INPUT, border_radius=4)
+    pygame.draw.rect(s, ACCENT, NICKNAME_INPUT, 2, border_radius=4)
+    text = g.nickname_text + g.nickname_composition
+    if not text:
+        label(s, "닉네임 입력", 390, 329, 380, 20, QUIET)
+    else:
+        label(s, text + ("|" if pygame.time.get_ticks() // 500 % 2 == 0 and not g.nickname_composition else ""), 390, 329, 380, 22, PAPER)
+    label(s, f"{len(g.nickname_text)} / 20", 824, 333, 68, 16, QUIET)
+    status = "등록 중입니다..." if g.nickname_future else g.nickname_message
+    if status:
+        color = (235, 153, 145) if g.nickname_message and not g.nickname_future else ACCENT
+        middle(s, status, R(350, 388, 580, 50), 17, color)
+    pygame.draw.rect(s, (40, 50, 63), NICKNAME_CANCEL, border_radius=3)
+    pygame.draw.rect(s, (113, 130, 148), NICKNAME_CANCEL, 1, border_radius=3)
+    pygame.draw.rect(s, (160, 202, 220) if not g.nickname_future else (83, 108, 125), NICKNAME_CONFIRM, border_radius=3)
+    middle(s, "취소", NICKNAME_CANCEL, 19, PAPER)
+    middle(s, "확인", NICKNAME_CONFIRM, 19, (15, 25, 35), True)

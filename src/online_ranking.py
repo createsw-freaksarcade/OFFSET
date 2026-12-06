@@ -58,37 +58,6 @@ def register_nickname(name, profile):
     return True
 
 
-def choose_nickname():
-    profile = load_profile()
-    if profile.get('nickname') and profile.get('nickname_registered'):
-        return True
-    import tkinter as tk
-    from tkinter import messagebox, simpledialog
-    root = tk.Tk()
-    root.withdraw()
-    try:
-        initial = profile.get('nickname', '')
-        while True:
-            name = simpledialog.askstring('OFFSET 닉네임', '랭킹에 표시할 닉네임을 입력해 주세요. (1~20자)',
-                                          initialvalue=initial, parent=root)
-            if name is None:
-                return False
-            name = name.strip()
-            if not 1 <= len(name) <= 20:
-                messagebox.showerror('닉네임 확인', '닉네임은 1~20자로 입력해 주세요.', parent=root)
-                initial = name
-                continue
-            try:
-                if register_nickname(name, profile):
-                    return True
-                messagebox.showerror('닉네임 확인', '이미 사용 중인 닉네임입니다. 다른 이름을 입력해 주세요.', parent=root)
-            except (requests.RequestException, ValueError, KeyError, OSError):
-                messagebox.showerror('연결 오류', '닉네임을 등록하지 못했습니다. 인터넷 연결을 확인해 주세요.', parent=root)
-            initial = name
-    finally:
-        root.destroy()
-
-
 def upload_score(chart: Path, score: int, accuracy: float, combo: int):
     def worker():
         with _lock:

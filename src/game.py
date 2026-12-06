@@ -19,7 +19,7 @@ from .gpu_renderer import GPUCanvas
 from .note import FallingNote, _target_sprite, draw_judgement_targets
 from .records import SongRecord, load_all_records, load_favorites, load_record, save_record, toggle_favorite
 from .settings import GameSettings, is_allowed_binding
-from .online_ranking import upload_score, fetch_ranking, choose_nickname
+from .online_ranking import upload_score, fetch_ranking, load_profile, register_nickname
 from .song_intro import INTRO_DURATION_MS, SongIntro
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_pause, draw_play_preview, draw_records, draw_resume_countdown, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, rank_for_accuracy
 from .update_log import load_update_log
@@ -138,6 +138,12 @@ class RhythmGame:
         self.transition_frame.fill(BLACK)
         self.transition_started = pygame.time.get_ticks()
         self.mode = "title"
+        self.nickname_open = False
+        self.nickname_text = ""
+        self.nickname_composition = ""
+        self.nickname_message = ""
+        self.nickname_future = None
+        self.nickname_profile = None
         self.ranking_open = False
         self.ranking_rows = []
         self.ranking_error = ""
@@ -243,6 +249,11 @@ class RhythmGame:
         return gallery.title_rect(index)
 
     def button_rect(self, event: pygame.event.Event) -> pygame.Rect | None:
+        if self.mode == "title" and self.nickname_open:
+            if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
+                point = self.screen_point(event.pos)
+                return next((rect for rect in (gallery.NICKNAME_INPUT, gallery.NICKNAME_CANCEL, gallery.NICKNAME_CONFIRM) if rect.collidepoint(point)), None)
+            return None
         if self.mode == "songs" and self.ranking_open:
             if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
                 point = self.screen_point(event.pos)
@@ -662,8 +673,17 @@ class RhythmGame:
         self.play_title_song()
 
     def activate_title_selection(self) -> None:
-        if self.title_selection == 0 and not choose_nickname():
-            return
+        if self.title_selection == 0:
+            profile = load_profile()
+            if not (profile.get("nickname") and profile.get("nickname_registered")):
+                self.nickname_profile = profile
+                self.nickname_text = profile.get("nickname", "")[:20]
+                self.nickname_composition = ""
+                self.nickname_message = ""
+                self.nickname_future = None
+                self.nickname_open = True
+                pygame.key.start_text_input()
+                return
         self.music.stop()
         self.title_preview_started = -1
         self.title_paused = False
@@ -1281,12 +1301,49 @@ class RhythmGame:
             self.clear_result = None
             self.mode = "result"
 
+    def submit_nickname(self):
+        if self.nickname_future or self.nickname_composition:
+            return
+        nickname = self.nickname_text.strip()
+        if not 1 <= len(nickname) <= 20:
+            self.nickname_message = "닉네임을 1~20자로 입력해 주세요."
+            return
+        self.nickname_message = ""
+        self.nickname_future = self.ranking_pool.submit(register_nickname, nickname, self.nickname_profile)
+
+    def close_nickname(self):
+        self.nickname_open = False
+        self.nickname_composition = ""
+        pygame.key.stop_text_input()
+
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.QUIT:
             self.settings.save()
             self.running = False
             return
         if event.type == pygame.VIDEORESIZE:
+            return
+        if self.mode == "title" and self.nickname_open:
+            if event.type == pygame.TEXTEDITING and not self.nickname_future:
+                self.nickname_composition = event.text
+            elif event.type == pygame.TEXTINPUT and not self.nickname_future:
+                self.nickname_text = (self.nickname_text + event.text)[:20]
+                self.nickname_composition = ""
+                self.nickname_message = ""
+            elif event.type == pygame.KEYDOWN and not self.nickname_future:
+                if event.key == pygame.K_ESCAPE:
+                    self.close_nickname()
+                elif event.key == pygame.K_BACKSPACE and not self.nickname_composition:
+                    self.nickname_text = self.nickname_text[:-1]
+                    self.nickname_message = ""
+                elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                    self.submit_nickname()
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and not self.nickname_future:
+                point = self.screen_point(event.pos)
+                if gallery.NICKNAME_CANCEL.collidepoint(point):
+                    self.close_nickname()
+                elif gallery.NICKNAME_CONFIRM.collidepoint(point):
+                    self.submit_nickname()
             return
         if self.mode == "songs" and self.ranking_open:
             if event.type == pygame.KEYDOWN:
@@ -1618,6 +1675,20 @@ class RhythmGame:
                     self.title_hovered = None
                     self.hover_strength = 0.0
                 gallery.title(self, SONGS, hovered_title)
+                if self.nickname_open:
+                    if self.nickname_future and self.nickname_future.done():
+                        try:
+                            registered = self.nickname_future.result()
+                            self.nickname_message = "" if registered else "이미 사용 중인 닉네임입니다."
+                        except Exception:
+                            registered = False
+                            self.nickname_message = "등록하지 못했습니다. 인터넷 연결을 확인해 주세요."
+                        self.nickname_future = None
+                        if registered:
+                            self.close_nickname()
+                            self.activate_title_selection()
+                    if self.nickname_open:
+                        gallery.nickname_dialog(self)
             elif self.mode == "songs":
                 self.update_song_preview()
                 gallery.update_scroll(self)

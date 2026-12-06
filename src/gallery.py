@@ -21,6 +21,17 @@ SEA_GLASS = (164, 204, 230)
 R = pygame.Rect
 FILTERS = (("ALL", "전체"), ("FAVORITE", "즐겨찾기"), ("RECENT", "최근"),
            ("DIFFICULTY", "난이도"), ("RANK", "랭크"))
+NICKNAME_INPUT = R(374, 313, 532, 62)
+NICKNAME_CANCEL = R(405, 462, 220, 60)
+NICKNAME_CONFIRM = R(655, 462, 220, 60)
+RANK_BUTTON = R(286, 661, 126, 39)
+RANK_CLOSE = R(1170, 20, 80, 38)
+RANK_RENAME = R(985, 20, 170, 38)
+RANK_SEARCH = R(38, 91, 330, 43)
+RANK_LIST = R(38, 164, 330, 474)
+RANK_TABLE = R(398, 381, 842, 250)
+RANK_PREV = R(398, 297, 35, 50)
+RANK_NEXT = R(1205, 297, 35, 50)
 SEEK = R(48, 530, 790, 20)
 TRANSPORT = [R(1010 + i * 63, 488, 58, 64) for i in range(3)]
 
@@ -110,13 +121,15 @@ def title_art(path):
 
 
 def profile_summary(surface, profile, x, y, width):
-    from .local_progress import player_level
+    from .online_ranking import player_level
     experience = max(0, int(profile.get("experience", 0)))
     level = player_level(experience)
+    tickets = max(0, int(profile.get("nickname_tickets", 0)))
     panel = R(x, y, width, 43)
     pygame.draw.rect(surface, (20, 35, 49), panel, border_radius=3)
     pygame.draw.rect(surface, RULE, panel, 1, border_radius=3)
     label(surface, f"Lv.{level}", x+10, y+5, 65, 16, PAPER, True)
+    label(surface, f"변경권 {tickets}장", x+80, y+6, 94, 13, ACCENT)
     label(surface, f"{experience % 1000:,} / 1,000 XP", x+width-105, y+7, 95, 11, QUIET)
     pygame.draw.rect(surface, (54, 71, 86), (x+10, y+30, width-20, 4))
     pygame.draw.rect(surface, ACCENT, (x+10, y+30, round((width-20)*(experience % 1000)/1000), 4))
@@ -251,6 +264,7 @@ def gallery_controls(g):
         if g.gallery_empty and name == "search": continue
         yield (name, None), R(717 + i * 105, 9, 100, 54)
     if g.gallery_empty: return
+    yield ("leaderboard", None), RANK_BUTTON
     for pos, _, rect in cells(g):
         yield ("song", pos), rect.clip(GRID)
     for action, rect in (("previous", R(49,663,45,37)), ("next", R(97,663,45,37)),
@@ -271,7 +285,7 @@ def songs(g, library):
     labels = {"import": "곡 추가", "search": "검색",
               "settings": "설정", "updates": "업데이트", "help": "도움말",
               "previous": "↑", "next": "↓", "favorite": "★" if g.song_key() in g.favorites else "☆",
-              "diff_prev": "‹", "diff_next": "›", "play": "시작  ›"}
+              "diff_prev": "‹", "diff_next": "›", "play": "시작  ›", "leaderboard": "랭킹  R"}
     if not g.gallery_empty:
         visible = list(cells(g))
         paths = [library[idx][5] for _, idx, _ in visible]
@@ -315,6 +329,10 @@ def songs(g, library):
             middle(s,g.current_song[7][value],R(rect.x+3,rect.y+2,rect.w-6,24),13,PAPER,selected)
             level = g.current_song[9][value]
             middle(s,str(level) if level else "—",R(rect.x,rect.y+25,rect.w,30),22,PAPER,True)
+        elif action == "leaderboard":
+            pygame.draw.rect(s, (38, 60, 81), rect, border_radius=3)
+            pygame.draw.rect(s, ACCENT, rect, 1, border_radius=3)
+            middle(s, labels[action], rect, 16, PAPER, True)
         elif action in MENU_KEYS:
             shortcut_label(s,action,labels[action],rect, SEA_GLASS if action == "import" else PAPER)
         elif action != "song":
@@ -480,3 +498,131 @@ def help_screen(s, fonts):
             label(s,description,x+170,y,210,16,QUIET)
             pygame.draw.line(s,RULE,(x,y+39),(x+372,y+39))
     label(s,"Esc   돌아가기",48,659,240,15,QUIET)
+
+
+@lru_cache(maxsize=512)
+def ranking_bpm(path):
+    from .difficulty import _highest_bpm
+    return _highest_bpm(path)
+
+
+def ranking_chart_controls(g):
+    count = len(g.ranking_song[3])
+    start = max(0, min(g.ranking_chart_index - 3, count - 4))
+    count_visible = min(4, count - start)
+    width = 752 // max(1, count_visible)
+    for index in range(start, start + count_visible):
+        yield index, R(438 + (index-start)*width, 297, width-5, 50)
+
+
+def leaderboard(g):
+    s = g.screen
+    s.fill(BG)
+    label(s, "OFFSET  /  곡별 랭킹", 38, 24, 800, 27, PAPER, True)
+    middle(s, "닫기  ESC", RANK_CLOSE, 15, QUIET)
+    profile = g.ranking_profile
+    from .online_ranking import player_level
+    level = player_level(profile.get('experience', 0))
+    label(s, f"{profile.get('nickname', '플레이어')}  ·  Lv.{level}", 650, 27, 315, 15, QUIET)
+    middle(s, f"이름 변경  {profile.get('nickname_tickets', 0)}장", RANK_RENAME, 13, ACCENT)
+    pygame.draw.line(s, RULE, (38, 72), (1240, 72))
+    pygame.draw.rect(s, (14, 26, 39), R(26, 83, 354, 566))
+    pygame.draw.rect(s, RULE, R(26, 83, 354, 566), 1)
+    pygame.draw.rect(s, (72, 110, 140) if g.ranking_search_focus else RULE, RANK_SEARCH, 1)
+    query = g.ranking_query + g.ranking_composition
+    label(s, query or "곡명 또는 아티스트로 검색", 48, 103, 310, 15, PAPER if query else QUIET)
+    label(s, f"전체 곡 {len(g.ranking_filtered)}", 39, 144, 180, 13, QUIET)
+    visible = g.ranking_filtered[g.ranking_list_offset:g.ranking_list_offset+8]
+    if not visible:
+        middle(s, "검색 결과가 없습니다.", R(38, 180, 330, 100), 15, QUIET)
+    for position, index in enumerate(visible):
+        song = g.ranking_library[index]
+        rect = R(38, 167+position*58, 330, 54)
+        if index == g.ranking_song_index:
+            pygame.draw.rect(s, (36, 58, 78), rect)
+            pygame.draw.rect(s, ACCENT, (rect.x, rect.y, 3, rect.h))
+        s.blit(jacket(song[5], 48, 48), (rect.x+7, rect.y+3))
+        label(s, song[0], rect.x+65, rect.y+6, 255, 15, PAPER, True)
+        label(s, song[1], rect.x+65, rect.y+30, 255, 12, QUIET)
+    song = g.ranking_song
+    pygame.draw.rect(s, (18, 34, 51), R(398, 91, 842, 190))
+    pygame.draw.rect(s, RULE, R(398, 91, 842, 190), 1)
+    s.blit(jacket(song[5], 154, 154), (414, 109))
+    label(s, song[0], 588, 117, 625, 30, PAPER, True)
+    label(s, song[1], 590, 165, 600, 17, QUIET)
+    chart = song[3][g.ranking_chart_index]
+    bpm = ranking_bpm(chart)
+    audio = song[6][g.ranking_chart_index] or song[2]
+    label(s, f"4 KEY     BPM {round(bpm) if bpm else '—'}     길이 {format_duration(audio_duration(audio))}", 590, 217, 590, 14, QUIET)
+    for index, rect in ranking_chart_controls(g):
+        active = index == g.ranking_chart_index
+        pygame.draw.rect(s, (47, 55, 65) if active else (18, 30, 43), rect)
+        pygame.draw.rect(s, (213, 177, 112) if active else RULE, rect, 1)
+        level = song[9][index]
+        middle(s, f"{song[7][index]}  {level if level else ''}", R(rect.x, rect.y+1, rect.w, 26), 14, ACCENT if active else PAPER)
+        middle(s, song[8][index], R(rect.x+2, rect.y+27, rect.w-4, 20), 11, QUIET)
+    middle(s, "‹", RANK_PREV, 24, QUIET)
+    middle(s, "›", RANK_NEXT, 24, QUIET)
+    label(s, f"/   랭킹  ({song[7][g.ranking_chart_index]})", 398, 357, 700, 18, PAPER)
+    pygame.draw.rect(s, (26, 42, 59), R(398, 381, 842, 35))
+    for value, x, width in (("순위", 410, 60), ("닉네임", 485, 270), ("점수", 780, 135), ("정확도", 930, 130), ("최대 콤보", 1080, 150)):
+        label(s, value, x, 389, width, 13, QUIET)
+    if g.ranking_future and g.ranking_future.done():
+        try:
+            g.ranking_rows = g.ranking_future.result()
+            g.ranking_error = ""
+        except Exception:
+            g.ranking_rows = []
+            g.ranking_error = "랭킹을 불러오지 못했습니다. R을 눌러 다시 시도하세요."
+        g.ranking_future = None
+    if g.ranking_future:
+        middle(s, "랭킹을 불러오는 중입니다.", R(398, 420, 842, 100), 17, QUIET)
+    elif g.ranking_error:
+        middle(s, g.ranking_error, R(398, 420, 842, 100), 16, QUIET)
+    elif not g.ranking_rows:
+        middle(s, "아직 등록된 기록이 없습니다.", R(398, 420, 842, 100), 17, QUIET)
+    else:
+        for i, row in enumerate(g.ranking_rows[g.ranking_offset:g.ranking_offset+5], g.ranking_offset):
+            y = 418 + (i-g.ranking_offset)*40
+            pygame.draw.line(s, RULE, (398, y+37), (1240, y+37))
+            profile = row.get("offset_profiles") or {}
+            mode_text = row.get("modes") or ""
+            if mode_text:
+                label(s, mode_text, 485, y+24, 270, 10, QUIET)
+            for value, x, width in ((str(i+1), 415, 55), (profile.get("nickname") or "플레이어", 485, 270),
+                                    (f"{int(row['score']):,}", 780, 135),
+                                    (f"{float(row['accuracy']):.2f}%", 930, 130),
+                                    (f"{int(row['max_combo']):,}", 1080, 150)):
+                label(s, value, x, y+9, width, 15, PAPER)
+    label(s, g.ranking_notice or "↑ ↓ 곡 선택     ← → 난이도     마우스 휠 스크롤     R 새로고침", 40, 670, 1150, 14, ACCENT if g.ranking_notice else QUIET)
+
+
+def nickname_dialog(g):
+    s = g.screen
+    shade = pygame.Surface((1280, 720), pygame.SRCALPHA)
+    shade.fill((0, 0, 0, 184))
+    s.blit(shade, (0, 0))
+    panel = R(323, 151, 634, 412)
+    pygame.draw.rect(s, (19, 28, 40), panel)
+    pygame.draw.rect(s, (137, 155, 174), panel, 1)
+    pygame.draw.line(s, RULE, (365, 209), (516, 209), 1)
+    pygame.draw.line(s, RULE, (764, 209), (915, 209), 1)
+    middle(s, "닉네임 변경" if g.nickname_change else "닉네임 설정", R(515, 184, 250, 50), 29, PAPER, True)
+    middle(s, "랭킹에 표시할 이름을 입력해 주세요", R(355, 253, 570, 35), 18, QUIET)
+    pygame.draw.rect(s, (13, 22, 33), NICKNAME_INPUT, border_radius=4)
+    pygame.draw.rect(s, ACCENT, NICKNAME_INPUT, 2, border_radius=4)
+    text = g.nickname_text + g.nickname_composition
+    if not text:
+        label(s, "닉네임 입력", 390, 329, 380, 20, QUIET)
+    else:
+        label(s, text + ("|" if pygame.time.get_ticks() // 500 % 2 == 0 and not g.nickname_composition else ""), 390, 329, 380, 22, PAPER)
+    label(s, f"{len(g.nickname_text)} / 20", 824, 333, 68, 16, QUIET)
+    status = "등록 중입니다..." if g.nickname_future else g.nickname_message
+    if status:
+        color = (235, 153, 145) if g.nickname_message and not g.nickname_future else ACCENT
+        middle(s, status, R(350, 388, 580, 50), 17, color)
+    pygame.draw.rect(s, (40, 50, 63), NICKNAME_CANCEL, border_radius=3)
+    pygame.draw.rect(s, (113, 130, 148), NICKNAME_CANCEL, 1, border_radius=3)
+    pygame.draw.rect(s, (160, 202, 220) if not g.nickname_future else (83, 108, 125), NICKNAME_CONFIRM, border_radius=3)
+    middle(s, "취소", NICKNAME_CANCEL, 19, PAPER)
+    middle(s, "확인", NICKNAME_CONFIRM, 19, (15, 25, 35), True)

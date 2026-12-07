@@ -7,6 +7,7 @@ from pathlib import Path
 
 import requests
 from .user_data import user_file
+from .runtime import is_release
 
 URL = 'https://noukuqrrnlafywugdesz.supabase.co'
 KEY = 'sb_publishable_MhsmDFU2pbx_toUSfVUmBA_EButB8q2'
@@ -89,6 +90,19 @@ def award_experience(chart_level, modes):
 
 
 def register_nickname(name, profile, change=False):
+    if not is_release():
+        with _lock:
+            current = load_profile()
+            if change:
+                if int(current.get('nickname_tickets', 0)) < 1:
+                    raise ValueError('변경권이 없습니다.')
+                if name.strip().casefold() == current.get('nickname', '').strip().casefold():
+                    raise ValueError('현재 닉네임과 같습니다.')
+                current['nickname_tickets'] -= 1
+            current['nickname'] = name
+            current['nickname_registered'] = True
+            save_profile(current)
+            return True
     with _lock:
         current = load_profile()
         current.update({key: profile[key] for key in ('refresh_token', 'user_id') if key in profile and key not in current})
@@ -113,6 +127,8 @@ def register_nickname(name, profile, change=False):
 
 
 def upload_score(chart: Path, score: int, accuracy: float, combo: int, modes: str = ""):
+    if not is_release():
+        return
     def worker():
         with _lock:
             try:

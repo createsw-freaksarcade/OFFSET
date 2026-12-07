@@ -4,8 +4,9 @@ import shutil
 from pathlib import Path
 
 from .config import ROOT
+from .runtime import is_release
 
-USER_DATA = Path(os.environ.get("APPDATA") or Path.home() / ".config") / "OFFSET"
+USER_DATA = Path(os.environ.get("APPDATA") or Path.home() / ".config") / ("OFFSET" if is_release() else "STEL-NOTE-Test")
 
 
 def user_file(name: str) -> Path:

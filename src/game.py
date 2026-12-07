@@ -22,6 +22,7 @@ from .records import SongRecord, load_all_records, load_favorites, load_record, 
 from .settings import GameSettings, is_allowed_binding
 from .online_ranking import upload_score, fetch_ranking, load_profile, register_nickname, award_experience
 from .catalog_sync import sync_catalog
+from .runtime import is_release
 from .song_intro import INTRO_DURATION_MS, SongIntro
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_pause, draw_play_preview, draw_records, draw_resume_countdown, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, rank_for_accuracy
 from .update_log import load_update_log
@@ -142,7 +143,6 @@ class RhythmGame:
         self.transition_frame.fill(BLACK)
         self.transition_started = pygame.time.get_ticks()
         self.mode = "title"
-        self.creator = None
         self.nickname_open = False
         self.nickname_change = False
         self.experience_result = None
@@ -268,11 +268,6 @@ class RhythmGame:
         return gallery.title_rect(index)
 
     def button_rect(self, event: pygame.event.Event) -> pygame.Rect | None:
-        if self.mode == "creator" and self.creator:
-            if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
-                point = self.screen_point(event.pos)
-                return next((rect for rect in self.creator.button_rects if rect.collidepoint(point)), None)
-            return None
         if self.nickname_open:
             if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
                 point = self.screen_point(event.pos)
@@ -379,7 +374,7 @@ class RhythmGame:
 
     @property
     def current_song(self):
-        return SONGS[self.song_index] if SONGS else ("곡 없음", "곡 추가에서 채보를 선택해 주세요", None, (None,), None, None, (None,), ("",), ("",), (0,), (1.0,), ("",))
+        return SONGS[self.song_index] if SONGS else ("곡 없음", "등록된 곡이 없습니다", None, (None,), None, None, (None,), ("",), ("",), (0,), (1.0,), ("",))
 
     @property
     def current_artist(self):
@@ -643,23 +638,6 @@ class RhythmGame:
         elif action == "filter": self.set_song_filter(value)
         elif action in ("previous", "next"):
             self.scroll_songs(1 if action == "next" else -1)
-        elif action == "creator":
-            from .chart_creator import ChartCreator
-            self.music.stop()
-            self.preview_started = -1
-            self.creator = ChartCreator(self)
-            self.mode = "creator"
-        elif action == "import":
-            from scripts.song_importer import choose_for_game
-            if choose_for_game(SONG_ROOT):
-                refreshed = load_song_catalog()
-                changed = [i for i,song in enumerate(refreshed) if i >= len(SONGS) or song != SONGS[i]]
-                if changed:
-                    SONGS[:] = refreshed
-                    self.gallery_tiles.warm(song[5] for song in SONGS)
-                    self.song_index = changed[-1]
-                    self.set_song_filter("ALL")
-                    self.select_song(0)
         elif action == "favorite":
             self.favorites = toggle_favorite(self.song_key())
             if self.song_filter == "FAVORITE": self.set_song_filter("FAVORITE")
@@ -763,7 +741,7 @@ class RhythmGame:
         self.play_title_song()
 
     def activate_title_selection(self) -> None:
-        if self.title_selection == 0:
+        if self.title_selection == 0 and is_release():
             profile = load_profile()
             if not (profile.get("nickname") and profile.get("nickname_registered")):
                 self.nickname_change = False
@@ -1417,9 +1395,6 @@ class RhythmGame:
             return
         if event.type == pygame.VIDEORESIZE:
             return
-        if self.mode == "creator" and self.creator:
-            self.creator.event(event)
-            return
         if self.nickname_open:
             if event.type == pygame.TEXTEDITING and not self.nickname_future:
                 self.nickname_composition = event.text
@@ -1869,18 +1844,6 @@ class RhythmGame:
                                 self.refresh_ranking()
                         if self.nickname_open:
                             gallery.nickname_dialog(self)
-            elif self.mode == "creator":
-                self.creator.draw(self.screen)
-                if self.creator.finished:
-                    refreshed = load_song_catalog()
-                    changed = [i for i, song in enumerate(refreshed) if i >= len(SONGS) or song != SONGS[i]]
-                    if changed:
-                        SONGS[:] = refreshed
-                        self.gallery_tiles.warm(song[5] for song in SONGS)
-                        self.song_index = changed[-1]
-                        self.set_song_filter("ALL")
-                        self.select_song(0)
-                    self.creator.close()
             elif self.mode == "settings":
                 if self.setting_category == 3:
                     if self.menu_origin == "songs": self.update_song_preview()

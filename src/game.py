@@ -19,7 +19,7 @@ from .gpu_renderer import GPUCanvas
 from .note import FallingNote, _target_sprite, draw_judgement_targets
 from .records import SongRecord, load_all_records, load_favorites, load_record, save_record, toggle_favorite
 from .settings import GameSettings, is_allowed_binding
-from .local_ranking import save_local_score, fetch_ranking, load_profile, register_nickname, award_experience
+from .local_ranking import save_local_score, fetch_ranking, load_profile, register_nickname, award_play
 from .song_intro import INTRO_DURATION_MS, SongIntro
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SmoothFont, draw_pause, draw_play_preview, draw_records, draw_resume_countdown, draw_updates, fitted_centered, fitted, text, editorial_font, rendered_text, rank_for_accuracy
 from .update_log import load_update_log
@@ -139,6 +139,9 @@ class RhythmGame:
         self.transition_frame.fill(BLACK)
         self.transition_started = pygame.time.get_ticks()
         self.mode = "title"
+        self.profile_open = False
+        self.profile_offset = 0
+        self.profile_records = []
         self.nickname_open = False
         self.nickname_change = False
         self.experience_result = None
@@ -267,6 +270,11 @@ class RhythmGame:
                 point = self.screen_point(event.pos)
                 return next((rect for rect in (gallery.NICKNAME_INPUT, gallery.NICKNAME_CANCEL, gallery.NICKNAME_CONFIRM) if rect.collidepoint(point)), None)
             return None
+        if self.profile_open:
+            if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
+                point = self.screen_point(event.pos)
+                return next((r for r in (gallery.PROFILE_CLOSE, gallery.PROFILE_RENAME) if r.collidepoint(point)), None)
+            return None
         if self.mode == "songs" and self.ranking_open:
             if event.type in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEMOTION):
                 point = self.screen_point(event.pos)
@@ -297,7 +305,7 @@ class RhythmGame:
                 rect = self.title_button_rect(index)
                 if rect.collidepoint(x, y): return rect
         if self.mode == "title":
-            return next((r for r in [gallery.SEEK, *gallery.TRANSPORT] if r.collidepoint(x, y)), None)
+            return next((r for r in [gallery.PROFILE_BUTTON, gallery.SEEK, *gallery.TRANSPORT] if r.collidepoint(x, y)), None)
         if self.mode == "play_preview":
             controls = [gallery.preview_tab(i) for i in range(4)]
             if self.play_preview_page == 0:
@@ -1288,15 +1296,17 @@ class RhythmGame:
             self.preview_pause_until = pygame.time.get_ticks() + 250
 
     def finish_song(self, failed: bool = False) -> None:
+        played_seconds = max(0, self.song_time() / 1000)
         self.music.stop()
         self.pressed_lanes.clear()
         self.failed = failed
         if not failed:
             if not self.play_modes.auto and self.play_modes.judgment == "NORMAL" and self.play_modes.arrangement == "NORMAL" and not self.play_modes.perfect_only and not self.play_modes.no_miss and not self.play_modes.pixel:
                 self.record = save_record(f"{self.song_index}:{self.difficulty_name}", SongRecord(self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, bool(self.notes) and self.score_state.counts["MISS"] == 0 and self.score_state.counts["BAD"] == 0))
-            self.experience_result = award_experience(self.current_song[9][self.difficulty_index], self.play_modes)
+            self.experience_result = None if self.play_modes.auto else award_play(self.play_modes, played_seconds)
             self.player_profile = load_profile()
-            save_local_score(self.current_chart_path, self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, self.experience_result[3])
+            if not self.play_modes.auto:
+                save_local_score(self.current_chart_path, self.score_state.score, self.score_state.accuracy, self.score_state.best_combo, self.experience_result[2])
             self.clear_frame = self.screen.copy()
             self.clear_result = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
             draw_result(self.clear_result, self.fonts, self.score_state, self.current_song[0], self.current_artist, self.difficulty_name, self.current_song[5], experience=self.experience_result)
@@ -1365,6 +1375,34 @@ class RhythmGame:
             self.clear_result = None
             self.mode = "result"
 
+    def open_profile(self):
+        self.player_profile = load_profile()
+        self.profile_records = []
+        for key, record in load_all_records().items():
+            try:
+                index, difficulty = key.split(":", 1)
+                name = SONGS[int(index)][0] + "  ·  " + difficulty
+            except (ValueError, IndexError):
+                name = key
+            self.profile_records.append((name, record))
+        self.profile_records.sort(key=lambda row: row[0].casefold())
+        self.profile_offset = 0
+        self.profile_open = True
+
+    def open_nickname_change(self):
+        profile = load_profile()
+        self.nickname_profile = profile
+        self.nickname_text = profile.get("nickname", "")[:20]
+        self.nickname_composition = ""
+        self.nickname_message = "" if int(profile.get("nickname_tickets", 0)) else "변경권이 없습니다. 10판 완료마다 1장을 받아요."
+        self.nickname_future = None
+        self.nickname_change = bool(profile.get("nickname_registered"))
+        if not self.nickname_change:
+            self.nickname_text = ""
+            self.nickname_message = ""
+        self.nickname_open = True
+        pygame.key.start_text_input()
+
     def submit_nickname(self):
         if self.nickname_future or self.nickname_composition:
             return
@@ -1409,6 +1447,18 @@ class RhythmGame:
                 elif gallery.NICKNAME_CONFIRM.collidepoint(point):
                     self.submit_nickname()
             return
+        if self.profile_open:
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                self.profile_open = False
+            elif event.type == pygame.MOUSEWHEEL:
+                self.profile_offset = max(0, min(max(0, len(self.profile_records)-5), self.profile_offset-event.y))
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                point = self.screen_point(event.pos)
+                if gallery.PROFILE_CLOSE.collidepoint(point):
+                    self.profile_open = False
+                elif gallery.PROFILE_RENAME.collidepoint(point) and (self.player_profile.get("nickname_tickets", 0) > 0 or not self.player_profile.get("nickname_registered")):
+                    self.open_nickname_change()
+            return
         if self.mode == "songs" and self.ranking_open:
             if event.type == pygame.TEXTEDITING and self.ranking_search_focus:
                 self.ranking_composition = event.text
@@ -1451,18 +1501,7 @@ class RhythmGame:
                 if gallery.RANK_CLOSE.collidepoint(point):
                     self.close_ranking()
                 elif gallery.RANK_RENAME.collidepoint(point):
-                    profile = load_profile()
-                    if int(profile.get("nickname_tickets", 0)) < 1:
-                        self.ranking_notice = "닉네임 변경권이 없습니다. 10레벨마다 1장 지급됩니다."
-                    else:
-                        self.nickname_profile = profile
-                        self.nickname_text = profile.get("nickname", "")[:20]
-                        self.nickname_composition = ""
-                        self.nickname_message = ""
-                        self.nickname_future = None
-                        self.nickname_change = True
-                        self.nickname_open = True
-                        pygame.key.start_text_input()
+                    self.open_nickname_change()
                 elif gallery.RANK_SEARCH.collidepoint(point):
                     self.ranking_search_focus = True
                     pygame.key.start_text_input()
@@ -1542,6 +1581,9 @@ class RhythmGame:
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             x, y = self.screen_point(event.pos)
             if self.mode in {"title", "songs", "play_preview", "settings", "records", "updates", "help", "pause", "result"} and self.button_rect(event) is None:
+                return
+            if self.mode == "title" and gallery.PROFILE_BUTTON.collidepoint(x,y):
+                self.open_profile()
                 return
             if self.mode == "title" and gallery.SEEK.collidepoint(x,y):
                 self.title_dragging = True
@@ -1803,6 +1845,8 @@ class RhythmGame:
                     self.title_hovered = None
                     self.hover_strength = 0.0
                 gallery.title(self, SONGS, hovered_title)
+                if self.profile_open:
+                    gallery.profile_view(self)
                 if self.nickname_open:
                     if self.nickname_future and self.nickname_future.done():
                         try:
@@ -1818,7 +1862,7 @@ class RhythmGame:
                         if registered:
                             self.close_nickname()
                             self.player_profile = load_profile()
-                            if not self.nickname_change:
+                            if not self.nickname_change and not self.profile_open:
                                 self.activate_title_selection()
                     if self.nickname_open:
                         gallery.nickname_dialog(self)

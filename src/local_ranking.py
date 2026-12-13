@@ -55,20 +55,18 @@ def mode_details(modes):
     return ', '.join(labels), multiplier
 
 
-def award_experience(chart_level, modes):
-    labels, multiplier = mode_details(modes)
-    level = max(1, int(chart_level or 1))
-    gained = max(1, round(level * 10 * multiplier))
+def award_play(modes, seconds):
+    """Count completed manual plays; preserve existing tickets and profile data."""
+    labels, _ = mode_details(modes)
     with _lock:
         profile = load_profile()
-        previous = max(0, int(profile.get('experience', 0)))
-        current = previous + gained
-        # Level 10, 20, 30, ... each award one ticket, including multi-level jumps.
-        tickets = player_level(current) // 10 - player_level(previous) // 10
-        profile['experience'] = current
+        count = max(0, int(profile.get('completed_plays', 0))) + 1
+        tickets = 1 if count % 10 == 0 else 0
+        profile['completed_plays'] = count
+        profile['play_seconds'] = max(0, int(profile.get('play_seconds', 0))) + max(0, int(seconds))
         profile['nickname_tickets'] = max(0, int(profile.get('nickname_tickets', 0))) + tickets
         save_profile(profile)
-    return gained, player_level(current), tickets, labels
+    return count, tickets, labels
 
 
 def register_nickname(name, profile, change=False):
@@ -80,6 +78,9 @@ def register_nickname(name, profile, change=False):
             if name.strip().casefold() == current.get('nickname', '').strip().casefold():
                 raise ValueError('현재 닉네임과 같습니다.')
             current['nickname_tickets'] = int(current['nickname_tickets']) - 1
+        if not change and not current.get('nickname_registered') and not current.get('initial_ticket_granted'):
+            current['nickname_tickets'] = max(0, int(current.get('nickname_tickets', 0))) + 1
+            current['initial_ticket_granted'] = True
         current['nickname'] = name
         current['nickname_registered'] = True
         save_profile(current)

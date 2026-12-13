@@ -23,6 +23,9 @@ SEA_GLASS = (160, 196, 247)
 R = pygame.Rect
 FILTERS = (("ALL", "전체"), ("FAVORITE", "즐겨찾기"), ("RECENT", "최근"),
            ("DIFFICULTY", "난이도"), ("RANK", "랭크"))
+PROFILE_BUTTON = R(943, 25, 287, 43)
+PROFILE_CLOSE = R(1120, 92, 95, 42)
+PROFILE_RENAME = R(700, 176, 155, 38)
 NICKNAME_INPUT = R(374, 313, 532, 62)
 NICKNAME_CANCEL = R(405, 462, 220, 60)
 NICKNAME_CONFIRM = R(655, 462, 220, 60)
@@ -215,18 +218,51 @@ def title_art(path):
 
 
 def profile_summary(surface, profile, x, y, width):
-    from .local_ranking import player_level
-    experience = max(0, int(profile.get("experience", 0)))
-    level = player_level(experience)
     tickets = max(0, int(profile.get("nickname_tickets", 0)))
+    count = max(0, int(profile.get("completed_plays", 0)))
     panel = R(x, y, width, 43)
-    pygame.draw.rect(surface, (20, 35, 49), panel, border_radius=3)
-    pygame.draw.rect(surface, RULE, panel, 1, border_radius=3)
-    label(surface, f"Lv.{level}", x+10, y+5, 65, 16, PAPER, True)
-    label(surface, f"변경권 {tickets}장", x+80, y+6, 94, 13, ACCENT)
-    label(surface, f"{experience % 1000:,} / 1,000 XP", x+width-105, y+7, 95, 11, QUIET)
-    pygame.draw.rect(surface, (54, 71, 86), (x+10, y+30, width-20, 4))
-    pygame.draw.rect(surface, ACCENT, (x+10, y+30, round((width-20)*(experience % 1000)/1000), 4))
+    pygame.draw.rect(surface, (20, 35, 49), panel, border_radius=5)
+    pygame.draw.rect(surface, RULE, panel, 1, border_radius=5)
+    label(surface, profile.get("nickname") or "플레이어", x+10, y+4, width-105, 15, PAPER, True)
+    label(surface, f"프로필  ›", x+width-80, y+5, 70, 13, ACCENT)
+    label(surface, f"변경권 {tickets}장  ·  다음 변경권 {count % 10}/10판", x+10, y+25, width-20, 11, QUIET)
+
+
+def profile_view(g):
+    s = g.screen
+    shade = pygame.Surface((1280, 720), pygame.SRCALPHA)
+    shade.fill((4, 8, 20, 225))
+    s.blit(shade, (0, 0))
+    pygame.draw.rect(s, (18, 26, 48), (55, 70, 1170, 600), border_radius=12)
+    pygame.draw.rect(s, RULE, (55, 70, 1170, 600), 1, border_radius=12)
+    label(s, "내 프로필", 90, 95, 500, 27, PAPER, True)
+    middle(s, "닫기", PROFILE_CLOSE, 16, ACCENT)
+    profile = g.player_profile
+    label(s, profile.get('nickname') or '플레이어', 92, 178, 580, 27, PAPER, True)
+    tickets = max(0, int(profile.get('nickname_tickets', 0)))
+    if tickets or not profile.get("nickname_registered"):
+        pygame.draw.rect(s, (52, 77, 111), PROFILE_RENAME, border_radius=6)
+        middle(s, "닉네임 변경" if profile.get("nickname_registered") else "닉네임 설정", PROFILE_RENAME, 15, PAPER, True)
+    count = max(0, int(profile.get('completed_plays', 0)))
+    seconds = max(0, int(profile.get('play_seconds', 0)))
+    label(s, f"완료 {count:,}판   ·   플레이 시간 {seconds//3600}시간 {(seconds//60)%60}분   ·   변경권 {tickets}장", 92, 235, 1050, 17, ACCENT)
+    label(s, f"다음 변경권까지 {10 - count%10}판", 92, 270, 500, 14, QUIET)
+    label(s, "곡별 최고 기록", 92, 320, 500, 21, PAPER, True)
+    label(s, "곡 / 난이도", 100, 355, 590, 14, QUIET)
+    label(s, "최고 점수", 735, 355, 130, 14, QUIET)
+    label(s, "정확도", 900, 355, 105, 14, QUIET)
+    label(s, "최대 콤보", 1040, 355, 140, 14, QUIET)
+    rows = g.profile_records
+    if not rows:
+        middle(s, "아직 저장된 최고 기록이 없습니다.", R(90, 400, 1080, 100), 16, QUIET)
+    for i, (name, record) in enumerate(rows[g.profile_offset:g.profile_offset+5]):
+        y = 384 + i*48
+        pygame.draw.line(s, RULE, (92, y+42), (1180, y+42), 1)
+        label(s, name, 100, y+8, 600, 15, PAPER)
+        label(s, f"{record.score:,}", 735, y+8, 130, 15, PAPER, True)
+        label(s, f"{record.accuracy:.2f}%", 900, y+8, 105, 15, PAPER)
+        label(s, f"{record.best_combo:,}", 1040, y+8, 140, 15, PAPER)
+    label(s, f"마우스 휠로 기록 보기  ·  {len(rows)}개 기록", 92, 632, 600, 13, QUIET)
 
 
 def title(g, songs, hover):
@@ -464,6 +500,8 @@ def songs(g, library):
     label(s, "RANK", 450, 570, 110, 13, QUIET)
     rank = rank_for_accuracy(g.record.accuracy, g.record.score > 0)
     label(s, rank, 449, 586, 92, 42, (240,201,113), True)
+    label(s, f"최고 {g.record.score:,}점", 565, 570, 210, 17, PAPER, True)
+    label(s, f"정확도 {g.record.accuracy:.2f}%   콤보 {g.record.best_combo:,}", 565, 605, 420, 15, QUIET)
     count = len(g.visible_song_indices)
     pos = g.song_target_index % count
     label(s, f"{pos+1} / {count}곡", 175, 671, 100, 15, QUIET)
@@ -527,8 +565,8 @@ def result(s, fonts, state, title="", artist="", difficulty="", art_path=None, f
         fitted_centered(s,f"{value:,}",ui_font(20,True),1183,y+12,90,PAPER)
         pygame.draw.line(s,RULE,(914,y+37),(1228,y+37))
     if experience and not failed:
-        gained, level, tickets, _ = experience
-        reward = f"경험치 +{gained}    Lv.{level}" + (f"    닉네임 변경권 +{tickets}" if tickets else "")
+        count, tickets, _ = experience
+        reward = f"완료 {count}판  ·  다음 변경권까지 {10-count%10}판" + (f"    닉네임 변경권 +{tickets}장" if tickets else "")
         label(s, reward, 48, 463, 800, 16, ACCENT, True)
     label(s,"판정 분포",48,510,150,15,QUIET)
     total = sum(state.counts.values())
@@ -636,9 +674,7 @@ def leaderboard(g):
     label(s, "OFFSET  /  로컬 랭킹", 38, 24, 800, 27, PAPER, True)
     middle(s, "닫기  ESC", RANK_CLOSE, 15, QUIET)
     profile = g.ranking_profile
-    from .local_ranking import player_level
-    level = player_level(profile.get('experience', 0))
-    label(s, f"{profile.get('nickname', '플레이어')}  ·  Lv.{level}", 650, 27, 315, 15, QUIET)
+    label(s, profile.get('nickname') or '플레이어', 650, 27, 315, 15, QUIET)
     middle(s, f"이름 변경  {profile.get('nickname_tickets', 0)}장", RANK_RENAME, 13, ACCENT)
     pygame.draw.line(s, RULE, (38, 72), (1240, 72))
     pygame.draw.rect(s, (18, 25, 48), R(26, 83, 354, 566))

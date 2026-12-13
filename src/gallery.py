@@ -2,22 +2,24 @@
 from functools import lru_cache
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
-from math import exp, floor
+from math import cos, exp, floor, pi, sin
 from time import perf_counter
+import random
 
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+import pygame as native_pygame
 
 from .rendering import pygame, SCALE, Surface
 from .ui import ui_font, fitted, fitted_centered, rank_for_accuracy
 from .ui import SETTING_CATEGORIES, SETTING_GROUPS, SETTING_INFO, SETTING_HINTS, draw_live_preview
 from .audio_info import audio_duration, format_duration
 
-BG = (13, 23, 36)
+BG = (10, 16, 35)
 PAPER = (245, 242, 234)
 QUIET = (174, 185, 198)
-ACCENT = (164, 204, 230)
-RULE = (69, 87, 108)
-SEA_GLASS = (164, 204, 230)
+ACCENT = (169, 198, 245)
+RULE = (71, 82, 120)
+SEA_GLASS = (160, 196, 247)
 R = pygame.Rect
 FILTERS = (("ALL", "전체"), ("FAVORITE", "즐겨찾기"), ("RECENT", "최근"),
            ("DIFFICULTY", "난이도"), ("RANK", "랭크"))
@@ -34,6 +36,55 @@ RANK_PREV = R(398, 297, 35, 50)
 RANK_NEXT = R(1205, 297, 35, 50)
 SEEK = R(48, 530, 790, 20)
 TRANSPORT = [R(1010 + i * 63, 488, 58, 64) for i in range(3)]
+
+
+@lru_cache(maxsize=1)
+def space_background():
+    """A cached star field: one blit per frame and no moving gameplay overlay."""
+    field = pygame.Surface((1280, 720))
+    for y in range(720):
+        t = y / 719
+        color = (round(12 + 8*t), round(18 + 3*t), round(39 + 12*t))
+        pygame.draw.line(field, color, (0, y), (1280, y))
+    # Quiet geometric bands give the screens depth without luminous effects.
+    pygame.draw.polygon(field, (21, 26, 55), ((800,0),(1050,0),(695,720),(540,720)))
+    pygame.draw.polygon(field, (24, 26, 57), ((1170,0),(1280,0),(980,720),(875,720)))
+    # Soft blue and violet nebulae are generated once at low resolution.
+    # They remain behind text and do not add per-frame drawing work.
+    mist = Image.new('RGBA', (320, 180))
+    ink = ImageDraw.Draw(mist)
+    ink.ellipse((90, -50, 280, 100), fill=(74, 73, 163, 74))
+    ink.ellipse((225, 55, 410, 200), fill=(42, 111, 164, 54))
+    ink.ellipse((-110, 90, 120, 250), fill=(128, 65, 142, 46))
+    mist = mist.filter(ImageFilter.GaussianBlur(27))
+    wash = pygame.image.frombuffer(mist.tobytes(), mist.size, 'RGBA').convert_alpha()
+    field.blit(pygame.transform.smoothscale(wash, (1280, 720)), (0, 0))
+    rng = random.Random(32047)
+    for _ in range(145):
+        x, y = rng.randrange(22, 1258), rng.randrange(82, 650)
+        strength = rng.randrange(50, 112)
+        pygame.draw.circle(field, (strength//2, strength//2+8, strength), (x, y), 1)
+    for x, y in ((948, 91), (1114, 172), (1024, 387), (88, 425), (745, 123)):
+        pygame.draw.line(field, (91, 116, 168), (x-4,y), (x+4,y), 1)
+        pygame.draw.line(field, (91, 116, 168), (x,y-4), (x,y+4), 1)
+    # A pair of fine orbital arcs and a small constellation are baked into
+    # the cached surface, keeping decoration off the per-frame hot path.
+    for radius, color in ((310, (45, 55, 95)), (332, (37, 48, 83))):
+        points = [(round(1090 + radius*cos(t*pi/180)), round(205 + radius*sin(t*pi/180)))
+                  for t in range(60, 241, 3)]
+        for a, b in zip(points, points[1:]):
+            pygame.draw.line(field, color, a, b, 1)
+    stars = ((1032, 112), (1087, 151), (1154, 131), (1200, 192), (1159, 249))
+    for a, b in zip(stars, stars[1:]):
+        pygame.draw.line(field, (51, 65, 108), a, b, 1)
+    for x, y in stars:
+        pygame.draw.circle(field, (118, 148, 207), (x, y), 2)
+    return field
+
+
+def draw_space(surface):
+    surface.blit(space_background(), (0, 0))
+
 
 
 # One binding supplies both the keyboard action and its on-screen legend.
@@ -61,8 +112,29 @@ def preview_row(i):
     return R(42,252+i*55,794,49)
 
 
+def preview_difficulties(index, count):
+    start = max(0, min(index - 3, count - 4))
+    return [(i, R(62 + (i-start)*181, 278, 169, 92))
+            for i in range(start, min(start+4, count))]
+
+
+PREVIEW_DIFF_PREV = R(42, 278, 18, 92)
+PREVIEW_DIFF_NEXT = R(793, 278, 43, 92)
+PREVIEW_START = R(42, 615, 794, 45)
+
+
 def title_rect(i):
     return R(36 + i * 308, 588, 288, 110)
+
+
+@lru_cache(maxsize=8)
+def title_button_fill(index, active):
+    """Give each translucent menu button its own restrained colour."""
+    layer = pygame.Surface((288, 110), pygame.SRCALPHA)
+    colors = ((54, 83, 152), (83, 68, 139), (31, 91, 108), (118, 66, 91))
+    color = colors[index]
+    pygame.draw.rect(layer, (*color, 178 if active else 125), (0, 0, 288, 110), border_radius=16)
+    return layer
 
 
 def label(screen, value, x, y, width, size=17, color=PAPER, bold=False):
@@ -111,10 +183,32 @@ def jacket(path, w, h):
 
 @lru_cache(maxsize=2)
 def title_art(path):
-    art = _jacket(path, 1280, 574, backdrop=True)
-    shade = pygame.Surface((1280, 574), pygame.SRCALPHA)
-    for y in range(574):
-        alpha = round(213 * (max(0, y - 260) / 313) ** 1.4 + 55 * max(0, 1-y/95))
+    # Extend the same song artwork behind the menu. Blend its lower portion
+    # with the star background so the artwork is visible but subdued.
+    artwork = _jacket(path, 1280, 720, backdrop=True)
+    art = artwork.copy()
+    # Start the blur above the buttons and gradually fade it in. Blurring a
+    # wider source area also avoids an artificial edge at the old crop line.
+    blend_top = 500
+    lower_source = artwork.subsurface((0, blend_top, 1280, 720-blend_top))
+    pixels = lower_source.pixels
+    lower_image = Image.frombytes('RGB', pixels.get_size(), native_pygame.image.tobytes(pixels, 'RGB'))
+    lower_image = lower_image.filter(ImageFilter.GaussianBlur(round(3 * SCALE))).convert('RGBA')
+    mask = Image.new('L', lower_image.size)
+    draw = ImageDraw.Draw(mask)
+    fade_height = round(130 * SCALE)
+    for y in range(lower_image.height):
+        opacity = round(255 * min(1, y / max(1, fade_height)))
+        draw.line((0, y, lower_image.width, y), fill=opacity)
+    lower_image.putalpha(mask)
+    layer = pygame.image.frombuffer(lower_image.tobytes(), lower_image.size, 'RGBA').convert_alpha()
+    lower = Surface.wrap(layer.pixels, SCALE)
+    art.blit(lower, (0, blend_top))
+    shade = pygame.Surface((1280, 720), pygame.SRCALPHA)
+    for y in range(720):
+        # Continue the same neutral darkening into the blurred area so the
+        # bottom does not suddenly become brighter than the artwork above.
+        alpha = round(150 * (max(0, min(1, (y - 260) / 314))) ** 1.4 + 138 * max(0, 1-y/125))
         pygame.draw.rect(shade, (0, 0, 0, alpha), (0, y, 1280, 2))
     art.blit(shade, (0, 0))
     return art
@@ -137,11 +231,13 @@ def profile_summary(surface, profile, x, y, width):
 
 def title(g, songs, hover):
     s = g.screen
-    song = songs[g.title_song_index]
-    s.fill(BG)
+    song = songs[g.title_song_index] if songs else ("곡이 없습니다", "등록된 곡이 없습니다", None, (), None, None)
+    draw_space(s)
     s.blit(title_art(song[5]), (0, 0))
-    label(s, "O F F S E T   /", 48, 28, 250, 19, bold=True)
+    pygame.draw.rect(s, (91, 133, 205), (48, 25, 3, 31))
+    label(s, "O F F S E T   /", 60, 28, 250, 19, bold=True)
     profile_summary(s, g.player_profile, 943, 25, 287)
+    label(s, "NOW PLAYING  /  MUSIC", 50, 407, 250, 12, ACCENT, True)
     label(s, song[0], 48, 431, 880, 40, bold=True)
     label(s, song[1], 50, 495, 620, 18)
     duration = audio_duration(song[2])
@@ -152,10 +248,19 @@ def title(g, songs, hover):
     label(s, ("0:00" if g.title_position <= 0 else format_duration(g.title_position)) + " / " + format_duration(duration), 850, 523, 150, 17)
     for i, icon in enumerate(("◀", "▶" if g.title_paused else "Ⅱ", "▶")):
         middle(s, icon, TRANSPORT[i], 23, ACCENT if i == 1 else PAPER)
+    menu_colors = ((143, 177, 250), (170, 157, 232), (112, 192, 205), (211, 159, 184))
     for i, name in enumerate(("플레이", "설정", "도움말", "종료")):
         rect = title_rect(i)
         active = i == (g.title_selection if hover is None else hover)
-        middle(s, name, rect, 35 if active else 27, PAPER if active else QUIET, active)
+        color = menu_colors[i]
+        s.blit(title_button_fill(i, active), rect.topleft)
+        pygame.draw.rect(s, color if active else tuple(round(v*.7) for v in color), rect, 1, border_radius=16)
+        pygame.draw.rect(s, color if active else tuple(round(v*.75) for v in color), (rect.x+10, rect.y+16, 4, rect.h-32), border_radius=2)
+        label(s, f"0{i+1}", rect.x+24, rect.y+12, 45, 12, color, True)
+        pygame.draw.circle(s, color if active else tuple(round(v*.65) for v in color), (rect.right-25,rect.y+22), 7, 1)
+        pygame.draw.circle(s, color, (rect.right-25,rect.y+22), 2)
+        middle(s, name, rect.move(1, 1), 33 if active else 27, (20, 24, 39), active)
+        middle(s, name, rect, 33 if active else 27, PAPER, active)
         if active:
             pygame.draw.circle(s, ACCENT, (rect.centerx, rect.bottom - 8), 4)
 
@@ -268,24 +373,22 @@ def gallery_controls(g):
     for pos, _, rect in cells(g):
         yield ("song", pos), rect.clip(GRID)
     for action, rect in (("previous", R(49,663,45,37)), ("next", R(97,663,45,37)),
-                         ("favorite", R(382,576,40,55)), ("diff_prev", R(565,581,32,58)),
-                         ("diff_next", R(1069,581,40,58)), ("play", R(1112,577,124,65))):
+                         ("favorite", R(382,576,40,55)), ("play", R(1015,577,220,65))):
         yield (action, None), rect
-    start = max(0, min(g.difficulty_index - 3, len(g.current_song[3]) - 4))
-    for index in range(start, min(start + 4, len(g.current_song[3]))):
-        yield ("difficulty", index), R(600+(index-start)*115,581,109,58)
 
 
 
 def songs(g, library):
     s = g.screen
-    s.fill(BG)
+    draw_space(s)
+    pygame.draw.rect(s, (19, 25, 50), (0, 0, 1280, 70))
+    pygame.draw.line(s, (86, 102, 160), (0, 69), (1280, 69), 1)
     label(s, "O F F S E T   /", 48, 30, 150, 18, bold=True)
     captions = dict(FILTERS)
     labels = {"import": "곡 추가", "search": "검색",
               "settings": "설정", "updates": "업데이트", "help": "도움말",
               "previous": "↑", "next": "↓", "favorite": "★" if g.song_key() in g.favorites else "☆",
-              "diff_prev": "‹", "diff_next": "›", "play": "시작  ›", "leaderboard": "랭킹  R"}
+              "diff_prev": "‹", "diff_next": "›", "play": "선택  ›", "leaderboard": "랭킹  R"}
     if not g.gallery_empty:
         visible = list(cells(g))
         paths = [library[idx][5] for _, idx, _ in visible]
@@ -307,13 +410,16 @@ def songs(g, library):
             if len(g.visible_song_indices) <= COLUMNS:
                 selected %= len(g.visible_song_indices)
             if slot == selected:
+                pygame.draw.rect(s, (20, 29, 55), (rect.x, rect.bottom-33, rect.w, 33))
+                fitted(s, library[idx][0], ui_font(14, True), rect.x+10, rect.bottom-26, rect.w-20, PAPER)
                 pygame.draw.rect(s, SEA_GLASS, rect.inflate(6, 6), 2)
                 x, y = rect.right-5, rect.top+5
                 pygame.draw.polygon(s, PAPER, ((x-24,y),(x,y),(x,y+24)))
                 pygame.draw.circle(s, BG, (x-7,y+7), 3)
         s.set_clip(previous_clip)
     if not g.gallery_empty:
-        pygame.draw.rect(s, (22,35,49), (0,553,1280,99))
+        pygame.draw.rect(s, (22,30,56), (0,553,1280,99))
+        pygame.draw.rect(s, (108,145,209), (0,553,1280,2))
     for (action, value), rect in gallery_controls(g):
         if action == "diff_next" and len(g.current_song[3]) > 4:
             start = max(0, min(g.difficulty_index - 3, len(g.current_song[3]) - 4))
@@ -330,15 +436,17 @@ def songs(g, library):
             level = g.current_song[9][value]
             middle(s,str(level) if level else "—",R(rect.x,rect.y+25,rect.w,30),22,PAPER,True)
         elif action == "leaderboard":
-            pygame.draw.rect(s, (38, 60, 81), rect, border_radius=3)
-            pygame.draw.rect(s, ACCENT, rect, 1, border_radius=3)
+            pygame.draw.rect(s, (38, 60, 81), rect, border_radius=10)
+            pygame.draw.rect(s, ACCENT, rect, 1, border_radius=10)
             middle(s, labels[action], rect, 16, PAPER, True)
         elif action in MENU_KEYS:
             shortcut_label(s,action,labels[action],rect, SEA_GLASS if action == "import" else PAPER)
         elif action != "song":
             active = action == "filter" and value == g.song_filter
+            if active: pygame.draw.rect(s, (55,66,116), rect, border_radius=10)
             if action == "play":
-                pygame.draw.rect(s, (76,108,149), rect)
+                pygame.draw.rect(s, (82,105,169), rect, border_radius=12)
+                pygame.draw.rect(s, (166,188,246), rect, 1, border_radius=12)
             middle(s, captions[value] if action == "filter" else labels[action], rect,
                    22 if action in ("play","previous","next","diff_prev","diff_next","favorite") else 15,
                    PAPER if action == "play" else ACCENT if active or action == "favorite" else PAPER)
@@ -387,13 +495,16 @@ def grade_art(path, grade):
 
 
 def result(s, fonts, state, title="", artist="", difficulty="", art_path=None, failed=False, experience=None):
-    s.fill(BG)
-    pygame.draw.rect(s, (20,33,47), (0,0,1280,75))
+    draw_space(s)
+    pygame.draw.rect(s, (22,29,55), (0,0,1280,75))
+    pygame.draw.rect(s, (124,154,223), (0,73,1280,2))
     label(s, "O F F S E T   /   게임 결과", 48, 20, 500, 22, bold=True)
+    label(s, "RESULT  /  4 KEY", 1050, 27, 180, 12, ACCENT, True)
     pygame.draw.line(s, RULE, (48,75),(1232,75))
     s.blit(jacket(art_path, 265, 265), (48,128))
     grade = "F" if failed else rank_for_accuracy(state.accuracy, state.total_value > 0)
-    pygame.draw.rect(s,(25,40,55),(330,128,130,265),border_radius=3)
+    pygame.draw.rect(s,(34,38,70),(330,128,130,265),border_radius=3)
+    pygame.draw.rect(s,(105,117,175),(330,128,130,265),1,border_radius=3)
     label(s,"RANK",346,149,100,15,QUIET)
     middle(s,grade,R(330,183,130,160),86,(240,201,113),True)
     label(s,title,488,126,382,29,bold=True)
@@ -432,7 +543,8 @@ def result(s, fonts, state, title="", artist="", difficulty="", art_path=None, f
                 pygame.draw.rect(s,color,(176+left,513,right-left,12))
             offset = end
     for rect, name in ((R(503,632,347,58),"곡 선택"),(R(853,632,365,58),"다시 하기")):
-        pygame.draw.rect(s,(76,108,149) if name == "다시 하기" else (35,51,67),rect,border_radius=3)
+        pygame.draw.rect(s,(82,105,169) if name == "다시 하기" else (35,43,72),rect,border_radius=12)
+        pygame.draw.rect(s, (132,155,209), rect, 1, border_radius=12)
         middle(s,name,rect,20,PAPER,True)
 
 
@@ -453,19 +565,22 @@ def setting_controls(category):
 
 def settings(g):
     s = g.screen
-    s.fill(BG)
+    draw_space(s)
     nav(s, "settings")
     label(s, "설정", 44, 78, 650, 31, bold=True)
     keys = SETTING_GROUPS[SETTING_CATEGORIES[g.setting_category]]
     for kind,i,rect in setting_controls(g.setting_category):
         if kind == "category":
             active = i == g.setting_category
+            if active: pygame.draw.rect(s, (39, 49, 85), rect, border_radius=3)
             middle(s,SETTING_CATEGORIES[i],rect,19,ACCENT if active else PAPER,active)
             if active: pygame.draw.line(s,ACCENT,rect.bottomleft,rect.bottomright,2)
             continue
         key = keys[i]
         name, get_value = SETTING_INFO[key]
         active = i == g.setting_index
+        pygame.draw.rect(s, (34, 43, 77) if active else (19, 27, 48), rect, border_radius=3)
+        if active: pygame.draw.rect(s, ACCENT, (rect.x, rect.y+8, 3, rect.h-16))
         label(s,name,rect.x+5,rect.y+14,380,21,PAPER,active)
         label(s,SETTING_HINTS[key],rect.x+5,rect.y+48,435,13,QUIET)
         value = get_value(g.settings)
@@ -481,12 +596,12 @@ def settings(g):
 
 
 def help_screen(s, fonts):
-    s.fill(BG)
+    draw_space(s)
     nav(s,"help")
     label(s,"도움말",48,110,380,52,bold=True)
     sections = (
-        ("곡 선택", (("방향키","재킷 이동"), ("[   ]","난이도 변경"), ("F8   /","곡명·아티스트 검색"), ("F","즐겨찾기"), ("왼쪽·오른쪽 Shift","분류 변경"))),
-        ("시작 준비", (("Enter","시작 준비 열기"), ("Tab","설정 · 모드 · 키 설정"), ("←   →","선택한 값 변경"), ("1   2","노트 속도 조절"))),
+        ("곡 선택", (("방향키","재킷 이동"), ("Enter","시작 준비 열기"), ("F8   /","곡명·아티스트 검색"), ("F","즐겨찾기"), ("왼쪽·오른쪽 Shift","분류 변경"))),
+        ("시작 준비", (("Enter","게임 시작"), ("Tab","난이도 · 설정 · 모드 · 키"), ("←   →","선택한 값 변경"), ("1   2","노트 속도 조절"))),
         ("플레이", (("설정한 레인 키","노트 입력"), ("Esc","일시 정지"), ("R","결과에서 다시 하기"))),
     )
     for i,(heading,rows) in enumerate(sections):
@@ -517,7 +632,7 @@ def ranking_chart_controls(g):
 
 def leaderboard(g):
     s = g.screen
-    s.fill(BG)
+    draw_space(s)
     label(s, "OFFSET  /  로컬 랭킹", 38, 24, 800, 27, PAPER, True)
     middle(s, "닫기  ESC", RANK_CLOSE, 15, QUIET)
     profile = g.ranking_profile
@@ -526,7 +641,7 @@ def leaderboard(g):
     label(s, f"{profile.get('nickname', '플레이어')}  ·  Lv.{level}", 650, 27, 315, 15, QUIET)
     middle(s, f"이름 변경  {profile.get('nickname_tickets', 0)}장", RANK_RENAME, 13, ACCENT)
     pygame.draw.line(s, RULE, (38, 72), (1240, 72))
-    pygame.draw.rect(s, (14, 26, 39), R(26, 83, 354, 566))
+    pygame.draw.rect(s, (18, 25, 48), R(26, 83, 354, 566))
     pygame.draw.rect(s, RULE, R(26, 83, 354, 566), 1)
     pygame.draw.rect(s, (72, 110, 140) if g.ranking_search_focus else RULE, RANK_SEARCH, 1)
     query = g.ranking_query + g.ranking_composition
@@ -539,13 +654,13 @@ def leaderboard(g):
         song = g.ranking_library[index]
         rect = R(38, 167+position*58, 330, 54)
         if index == g.ranking_song_index:
-            pygame.draw.rect(s, (36, 58, 78), rect)
+            pygame.draw.rect(s, (48, 58, 100), rect)
             pygame.draw.rect(s, ACCENT, (rect.x, rect.y, 3, rect.h))
         s.blit(jacket(song[5], 48, 48), (rect.x+7, rect.y+3))
         label(s, song[0], rect.x+65, rect.y+6, 255, 15, PAPER, True)
         label(s, song[1], rect.x+65, rect.y+30, 255, 12, QUIET)
     song = g.ranking_song
-    pygame.draw.rect(s, (18, 34, 51), R(398, 91, 842, 190))
+    pygame.draw.rect(s, (22, 29, 54), R(398, 91, 842, 190))
     pygame.draw.rect(s, RULE, R(398, 91, 842, 190), 1)
     s.blit(jacket(song[5], 154, 154), (414, 109))
     label(s, song[0], 588, 117, 625, 30, PAPER, True)
@@ -556,15 +671,15 @@ def leaderboard(g):
     label(s, f"4 KEY     BPM {round(bpm) if bpm else '—'}     길이 {format_duration(audio_duration(audio))}", 590, 217, 590, 14, QUIET)
     for index, rect in ranking_chart_controls(g):
         active = index == g.ranking_chart_index
-        pygame.draw.rect(s, (47, 55, 65) if active else (18, 30, 43), rect)
-        pygame.draw.rect(s, (213, 177, 112) if active else RULE, rect, 1)
+        pygame.draw.rect(s, (60, 72, 123) if active else (23, 30, 54), rect)
+        pygame.draw.rect(s, ACCENT if active else RULE, rect, 1)
         level = song[9][index]
         middle(s, f"{song[7][index]}  {level if level else ''}", R(rect.x, rect.y+1, rect.w, 26), 14, ACCENT if active else PAPER)
         middle(s, song[8][index], R(rect.x+2, rect.y+27, rect.w-4, 20), 11, QUIET)
     middle(s, "‹", RANK_PREV, 24, QUIET)
     middle(s, "›", RANK_NEXT, 24, QUIET)
     label(s, f"/   랭킹  ({song[7][g.ranking_chart_index]})", 398, 357, 700, 18, PAPER)
-    pygame.draw.rect(s, (26, 42, 59), R(398, 381, 842, 35))
+    pygame.draw.rect(s, (35, 43, 73), R(398, 381, 842, 35))
     for value, x, width in (("순위", 410, 60), ("닉네임", 485, 270), ("점수", 780, 135), ("정확도", 930, 130), ("최대 콤보", 1080, 150)):
         label(s, value, x, 389, width, 13, QUIET)
     if g.ranking_future and g.ranking_future.done():

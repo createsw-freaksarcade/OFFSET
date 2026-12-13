@@ -7905,5 +7905,44 @@
         "length": 49
       }
     ]
+  },
+  {
+    "id": "123",
+    "title": "출항 [抜錨(발묘) _ 나나호시 관현악단 ナナホシ管弦楽団] ㅣ아카네 리제(Akane Lize) 【COVER】_320k",
+    "artist": "Unknown",
+    "charts": [
+      "chart_d256e726de952c2b.osu",
+      "chart_918eccb1c5486161.osu"
+    ],
+    "audio": [
+      "audio_e23ef5395ea58e0c.mp3",
+      "audio_e23ef5395ea58e0c.mp3"
+    ],
+    "background": null,
+    "video": null,
+    "chart_names": [
+      "EXTREME",
+      "MAXIMUM"
+    ],
+    "labels": [
+      "NORMAL",
+      "EXTREME"
+    ],
+    "levels": [
+      12,
+      23
+    ],
+    "difficulty_info": [
+      {
+        "notes": 1614,
+        "bpm": 140,
+        "length": 205
+      },
+      {
+        "notes": 3561,
+        "bpm": 140,
+        "length": 207
+      }
+    ]
   }
 ]

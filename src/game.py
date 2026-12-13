@@ -233,7 +233,7 @@ class RhythmGame:
     @mode.setter
     def mode(self, value: str) -> None:
         old = getattr(self, "_mode", None)
-        if old is not None and old != value and value in {"title", "songs", "settings", "records", "updates", "help"}:
+        if old is not None and old != value and value in {"title", "songs", "play_preview", "settings", "records", "updates", "help"}:
             self.transition_origin = old
             self.transition_frame = self.screen.copy()
             self.transition_started = pygame.time.get_ticks()
@@ -283,9 +283,9 @@ class RhythmGame:
             if event.key != pygame.K_RETURN:
                 return None
             if self.mode == "title": return self.title_button_rect(self.title_selection)
-            if self.mode == "songs" and not self.gallery_empty: return gallery.R(1122, 577, 114, 65)
+            if self.mode == "songs" and not self.gallery_empty: return gallery.R(1015, 577, 220, 65)
             if self.mode == "play_preview":
-                return gallery.preview_row(self.play_preview_selection) if self.play_preview_page == 2 else pygame.Rect(42, 615, 794, 45)
+                return gallery.preview_row(self.play_preview_selection) if self.play_preview_page == 3 else gallery.PREVIEW_START
             if self.mode == "pause": return pygame.Rect(453, 290 + self.pause_selection * 76, 374, 58)
             if self.mode == "result": return pygame.Rect(503, 632, 347, 58)
             return None
@@ -299,9 +299,15 @@ class RhythmGame:
         if self.mode == "title":
             return next((r for r in [gallery.SEEK, *gallery.TRANSPORT] if r.collidepoint(x, y)), None)
         if self.mode == "play_preview":
-            controls = [gallery.preview_tab(i) for i in range(3)]
-            controls.extend(gallery.preview_row(i) for i in range(self.play_preview_row_count()))
-            controls.append(pygame.Rect(42,615,794,45))
+            controls = [gallery.preview_tab(i) for i in range(4)]
+            if self.play_preview_page == 0:
+                choices = gallery.preview_difficulties(self.difficulty_index, len(self.current_song[3]))
+                controls.extend(rect for _, rect in choices)
+                if choices and choices[0][0] > 0: controls.append(gallery.PREVIEW_DIFF_PREV)
+                if choices and choices[-1][0] < len(self.current_song[3]) - 1: controls.append(gallery.PREVIEW_DIFF_NEXT)
+            else:
+                controls.extend(gallery.preview_row(i) for i in range(self.play_preview_row_count()))
+            controls.append(gallery.PREVIEW_START)
             return next((r for r in controls if r.collidepoint(x,y)), None)
         if self.mode == "songs":
             return next((r for _, r in gallery.gallery_controls(self) if r.collidepoint(x,y)), None)
@@ -666,7 +672,7 @@ class RhythmGame:
         self.preview_pause_until = pygame.time.get_ticks() + 250
 
     def update_song_preview(self) -> None:
-        if self.mode != "songs" and not (self.mode == "settings" and self.menu_origin == "songs" and self.setting_category == 3):
+        if self.mode not in ("songs", "play_preview") and not (self.mode == "settings" and self.menu_origin == "songs" and self.setting_category == 3):
             return
         if self.gallery_empty:
             if self.preview_started >= 0:
@@ -780,31 +786,33 @@ class RhythmGame:
         self.mode = "play_preview"
 
     def adjust_play_preview(self, direction: int) -> None:
-        if self.play_preview_page == 0 and self.play_preview_selection == 0:
+        if self.play_preview_page == 0:
+            self.select_difficulty(self.difficulty_index + direction)
+        elif self.play_preview_page == 1 and self.play_preview_selection == 0:
             self.settings.note_speed = max(.5, min(40., round(self.settings.note_speed + direction * .1, 1)))
-        elif self.play_preview_page == 0 and self.play_preview_selection == 1:
+        elif self.play_preview_page == 1 and self.play_preview_selection == 1:
             self.settings.tap_note_style = "bar" if self.settings.tap_note_style == "circle" else "circle"
             self.settings.preview_note = self.settings.tap_note_style
-        elif self.play_preview_page == 0 and self.play_preview_selection == 2:
+        elif self.play_preview_page == 1 and self.play_preview_selection == 2:
             styles = ("same", "circle", "bar")
             self.settings.hold_note_style = styles[(styles.index(self.settings.hold_note_style) + direction) % len(styles)]
-        elif self.play_preview_page == 1 and self.play_preview_selection == 0: self.play_modes.auto = not self.play_modes.auto
-        elif self.play_preview_page == 1 and self.play_preview_selection == 1: self.play_modes.perfect_only = not self.play_modes.perfect_only
-        elif self.play_preview_page == 1 and self.play_preview_selection == 2: self.play_modes.no_miss = not self.play_modes.no_miss
-        elif self.play_preview_page == 1 and self.play_preview_selection == 3: self.play_modes.pixel = not self.play_modes.pixel
-        elif self.play_preview_page == 1 and self.play_preview_selection == 4:
+        elif self.play_preview_page == 2 and self.play_preview_selection == 0: self.play_modes.auto = not self.play_modes.auto
+        elif self.play_preview_page == 2 and self.play_preview_selection == 1: self.play_modes.perfect_only = not self.play_modes.perfect_only
+        elif self.play_preview_page == 2 and self.play_preview_selection == 2: self.play_modes.no_miss = not self.play_modes.no_miss
+        elif self.play_preview_page == 2 and self.play_preview_selection == 3: self.play_modes.pixel = not self.play_modes.pixel
+        elif self.play_preview_page == 2 and self.play_preview_selection == 4:
             values = ("EASY", "NORMAL", "HARD")
             self.play_modes.judgment = values[(values.index(self.play_modes.judgment) + direction) % len(values)]
-        elif self.play_preview_page == 1 and self.play_preview_selection == 5:
+        elif self.play_preview_page == 2 and self.play_preview_selection == 5:
             values = ("NORMAL", "RANDOM", "MAX RANDOM")
             self.play_modes.arrangement = values[(values.index(self.play_modes.arrangement) + direction) % len(values)]
-        if self.play_preview_page == 0: self.settings.save()
+        if self.play_preview_page == 1: self.settings.save()
 
     def play_preview_row_count(self) -> int:
-        return (3, 6, 4)[self.play_preview_page]
+        return (1, 3, 6, 4)[self.play_preview_page]
 
     def set_play_preview_page(self, page: int) -> None:
-        self.play_preview_page = page % 3
+        self.play_preview_page = page % 4
         self.play_preview_selection = 0
 
     @staticmethod
@@ -876,6 +884,9 @@ class RhythmGame:
         # At the first frame, a note at song time zero is exactly at the top edge.
         travel = self.approach_time() * self.judgement_y / (self.judgement_y + 60)
         self.song_start = pygame.time.get_ticks() + round(travel)
+        # Preload the first frame without delaying the music or note engine.
+        # Countdown and lead-in keep drawing the static background image.
+        self.video.start()
         self.mode = "preroll"
 
     def song_time(self) -> float:
@@ -903,8 +914,9 @@ class RhythmGame:
                 fitted_centered(self.screen, label.upper(), self.fonts["menu"], PLAYFIELD_X + lane * LANE_WIDTH + LANE_WIDTH / 2, 700, LANE_WIDTH - 10, WHITE, alpha)
 
     def draw_score_header(self) -> None:
-        text(self.screen, GAME_TITLE, editorial_font(23, True), 30, 24, (244, 239, 227))
-        pygame.draw.line(self.screen, (144, 148, 147), (30, 58), (71, 58), 1)
+        pygame.draw.rect(self.screen, (151, 172, 237), (22, 23, 3, 34))
+        text(self.screen, GAME_TITLE, editorial_font(23, True), 30, 24, (239, 241, 255))
+        pygame.draw.line(self.screen, (151, 172, 237), (30, 58), (89, 58), 1)
         fitted(self.screen, self.current_song[0], editorial_font(20, True), 30, 67, max(40, PLAYFIELD_X - 56), (244, 239, 227))
         active_modes = []
         if self.play_modes.auto: active_modes.append("AUTO")
@@ -1176,12 +1188,12 @@ class RhythmGame:
         pygame.draw.rect(self.screen, (34, 36, 35), (PLAYFIELD_RIGHT + 2, 0, 10, SCREEN_HEIGHT - 5))
         fill = round((SCREEN_HEIGHT - 5) * self.score_state.health / 100)
         if fill:
-            color = (212, 204, 179) if self.score_state.health > 35 else (211, 138, 143)
+            color = (170, 190, 245) if self.score_state.health > 35 else (235, 139, 163)
             pygame.draw.rect(self.screen, color, (PLAYFIELD_RIGHT + 2, SCREEN_HEIGHT - 5 - fill, 10, fill))
         pygame.draw.rect(self.screen, (71, 75, 75), (0, SCREEN_HEIGHT - 5, SCREEN_WIDTH, 5))
         width = round(SCREEN_WIDTH * max(0, min(1, now / max(1, self.chart_end))))
         if width:
-            pygame.draw.rect(self.screen, (176, 211, 224), (0, SCREEN_HEIGHT - 5, width, 5))
+            pygame.draw.rect(self.screen, (161, 185, 243), (0, SCREEN_HEIGHT - 5, width, 5))
 
     def draw_countdown(self) -> None:
         elapsed = pygame.time.get_ticks() - self.countdown_start
@@ -1496,14 +1508,15 @@ class RhythmGame:
                 if self.gallery_empty: return
                 if 40 <= x <= 1240 and 90 <= y <= 545:
                     self.scroll_songs(direction)
-                elif 870 <= x <= 1110 and 558 <= y <= 650:
-                    self.select_difficulty(self.difficulty_index + direction)
                 return
             if self.mode == "play_preview":
+                if self.play_preview_page == 0 and 42 <= x <= 836 and 252 <= y <= 390:
+                    self.adjust_play_preview(direction)
+                    return
                 for i in range(self.play_preview_row_count()):
                     if gallery.preview_row(i).collidepoint(x,y):
                         self.play_preview_selection = i
-                        if self.play_preview_page != 2: self.adjust_play_preview(direction)
+                        if self.play_preview_page != 3: self.adjust_play_preview(direction)
                         break
                 return
             if self.mode == "settings":
@@ -1560,18 +1573,31 @@ class RhythmGame:
                 elif 853 <= x <= 1218: self.start_song()
                 return
             if self.mode == "play_preview":
-                if 42 <= x <= 456 and 205 <= y <= 233:
-                    self.set_play_preview_page((x - 42) // 138)
-                    return
-                if 42 <= x <= 836 and 252 <= y < 582:
+                for i in range(4):
+                    if gallery.preview_tab(i).collidepoint(x, y):
+                        self.set_play_preview_page(i)
+                        return
+                if self.play_preview_page == 0:
+                    choices = gallery.preview_difficulties(self.difficulty_index, len(self.current_song[3]))
+                    for index, rect in choices:
+                        if rect.collidepoint(x, y):
+                            self.select_difficulty(index)
+                            return
+                    if choices and choices[0][0] > 0 and gallery.PREVIEW_DIFF_PREV.collidepoint(x, y):
+                        self.select_difficulty(choices[0][0] - 1)
+                        return
+                    if choices and choices[-1][0] < len(self.current_song[3])-1 and gallery.PREVIEW_DIFF_NEXT.collidepoint(x, y):
+                        self.select_difficulty(choices[-1][0] + 1)
+                        return
+                elif 42 <= x <= 836 and 252 <= y < 582:
                     self.play_preview_selection = (y - 252) // 55
                     if self.play_preview_selection < self.play_preview_row_count():
-                        if self.play_preview_page == 2:
+                        if self.play_preview_page == 3:
                             self.binding_lane = self.play_preview_selection
                             self.binding_error = ""
                         elif x >= 600:
                             self.adjust_play_preview(-1 if x < 690 else 1)
-                elif 42 <= x <= 836 and 615 <= y <= 660:
+                if gallery.PREVIEW_START.collidepoint(x, y):
                     self.begin_song_intro()
                 return
             if self.mode == "songs":
@@ -1696,22 +1722,20 @@ class RhythmGame:
                     self.scroll_songs(1 if event.key == pygame.K_DOWN else -1)
                 else:
                     self.select_song(1 if event.key == pygame.K_RIGHT else -1)
-            elif event.key in (pygame.K_LEFTBRACKET, pygame.K_RIGHTBRACKET):
-                self.select_difficulty(self.difficulty_index + (1 if event.key == pygame.K_RIGHTBRACKET else -1))
             elif event.key == pygame.K_SLASH:
                 self.activate_gallery("search", None)
         elif self.mode == "play_preview":
-            if event.key == pygame.K_RETURN and self.play_preview_page != 2: self.begin_song_intro()
+            if event.key == pygame.K_RETURN and self.play_preview_page != 3: self.begin_song_intro()
             elif event.key == pygame.K_TAB: self.set_play_preview_page(self.play_preview_page + 1)
             elif event.key == pygame.K_UP: self.play_preview_selection = (self.play_preview_selection - 1) % self.play_preview_row_count()
             elif event.key == pygame.K_DOWN: self.play_preview_selection = (self.play_preview_selection + 1) % self.play_preview_row_count()
             elif event.key == pygame.K_LEFT: self.adjust_play_preview(-1)
             elif event.key == pygame.K_RIGHT: self.adjust_play_preview(1)
-            elif event.key == pygame.K_RETURN and self.play_preview_page == 2:
+            elif event.key == pygame.K_RETURN and self.play_preview_page == 3:
                 self.binding_lane = self.play_preview_selection
-            elif event.key == pygame.K_1:
+            elif event.key == pygame.K_1 and self.play_preview_page == 1:
                 self.play_preview_selection = 0; self.adjust_play_preview(-1)
-            elif event.key == pygame.K_2:
+            elif event.key == pygame.K_2 and self.play_preview_page == 1:
                 self.play_preview_selection = 0; self.adjust_play_preview(1)
         elif self.mode == "settings":
             keys = SETTING_GROUPS[SETTING_CATEGORIES[self.setting_category]]
@@ -1832,8 +1856,9 @@ class RhythmGame:
                     self.binding_error = ""
                 gallery.settings(self)
             elif self.mode == "play_preview":
+                self.update_song_preview()
                 error = self.binding_error if pygame.time.get_ticks() < self.binding_error_until else ""
-                draw_play_preview(self.screen, self.fonts, self.settings, self.current_display_song, self.difficulty_name, self.play_preview_selection, pygame.time.get_ticks(), self.play_modes, self.play_preview_page, self.binding_lane, error)
+                draw_play_preview(self.screen, self.fonts, self.settings, self.current_display_song, self.difficulty_name, self.play_preview_selection, pygame.time.get_ticks(), self.play_modes, self.play_preview_page, self.binding_lane, error, self.difficulty_index)
             elif self.mode == "records": draw_records(self.screen, self.fonts, self.record, self.current_song[0], self.difficulty_name, len(self.chart))
             elif self.mode == "updates": draw_updates(self.screen, self.fonts, self.update_page)
             elif self.mode == "help": gallery.help_screen(self.screen, self.fonts)

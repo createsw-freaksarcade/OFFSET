@@ -13,7 +13,7 @@ class SongIntro:
     def draw(self, surface, song, difficulty_name, elapsed_ms, previous):
         t = min(1, max(0, elapsed_ms / 520))
         reveal = 1 - (1 - t) ** 3
-        surface.fill(gallery.BG)
+        gallery.draw_space(surface)
         rect = pygame.Rect(48, 112, 496, 496)
         art = gallery.jacket(song[5], *rect.size)
         width = round(rect.w * reveal)

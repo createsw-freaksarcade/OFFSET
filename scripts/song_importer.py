@@ -22,6 +22,17 @@ from src.difficulty import analyse_chart, label_for_level
 from scripts.bms_convert import convert_bms
 
 
+def event_media(data: str, event_type: str) -> str | None:
+    section = data.split("[Events]", 1)
+    if len(section) < 2:
+        return None
+    for line in section[1].splitlines():
+        parts = line.strip().split(",", 2)
+        if len(parts) == 3 and parts[0].strip().casefold() == event_type.casefold():
+            return parts[2].split(",", 1)[0].strip().strip('"')
+    return None
+
+
 def import_archive(source: Path, song_root: Path = SONGS) -> str:
     manifest = song_root / "catalog.json"
     catalog = json.loads(manifest.read_text(encoding="utf-8"))
@@ -80,18 +91,30 @@ def import_archive(source: Path, song_root: Path = SONGS) -> str:
                     song[key].append(default)
             existing.add(digest)
         added = len(song['charts']) - old_count
-        if not added:
-            return f"건너뜀 · 추가할 채보 없음 · {title}"
+        media_changed = False
         if not song.get('background'):
             image = resolve(background(first)) or next((name for name in members.values() if Path(name).suffix.casefold() in {'.jpg', '.jpeg', '.png', '.webp'}), None)
             if image:
                 song['background'] = copy(image, 'background')
+                media_changed = True
+        if not song.get('video'):
+            for _, _, chart_data in charts:
+                video_reference = event_media(chart_data, '1') or event_media(chart_data, 'Video')
+                video_member = resolve(video_reference)
+                if video_member and Path(video_member).suffix.casefold() in {'.mp4', '.avi', '.mkv', '.webm', '.mov', '.wmv', '.mpg', '.mpeg'}:
+                    song['video'] = copy(video_member, 'video')
+                    media_changed = True
+                    break
+        if not added and not media_changed:
+            return f"건너뜀 · 추가할 채보 없음 · {title}"
         if created:
             catalog.append(song)
         temp = manifest.with_suffix('.json.tmp')
         temp.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         os.replace(temp, manifest)
-        return f"{'추가' if created else '난이도 합침'} · {title} — {artist} · 4키 {added}개"
+        if added:
+            return f"{'추가' if created else '난이도 합침'} · {title} — {artist} · 4키 {added}개"
+        return f"미디어 추가 · {title} — {artist} · 배경 영상/이미지 연결"
 
 
 def import_chart(source: Path, bms_audio: Path | None = None, song_root: Path = SONGS) -> str:
@@ -114,10 +137,15 @@ def import_chart(source: Path, bms_audio: Path | None = None, song_root: Path = 
             archive.writestr(source.stem + '.osu', chart_bytes)
             archive.write(audio, audio.name)
             if source.suffix.lower() == '.osu':
-                image_name = background(chart_bytes.decode('utf-8-sig', 'replace'))
+                chart_text = chart_bytes.decode('utf-8-sig', 'replace')
+                image_name = background(chart_text)
                 image = (source.parent / image_name.replace('\\', '/')).resolve() if image_name else None
                 if image and image.is_relative_to(source.parent.resolve()) and image.is_file():
                     archive.write(image, image.name)
+                video_name = event_media(chart_text, '1') or event_media(chart_text, 'Video')
+                video = (source.parent / video_name.replace('\\', '/')).resolve() if video_name else None
+                if video and video.is_relative_to(source.parent.resolve()) and video.is_file():
+                    archive.write(video, video.name)
         return import_archive(archive_path, song_root)
 
 

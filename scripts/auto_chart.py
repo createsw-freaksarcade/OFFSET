@@ -120,11 +120,14 @@ def arrange(rhythm, difficulty, chords=True, trills=True):
     return notes
 
 
-def generate(audio, title, artist, difficulty, output, chords=True, trills=True):
+def generate(audio, title, artist, difficulty, output, chords=True, trills=True, video=None):
     audio = Path(audio)
     output = Path(output)
+    video = Path(video) if video else None
     if output.resolve() == audio.resolve():
         raise ValueError("음원과 OSZ를 서로 다른 파일에 저장해 주세요.")
+    if video and not video.is_file():
+        raise ValueError("선택한 배경 영상을 찾을 수 없습니다.")
     rhythm = analyze(audio)
     notes = arrange(rhythm, difficulty, chords, trills)
     lines = ["osu file format v14", "", "[General]", f"AudioFilename: {audio.name}", "Mode: 3",
@@ -133,6 +136,8 @@ def generate(audio, title, artist, difficulty, output, chords=True, trills=True)
              "", "[TimingPoints]"]
     for (time, period), meter in zip(rhythm.timing, rhythm.meters):
         lines.append(f"{round(time*1000)},{period*1000:.6f},{meter},2,1,70,1,0")
+    if video:
+        lines.extend(["", "[Events]", f'Video,0,"{video.name}"'])
     lines.extend(["", "[HitObjects]"])
     for t, lane, duration in notes:
         x, start = 64 + lane * 128, round(t * 1000)
@@ -145,6 +150,10 @@ def generate(audio, title, artist, difficulty, output, chords=True, trills=True)
     try:
         with zipfile.ZipFile(pending, "w", zipfile.ZIP_DEFLATED) as archive:
             archive.write(audio, audio.name)
+            if video:
+                # Video codecs are already compressed; storing avoids a long,
+                # wasteful deflate pass when exporting large background clips.
+                archive.write(video, video.name, compress_type=zipfile.ZIP_STORED)
             archive.writestr(f"{difficulty}.osu", "\n".join(lines) + "\n")
         pending.replace(output)
     finally:
@@ -179,6 +188,7 @@ def main():
     speed = tk.DoubleVar(value=3.0)
     note_style = tk.StringVar(value="바")
     path = tk.StringVar()
+    video_path = tk.StringVar()
     title = tk.StringVar()
     artist = tk.StringVar(value="Unknown")
     difficulty = tk.StringVar(value="NORMAL")
@@ -193,6 +203,17 @@ def main():
             title.set(Path(selected).stem)
     ttk.Button(frame, text="음원 선택", command=choose).pack(anchor="w")
     ttk.Label(frame, textvariable=path, wraplength=540).pack(anchor="w")
+    def choose_video():
+        selected = filedialog.askopenfilename(filetypes=[
+            ("배경 영상", "*.mp4 *.avi *.mkv *.webm *.mov *.wmv *.mpg *.mpeg"),
+            ("모든 파일", "*.*"),
+        ])
+        if selected:
+            video_path.set(selected)
+    video_row = ttk.Frame(frame)
+    video_row.pack(fill="x", pady=5)
+    ttk.Button(video_row, text="배경 영상 선택 (선택 사항)", command=choose_video).pack(side="left")
+    ttk.Label(video_row, textvariable=video_path, wraplength=390).pack(side="left", padx=8)
     for name, variable in (("곡 제목", title), ("아티스트", artist)):
         row = ttk.Frame(frame)
         row.pack(fill="x", pady=5)
@@ -216,7 +237,7 @@ def main():
         button.config(state="disabled")
         preview_button.config(state="disabled")
         status.set("음원과 박자를 분석하고 있습니다.")
-        values = path.get(), title.get(), artist.get(), difficulty.get(), target, chord_option.get(), trill_option.get()
+        values = path.get(), title.get(), artist.get(), difficulty.get(), target, chord_option.get(), trill_option.get(), video_path.get() or None
         def worker():
             try:
                 bpm, count = generate(*values)

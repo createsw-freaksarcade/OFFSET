@@ -131,7 +131,7 @@ class RhythmGame:
         self.chart_cache = {path: load_osu_chart(path) for song in SONGS for path in song[3] if path is not None}
         self.chart_feature_cache = {path: count_chart_features(notes) for path, notes in self.chart_cache.items()}
         self.chart = self.load_selected_chart()
-        self.video = VideoBackground(self.current_song[4], self.screen.get_size(), self.current_song[5])
+        self.video = VideoBackground(None, self.screen.get_size(), self.current_song[5])
         self.dim = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
         self.dim_alpha = -1
         self.record: SongRecord = load_record(f"{self.song_index}:{self.difficulty_name}")
@@ -858,7 +858,7 @@ class RhythmGame:
     def start_song(self) -> None:
         self.music.stop()
         self.video.close()
-        self.video = VideoBackground(self.current_song[4], self.screen.get_size(), self.current_song[5])
+        self.video = VideoBackground(None, self.screen.get_size(), self.current_song[5])
         self.intro_previous = None
         chart = arrange_chart(self.chart, self.play_modes.arrangement)
         self.notes = [FallingNote(note.time_ms, note.lane, (self.settings.tap_note_style if not note.end_time_ms or self.settings.hold_note_style == "same" else self.settings.hold_note_style) == "bar", note.end_time_ms) for note in chart]
